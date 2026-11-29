@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- DOVOD · t801.html · v1.5 · 2026-11-28 · тиры и сила столов по MMR (было по ELO): буква у игрока = тир MMR, в карточке стола число = MMR (ELO в подсказке) · v1.4 · 2026-11-28 · пропуск игрока виден в его расписании: строка «ПРОПУСК» в таблице игр и карточка «ПРОПУСК» между столами; пропуск считается по рассадке · v1.3 · 2026-11-28 · залы по столам (rooms_by_table): плашка «зал -1.08» у каждого стола в рассадке и играх + блок «Залы по столам» в Рассадке и Обзоре · v1.2 · 2026-11-27 · телефон: рассадка не шире экрана (сетка столов minmax(min(300px,100%)), шапка стола переносится) · v1.1 · 2026-11-11 · судьи по столам: I Рыба-мÓя (ГС), II Кура, III Кирпич (со слов Валерия) · v1.0 · 2026-11-11 · Four Seasons: Dutch Open 2026 (mafgame 801, Амстердам 28–29.11): полная страница на движке t692 v2.0 (квал 11 × 3 стола → полуфинал 30 × 2 → финал 10 × 4), состав MMR/ELO и прогноз из t615, постер организатора, тема Dutch Open
+<!-- DOVOD · t801.html · v1.6 · 2026-11-29 · залы: полоса «Сегодня залы» вверху каждого раздела в дни турнира + плитка «Зал» в «Следующей игре» · v1.5 · 2026-11-28 · тиры и сила столов по MMR (было по ELO): буква у игрока = тир MMR, в карточке стола число = MMR (ELO в подсказке) · v1.4 · 2026-11-28 · пропуск игрока виден в его расписании: строка «ПРОПУСК» в таблице игр и карточка «ПРОПУСК» между столами; пропуск считается по рассадке · v1.3 · 2026-11-28 · залы по столам (rooms_by_table): плашка «зал -1.08» у каждого стола в рассадке и играх + блок «Залы по столам» в Рассадке и Обзоре · v1.2 · 2026-11-27 · телефон: рассадка не шире экрана (сетка столов minmax(min(300px,100%)), шапка стола переносится) · v1.1 · 2026-11-11 · судьи по столам: I Рыба-мÓя (ГС), II Кура, III Кирпич (со слов Валерия) · v1.0 · 2026-11-11 · Four Seasons: Dutch Open 2026 (mafgame 801, Амстердам 28–29.11): полная страница на движке t692 v2.0 (квал 11 × 3 стола → полуфинал 30 × 2 → финал 10 × 4), состав MMR/ELO и прогноз из t615, постер организатора, тема Dutch Open
      Данные: data/*_801* (рассадка с mafgame 15.10, ELO markery 15.10). Эфиры — watch801.html. Стиль: DOVOD-неон, акцент cyan раздела «Турниры». -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -258,6 +258,7 @@
   .tjudge{margin-left:auto;font-size:10.5px;color:var(--gold-hi);background:rgba(38,224,255,.14);border:1px solid var(--line2);border-radius:14px;padding:3px 9px 3px 4px;display:inline-flex;align-items:center;gap:6px;}
   .tjudge img{width:20px;height:20px;border-radius:50%;object-fit:cover;}
   .troom{font-size:11px;font-weight:800;color:#0b0d14;background:#7ef0ff;border-radius:7px;padding:3px 8px;white-space:nowrap;}
+  .trbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px;padding:9px 12px;border:1px solid #7ef0ff;border-radius:12px;background:rgba(126,240,255,.08);font-size:13px;color:#dffbff;}
   .rmpanel .rmrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0;}
   .rmpanel .rmrow b{min-width:58px;color:var(--gold-hi);font-size:13px;}
   .seatgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:8px;background:linear-gradient(180deg,rgba(31,90,57,.14),rgba(38,224,255,.05));border:1px solid var(--line2);border-radius:14px;position:relative;}
@@ -1008,6 +1009,7 @@ function show(id,fromPop){
   const mob=window.matchMedia&&window.matchMedia('(max-width:1024px)').matches;
   const tbp=document.getElementById('topband');if(tbp)tbp.style.display=(id!=='overview'&&(mob||id==='my'))?'none':'';
   document.getElementById('view').innerHTML=(RENDER[id]?RENDER[id]():stub(id));afterRender(id);
+  try{let rb=document.getElementById('roomsBar');const tb=document.getElementById('topband');if(!rb&&tb){rb=document.createElement('div');rb.id='roomsBar';tb.parentNode.insertBefore(rb,tb);}if(rb)rb.innerHTML=todayRoomsBar();}catch(e){}
   const _rb=document.getElementById('__refbtn');if(_rb)_rb.style.display=(id==='overview')?'':'none';
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -1495,6 +1497,11 @@ function chURL(){return (window.STREAMS_DB&&window.STREAMS_DB.channel)||'https:/
 function dayOfGame(g){const G=D.games[g-1];if(!G)return null;if(/Полуфинал|Финал/i.test(String(G.stage||'')))return 2;const q=D.games.slice(0,g).filter(x=>!/Полуфинал|Финал/i.test(String(x.stage||''))).length;return q<=gamesDay1()?1:2;}
 function roomOf(g,t){const R=D.tour&&D.tour.rooms_by_table;if(!R)return null;const G=D.games[g-1];if(G&&/^Финал/i.test(String(G.stage||'')))return null;const d=dayOfGame(g);return d&&R[d]&&R[d][t]?R[d][t]:null;}
 function roomChip(g,t){const r=roomOf(g,t);return r?`<span class="troom" title="зал (номер комнаты)">зал ${esc(r)}</span>`:'';}
+/* v1.6 (29.11): в дни турнира вверху КАЖДОГО раздела - полоса «Сегодня залы» (день по dayDates из streams, время Амстердама) */
+function todayRoomsBar(){try{const R=D.tour&&D.tour.rooms_by_table;const st=window.STREAMS_DB&&window.STREAMS_DB[CFG.id];if(!R||!st||!st.dayDates||(D.tour&&D.tour.closed))return '';
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const d=Object.keys(st.dayDates).find(k=>st.dayDates[k]===today);if(!d||!R[d])return '';
+  return `<div class="trbar"><b>🚪 Сегодня (день ${d}) залы:</b>`+Object.keys(R[d]).sort().map(t=>`<span class="troom">Стол ${ROMAN[t]||t} · ${esc(R[d][t])}</span>`).join('')+`</div>`;}catch(e){return '';}}
 function roomsPanel(){const R=D.tour&&D.tour.rooms_by_table;if(!R)return '';const row=d=>R[d]?`<div class="rmrow"><b>День ${d}</b>`+Object.keys(R[d]).sort().map(t=>`<span class="troom">Стол ${ROMAN[t]||t} · зал ${esc(R[d][t])}</span>`).join('')+'</div>':'';return `<div class="panel rmpanel"><h3>🚪 Залы по столам</h3>${row('1')}${row('2')}</div>`;}
 function gamesDay1(){const st=window.STREAMS_DB&&window.STREAMS_DB[CFG.id];return (st&&st.gamesDay1)||8;}
 function streamsPanel(){
@@ -1527,6 +1534,7 @@ function nextGamePanel(nick,compact){
       <div class="nx"><div class="nk">Стол по силе</div><div class="nv">${catBadge(nx.g,nx.t)}</div></div>
       <div class="nx"><div class="nk">Стол</div><div class="nv">${ROMAN[nx.t]||nx.t}</div></div>
       <div class="nx"><div class="nk">Место</div><div class="nv">${nx.slot}</div></div>
+      ${roomOf(nx.g,nx.t)?`<div class="nx"><div class="nk">Зал</div><div class="nv">${esc(roomOf(nx.g,nx.t))}</div></div>`:''}
       ${j?`<div class="nx nxj"><div class="nk">Судья</div><div class="nv nvj">${j.avatar?`<img src="${esc(j.avatar)}" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:''}<span>${esc(j.name)}</span></div></div>`:''}
       ${st?`<a class="btn strm" href="${esc(st)}" target="_blank" rel="noopener">&#9654; Стрим стола</a>`:''}</div>
     ${restNote}
