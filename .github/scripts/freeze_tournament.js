@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* DOVOD · .github/scripts/freeze_tournament.js · v1.3 · 2026-11-10 (награды mafgame: awards + MVP на карточку) · v1.2 · 2026-11-09 (точный Ci в протоколах: Ci_sum/k вместо 0.33) · v1.1 · 2026-11-09 (Ci: допуск на округление протоколов mafgame) · v1.0 · 2026-11-09
+/* DOVOD · .github/scripts/freeze_tournament.js · v1.4 · 2026-11-30 (три стадии: квал → полуфинал → финал нарастающим итогом по sum_score_with; Ci промежуточных таблиц mafgame) · v1.3 · 2026-11-10 (награды mafgame: awards + MVP на карточку) · v1.2 · 2026-11-09 (точный Ci в протоколах: Ci_sum/k вместо 0.33) · v1.1 · 2026-11-09 (Ci: допуск на округление протоколов mafgame) · v1.0 · 2026-11-09
    Назначение: закрытие турнира по регламенту README («Как ЗАКРЫВАТЬ турнир») одной командой в GitHub Actions
    (у раннера прямой доступ к mafgame.org; из облачной сессии Claude mafgame закрыт).
 
@@ -89,11 +89,15 @@ function patchCardMvp(tid, mvp) {
     const p = P[s.name] || (P[s.name] = { s: 0, c: 0, k: 0, w: 0, n: 0 }); p.s += s.wpts + s.aps + s.ci; p.c += s.ci; if (s.ci) p.k++; p.n++; if (s.result === 'W') p.w++; })); }); return P; };
   // стадия в conv — по порядку: игры стадий идут подряд; соотносим по числу сессий part_data
   let off = 0; const gamesOf = {};
-  for (const st of stages) { const n = +(PD[st] || {}).sessions || 0; gamesOf[st] = conv.games.slice(off, off + n); off += n; }
+  /* v1.4 (30.11): игры режем по ВСЕМ своим стадиям part_data (у полуфинала может не быть своей таблицы), а не только по стадиям с таблицей */
+  const pdStages = Object.keys(PD).filter(own).map(Number).sort((a, b) => a - b);
+  for (const st of pdStages) { const n = +(PD[st] || {}).sessions || 0; gamesOf[st] = conv.games.slice(off, off + n); off += n; }
+  if (off !== conv.games.length) throw new Error(`игр в протоколах ${conv.games.length}, а по part_data ${off} — стадии не сходятся`);
+  /* нарастающий итог: sum_score_with = номер стадии, к которой прибавляется (финал 801: 3 → 2 → 1) */
+  const chain = st => { const out = [st]; let w = +(PD[st] || {}).sum_score_with || 0; while (w && !out.includes(w)) { out.push(w); w = +(PD[w] || {}).sum_score_with || 0; } return out; };
   const bad = [], ciRound = []; const rowsOf = {};
   for (const st of stages) {
-    const inc = +(PD[st] || {}).sum_score_with === 1;
-    const set = new Set(stages.filter(x => x === st || (inc && x < st)).flatMap(x => gamesOf[x]));
+    const set = new Set(chain(st).flatMap(x => gamesOf[x] || []));
     const P = sumBy(g => set.has(g));
     rowsOf[st] = R.rating.results[st].rows.map((r, i) => {
       const n = nick[r.player_id] || String(r.player_id), p = P[n] || { s: 0, c: 0, k: 0 }, tot = +r.scores.total_score, ci = +r.scores.Ci_sum || 0;
@@ -101,7 +105,8 @@ function patchCardMvp(tid, mvp) {
          игру с Ci. Поэтому: всё, кроме Ci, обязано биться до сотых; Ci — в пределах округления. Иначе стоп. */
       if (Math.abs(p.s - tot) > 0.006) {
         const restOk = Math.abs(p.s - p.c + ci - tot) <= 0.006, ciOk = Math.abs(p.c - ci) <= 0.005 * p.k + 0.001;
-        if (restOk && ciOk) ciRound.push(`${n}: Ci по играм ${p.c.toFixed(2)}, в таблице ${ci.toFixed(4)}`);
+        /* v1.4: Ci в промежуточной таблице mafgame считает по играм ЭТОЙ стадии (801: квалификация - по 10 играм, шаг 0.1), а в протоколах - по всей дистанции (12 игр, шаг 0.08). Если всё, кроме Ci, бьётся - принимаем; итог берётся из официальной таблицы. */
+        if (restOk) ciRound.push(`${n} (${(PD[st] || {}).name || st}): Ci по играм ${p.c.toFixed(2)}, в таблице ${ci.toFixed(4)}`);
         else bad.push(`стадия ${st} ${n}: mafgame ${tot}, у нас ${p.s.toFixed(4)} (Ci у нас ${p.c.toFixed(4)}, у mafgame ${ci.toFixed(4)})`);
       }
       return { place: i + 1, name: n, sigma: +(+r.scores.total_score).toFixed(4), wins: r.scores.wins, games: r.games_played, st };
