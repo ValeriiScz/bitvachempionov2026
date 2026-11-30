@@ -349,5 +349,524 @@
    "Tommy (6)"
   ]
  },
- "mvp": "LogisticPro"
+ "mvp": "LogisticPro",
+ "stage_tables": {
+  "Квалификация": [
+   {
+    "name": "DOVOD",
+    "sigma": 7.8,
+    "ci": 0.2,
+    "wins": 8,
+    "games": 10
+   },
+   {
+    "name": "KEX",
+    "sigma": 7.55,
+    "ci": 0.4,
+    "wins": 7,
+    "games": 10
+   },
+   {
+    "name": "DreamLord",
+    "sigma": 7.45,
+    "ci": 0,
+    "wins": 7,
+    "games": 10
+   },
+   {
+    "name": "Licht",
+    "sigma": 7.35,
+    "ci": 0,
+    "wins": 7,
+    "games": 10
+   },
+   {
+    "name": "Tripok",
+    "sigma": 7.25,
+    "ci": 0,
+    "wins": 6,
+    "games": 10
+   },
+   {
+    "name": "aptah",
+    "sigma": 7,
+    "ci": 0,
+    "wins": 6,
+    "games": 10
+   },
+   {
+    "name": "LogisticPro",
+    "sigma": 6.75,
+    "ci": 0.1,
+    "wins": 5,
+    "games": 10
+   },
+   {
+    "name": "Tommy",
+    "sigma": 6.75,
+    "ci": 0.8,
+    "wins": 5,
+    "games": 10
+   },
+   {
+    "name": "Сью",
+    "sigma": 6.7,
+    "ci": 0.1,
+    "wins": 6,
+    "games": 10
+   },
+   {
+    "name": "Nick",
+    "sigma": 6.1,
+    "ci": 0.3,
+    "wins": 5,
+    "games": 10
+   },
+   {
+    "name": "Філолог",
+    "sigma": 5.55,
+    "ci": 0,
+    "wins": 5,
+    "games": 10
+   },
+   {
+    "name": "Jerry Hurper",
+    "sigma": 5.5,
+    "ci": 0.1,
+    "wins": 4,
+    "games": 10
+   },
+   {
+    "name": "El_professor",
+    "sigma": 5.3,
+    "ci": 0,
+    "wins": 6,
+    "games": 10
+   },
+   {
+    "name": "Круглая",
+    "sigma": 5.15,
+    "ci": 0.1,
+    "wins": 5,
+    "games": 10
+   },
+   {
+    "name": "Funt",
+    "sigma": 5.1,
+    "ci": 0,
+    "wins": 6,
+    "games": 10
+   },
+   {
+    "name": "Lee Don",
+    "sigma": 4.85,
+    "ci": 0,
+    "wins": 5,
+    "games": 10
+   },
+   {
+    "name": "Day",
+    "sigma": 4.75,
+    "ci": 0,
+    "wins": 5,
+    "games": 10
+   },
+   {
+    "name": "Flame",
+    "sigma": 4.6,
+    "ci": 0.1,
+    "wins": 4,
+    "games": 10
+   },
+   {
+    "name": "TOPS",
+    "sigma": 4.5,
+    "ci": 0.2,
+    "wins": 4,
+    "games": 10
+   },
+   {
+    "name": "Megan Fox",
+    "sigma": 4.45,
+    "ci": 0,
+    "wins": 5,
+    "games": 10
+   },
+   {
+    "name": "Pliskin",
+    "sigma": 4.45,
+    "ci": 0,
+    "wins": 5,
+    "games": 10
+   },
+   {
+    "name": "Lucas",
+    "sigma": 4.25,
+    "ci": 0.4,
+    "wins": 5,
+    "games": 10
+   },
+   {
+    "name": "Gemellia",
+    "sigma": 4.05,
+    "ci": 0,
+    "wins": 5,
+    "games": 10
+   },
+   {
+    "name": "Бендер",
+    "sigma": 3.9,
+    "ci": 0,
+    "wins": 4,
+    "games": 10
+   },
+   {
+    "name": "Саботаж",
+    "sigma": 3.9,
+    "ci": 0,
+    "wins": 4,
+    "games": 10
+   },
+   {
+    "name": "Лесник",
+    "sigma": 3.85,
+    "ci": 0.2,
+    "wins": 4,
+    "games": 10
+   },
+   {
+    "name": "ALTYNICK",
+    "sigma": 3.8,
+    "ci": 0,
+    "wins": 4,
+    "games": 10
+   },
+   {
+    "name": "Клото",
+    "sigma": 3.7,
+    "ci": 0.1,
+    "wins": 4,
+    "games": 10
+   },
+   {
+    "name": "Zico",
+    "sigma": 3.5,
+    "ci": 0,
+    "wins": 4,
+    "games": 10
+   },
+   {
+    "name": "ParadoXx",
+    "sigma": 3.4,
+    "ci": 0,
+    "wins": 3,
+    "games": 10
+   },
+   {
+    "name": "Indigo",
+    "sigma": 3.4,
+    "ci": 0,
+    "wins": 4,
+    "games": 10
+   },
+   {
+    "name": "Temp",
+    "sigma": 2.8,
+    "ci": 0,
+    "wins": 4,
+    "games": 10
+   },
+   {
+    "name": "RAMZES",
+    "sigma": 1.9,
+    "ci": 0,
+    "wins": 2,
+    "games": 10
+   }
+  ],
+  "Полуфинал": [
+   {
+    "name": "Tripok",
+    "sigma": 9.55,
+    "ci": 0,
+    "wins": 8,
+    "games": 2
+   },
+   {
+    "name": "DreamLord",
+    "sigma": 9.25,
+    "ci": 0,
+    "wins": 9,
+    "games": 2
+   },
+   {
+    "name": "DOVOD",
+    "sigma": 9.01,
+    "ci": 0.16,
+    "wins": 9,
+    "games": 2
+   },
+   {
+    "name": "LogisticPro",
+    "sigma": 8.83,
+    "ci": 0.08,
+    "wins": 7,
+    "games": 2
+   },
+   {
+    "name": "Сью",
+    "sigma": 8.76,
+    "ci": 0.16,
+    "wins": 8,
+    "games": 2
+   },
+   {
+    "name": "KEX",
+    "sigma": 8.72,
+    "ci": 0.32,
+    "wins": 8,
+    "games": 2
+   },
+   {
+    "name": "Licht",
+    "sigma": 8.3,
+    "ci": 0,
+    "wins": 8,
+    "games": 2
+   },
+   {
+    "name": "aptah",
+    "sigma": 8.05,
+    "ci": 0,
+    "wins": 7,
+    "games": 2
+   },
+   {
+    "name": "Tommy",
+    "sigma": 7.6,
+    "ci": 0.8,
+    "wins": 6,
+    "games": 2
+   },
+   {
+    "name": "Круглая",
+    "sigma": 7.26,
+    "ci": 0.16,
+    "wins": 7,
+    "games": 2
+   },
+   {
+    "name": "Філолог",
+    "sigma": 7.25,
+    "ci": 0,
+    "wins": 7,
+    "games": 2
+   },
+   {
+    "name": "El_professor",
+    "sigma": 6.8,
+    "ci": 0,
+    "wins": 8,
+    "games": 2
+   },
+   {
+    "name": "Lee Don",
+    "sigma": 6.75,
+    "ci": 0,
+    "wins": 7,
+    "games": 2
+   },
+   {
+    "name": "Day",
+    "sigma": 6.75,
+    "ci": 0,
+    "wins": 7,
+    "games": 2
+   },
+   {
+    "name": "Jerry Hurper",
+    "sigma": 6.63,
+    "ci": 0.08,
+    "wins": 5,
+    "games": 2
+   },
+   {
+    "name": "Flame",
+    "sigma": 6.28,
+    "ci": 0.08,
+    "wins": 6,
+    "games": 2
+   },
+   {
+    "name": "Lucas",
+    "sigma": 5.87,
+    "ci": 0.32,
+    "wins": 7,
+    "games": 2
+   },
+   {
+    "name": "TOPS",
+    "sigma": 5.83,
+    "ci": 0.48,
+    "wins": 5,
+    "games": 2
+   },
+   {
+    "name": "Nick",
+    "sigma": 5.74,
+    "ci": 0.24,
+    "wins": 5,
+    "games": 2
+   },
+   {
+    "name": "ParadoXx",
+    "sigma": 5.5,
+    "ci": 0,
+    "wins": 5,
+    "games": 2
+   },
+   {
+    "name": "Megan Fox",
+    "sigma": 5.5,
+    "ci": 0,
+    "wins": 6,
+    "games": 2
+   },
+   {
+    "name": "Funt",
+    "sigma": 5.1,
+    "ci": 0,
+    "wins": 6,
+    "games": 2
+   },
+   {
+    "name": "Лесник",
+    "sigma": 4.86,
+    "ci": 0.16,
+    "wins": 5,
+    "games": 2
+   },
+   {
+    "name": "Gemellia",
+    "sigma": 4.8,
+    "ci": 0,
+    "wins": 6,
+    "games": 2
+   },
+   {
+    "name": "Клото",
+    "sigma": 4.73,
+    "ci": 0.08,
+    "wins": 5,
+    "games": 2
+   },
+   {
+    "name": "ALTYNICK",
+    "sigma": 4.65,
+    "ci": 0,
+    "wins": 5,
+    "games": 2
+   },
+   {
+    "name": "Саботаж",
+    "sigma": 4.65,
+    "ci": 0,
+    "wins": 5,
+    "games": 2
+   },
+   {
+    "name": "Zico",
+    "sigma": 4.45,
+    "ci": 0,
+    "wins": 5,
+    "games": 2
+   },
+   {
+    "name": "Pliskin",
+    "sigma": 4.45,
+    "ci": 0,
+    "wins": 5,
+    "games": 2
+   },
+   {
+    "name": "Бендер",
+    "sigma": 3.9,
+    "ci": 0,
+    "wins": 4,
+    "games": 2
+   }
+  ],
+  "Финал": [
+   {
+    "name": "Сью",
+    "sigma": 13.505,
+    "ci": 0.42,
+    "wins": 11,
+    "games": 4
+   },
+   {
+    "name": "KEX",
+    "sigma": 12.815,
+    "ci": 0.32,
+    "wins": 11,
+    "games": 4
+   },
+   {
+    "name": "Tommy",
+    "sigma": 11.89,
+    "ci": 0.8,
+    "wins": 10,
+    "games": 4
+   },
+   {
+    "name": "DOVOD",
+    "sigma": 11.87,
+    "ci": 0.16,
+    "wins": 11,
+    "games": 4
+   },
+   {
+    "name": "Licht",
+    "sigma": 11.55,
+    "ci": 0,
+    "wins": 10,
+    "games": 4
+   },
+   {
+    "name": "DreamLord",
+    "sigma": 11.46,
+    "ci": 0,
+    "wins": 11,
+    "games": 4
+   },
+   {
+    "name": "Tripok",
+    "sigma": 11.11,
+    "ci": 0,
+    "wins": 10,
+    "games": 4
+   },
+   {
+    "name": "LogisticPro",
+    "sigma": 10.845,
+    "ci": 0.08,
+    "wins": 8,
+    "games": 4
+   },
+   {
+    "name": "aptah",
+    "sigma": 9.545,
+    "ci": 0,
+    "wins": 8,
+    "games": 4
+   },
+   {
+    "name": "Круглая",
+    "sigma": 6.87,
+    "ci": 0.42,
+    "wins": 7,
+    "games": 4
+   }
+  ]
+ }
 }
