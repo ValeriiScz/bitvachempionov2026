@@ -277,7 +277,8 @@ window.TOURNAMENTS_DB = {
     "accent2": "#ae1c28",
     "liveFrom": "2026-11-28",
     "liveTo": "2026-11-29",
-    "strength": {"lvl": "элитный", "rank": 5, "of": 44, "win": "рейтинговых турниров, май 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 28.0, "eq": 25.0, "pts": 26, "cplus": 19, "proj": false, "reg": 33, "exp": 33, "places": 10}
+    "strength": {"lvl": "элитный", "rank": 5, "of": 44, "win": "рейтинговых турниров, май 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 28.0, "eq": 25.0, "pts": 26, "cplus": 19, "proj": false, "reg": 33, "exp": 33, "places": 10},
+    "mvp": "LogisticPro"
   },
   {
     "id": "726",
