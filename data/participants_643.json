@@ -10,7 +10,7 @@
   "expected": 30,
   "players_confirmed": 15,
   "rating_note": "ELO/тир — markery.online, последний снимок по игроку из прошлых турниров DOVOD (не у всех есть); место — рейтинг mafgame 2026",
-  "ms_snap": "2026-11-26",
+  "ms_snap": "2026-11-30",
   "ms_ladder": {
    "L": 1950,
    "S": 1800,
@@ -45,13 +45,13 @@
    "ms": {
     "id": 1476,
     "rating": 1655.4,
-    "rank": 141,
+    "rank": 144,
     "games": 221,
     "wr": 47.51,
     "conf": "mafgame-id"
    },
    "r_ms_mmr": 1655.4,
-   "r_ms_rank": 141,
+   "r_ms_rank": 144,
    "r_ms_tier": "A"
   },
   {
@@ -76,13 +76,13 @@
    "ms": {
     "id": 60010,
     "rating": 1778.7,
-    "rank": 88,
+    "rank": 90,
     "games": 420,
     "wr": 54.29,
     "conf": "mafgame-id"
    },
    "r_ms_mmr": 1778.7,
-   "r_ms_rank": 88,
+   "r_ms_rank": 90,
    "r_ms_tier": "A"
   },
   {
@@ -137,14 +137,14 @@
    "elo_snap": null,
    "ms": {
     "id": 46030,
-    "rating": 1613.0,
-    "rank": 178,
+    "rating": 1611.9,
+    "rank": 181,
     "games": 263,
     "wr": 56.27,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1613.0,
-   "r_ms_rank": 178,
+   "r_ms_mmr": 1611.9,
+   "r_ms_rank": 181,
    "r_ms_tier": "B"
   },
   {
@@ -169,13 +169,13 @@
    "ms": {
     "id": 63564,
     "rating": 2179.8,
-    "rank": 8,
+    "rank": 9,
     "games": 518,
     "wr": 53.67,
     "conf": "mafgame-id"
    },
    "r_ms_mmr": 2179.8,
-   "r_ms_rank": 8,
+   "r_ms_rank": 9,
    "r_ms_tier": "L"
   },
   {
@@ -393,13 +393,13 @@
    "ms": {
     "id": 789,
     "rating": 1024.9,
-    "rank": 772,
+    "rank": 775,
     "games": 246,
     "wr": 43.9,
     "conf": "mafgame-id"
    },
    "r_ms_mmr": 1024.9,
-   "r_ms_rank": 772,
+   "r_ms_rank": 775,
    "r_ms_tier": "E",
    "added": "2026-11-13"
   },
@@ -428,13 +428,13 @@
    "ms": {
     "id": 63074,
     "rating": 1721.9,
-    "rank": 107,
+    "rank": 108,
     "games": 491,
     "wr": 49.49,
     "conf": "mafgame-id"
    },
    "r_ms_mmr": 1721.9,
-   "r_ms_rank": 107,
+   "r_ms_rank": 108,
    "r_ms_tier": "A",
    "added": "2026-11-13"
   },
@@ -463,13 +463,13 @@
    "ms": {
     "id": 497,
     "rating": 1396.0,
-    "rank": 494,
+    "rank": 497,
     "games": 174,
     "wr": 51.72,
     "conf": "mafgame-id"
    },
    "r_ms_mmr": 1396.0,
-   "r_ms_rank": 494,
+   "r_ms_rank": 497,
    "r_ms_tier": "C",
    "added": "2026-11-13"
   },
@@ -498,13 +498,13 @@
    "ms": {
     "id": 427,
     "rating": 1221.2,
-    "rank": 712,
+    "rank": 713,
     "games": 177,
     "wr": 44.63,
     "conf": "mafgame-id"
    },
    "r_ms_mmr": 1221.2,
-   "r_ms_rank": 712,
+   "r_ms_rank": 713,
    "r_ms_tier": "D",
    "added": "2026-11-13"
   }
