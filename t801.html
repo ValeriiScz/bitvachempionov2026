@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- DOVOD · t801.html · v1.6 · 2026-11-29 · залы: полоса «Сегодня залы» вверху каждого раздела в дни турнира + плитка «Зал» в «Следующей игре» · v1.5 · 2026-11-28 · тиры и сила столов по MMR (было по ELO): буква у игрока = тир MMR, в карточке стола число = MMR (ELO в подсказке) · v1.4 · 2026-11-28 · пропуск игрока виден в его расписании: строка «ПРОПУСК» в таблице игр и карточка «ПРОПУСК» между столами; пропуск считается по рассадке · v1.3 · 2026-11-28 · залы по столам (rooms_by_table): плашка «зал -1.08» у каждого стола в рассадке и играх + блок «Залы по столам» в Рассадке и Обзоре · v1.2 · 2026-11-27 · телефон: рассадка не шире экрана (сетка столов minmax(min(300px,100%)), шапка стола переносится) · v1.1 · 2026-11-11 · судьи по столам: I Рыба-мÓя (ГС), II Кура, III Кирпич (со слов Валерия) · v1.0 · 2026-11-11 · Four Seasons: Dutch Open 2026 (mafgame 801, Амстердам 28–29.11): полная страница на движке t692 v2.0 (квал 11 × 3 стола → полуфинал 30 × 2 → финал 10 × 4), состав MMR/ELO и прогноз из t615, постер организатора, тема Dutch Open
+<!-- DOVOD · t801.html · v1.7 · 2026-11-30 · закрытый турнир: вкладки «Таблица» 1:1 с официальными таблицами mafgame (Итог по стадиям, Финал нарастающим итогом, Ci квалификации по mafgame) · v1.6 · 2026-11-29 · залы: полоса «Сегодня залы» вверху каждого раздела в дни турнира + плитка «Зал» в «Следующей игре» · v1.5 · 2026-11-28 · тиры и сила столов по MMR (было по ELO): буква у игрока = тир MMR, в карточке стола число = MMR (ELO в подсказке) · v1.4 · 2026-11-28 · пропуск игрока виден в его расписании: строка «ПРОПУСК» в таблице игр и карточка «ПРОПУСК» между столами; пропуск считается по рассадке · v1.3 · 2026-11-28 · залы по столам (rooms_by_table): плашка «зал -1.08» у каждого стола в рассадке и играх + блок «Залы по столам» в Рассадке и Обзоре · v1.2 · 2026-11-27 · телефон: рассадка не шире экрана (сетка столов minmax(min(300px,100%)), шапка стола переносится) · v1.1 · 2026-11-11 · судьи по столам: I Рыба-мÓя (ГС), II Кура, III Кирпич (со слов Валерия) · v1.0 · 2026-11-11 · Four Seasons: Dutch Open 2026 (mafgame 801, Амстердам 28–29.11): полная страница на движке t692 v2.0 (квал 11 × 3 стола → полуфинал 30 × 2 → финал 10 × 4), состав MMR/ELO и прогноз из t615, постер организатора, тема Dutch Open
      Данные: data/*_801* (рассадка с mafgame 15.10, ELO markery 15.10). Эфиры — watch801.html. Стиль: DOVOD-неон, акцент cyan раздела «Турниры». -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1175,7 +1175,17 @@ function paintStages(){
   const scope=(stStage==='all')?D.gplist:(stStage==='Полуфинал'?D.gplist.filter(g=>['Квалификация','Полуфинал'].includes(g.stage||'Квалификация')):D.gplist.filter(g=>(g.stage||'Квалификация')===stStage));
   if(stGame>scope.length)stGame=0;
   const list=(stGame>0)?scope.slice(0,stGame):scope;
-  const agg=aggregateN(list),rows=agg.rows;
+  /* v1.7 (30.11): закрытый турнир - вкладки таблицы 1:1 с официальными таблицами mafgame:
+     Итог - порядок и Σ официального итога (финалисты всегда выше полуфиналистов); Финал - нарастающим итогом
+     (все игры финалистов, как у mafgame: полуфинал + финал ×1.3); Квалификация - Ci и Σ из таблицы квалификации mafgame. */
+  const OFF=(D.tour&&D.tour.closed&&!stGame)?D.tour:null;
+  const aggList=(OFF&&stStage==='Финал'&&OFF.stage_tables&&OFF.stage_tables['Финал'])?D.gplist:list;
+  const agg=aggregateN(aggList),rows=agg.rows;
+  if(OFF){const ST=OFF.stage_tables||{};let src=null;
+    if(stStage==='all'&&OFF.standings)src=OFF.standings;else if(ST[stStage])src=ST[stStage];
+    if(src){const O={};src.forEach((r,i)=>O[r.name]=Object.assign({i},r));
+      for(let k=rows.length-1;k>=0;k--){const o=O[rows[k].name];if(!o){rows.splice(k,1);continue;}rows[k].sigma=o.sigma;if(o.ci!=null&&stStage!=='all')rows[k].ci=o.ci;}
+      rows.sort((a,b)=>O[a.name].i-O[b.name].i);rows.forEach((r,i)=>r.place=i+1);}}
   /* v14.3 (14.11.2026): ▲▼ - на сколько мест игрок поднялся или опустился после последней полностью сыгранной игры (как в live-центре) */
   let ldI=-1;list.forEach((g,i)=>{if(g.tables.length&&g.tables.every(t=>t.winner!=='unknown'))ldI=i;});
   const prevPl={};if(ldI>0)aggregateN(list.slice(0,ldI)).rows.forEach(r=>{prevPl[r.name]=r.place;});

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* DOVOD · .github/scripts/freeze_tournament.js · v1.4 · 2026-11-30 (три стадии: квал → полуфинал → финал нарастающим итогом по sum_score_with; Ci промежуточных таблиц mafgame) · v1.3 · 2026-11-10 (награды mafgame: awards + MVP на карточку) · v1.2 · 2026-11-09 (точный Ci в протоколах: Ci_sum/k вместо 0.33) · v1.1 · 2026-11-09 (Ci: допуск на округление протоколов mafgame) · v1.0 · 2026-11-09
+/* DOVOD · .github/scripts/freeze_tournament.js · v1.5 · 2026-11-30 (stage_tables: официальная таблица каждой стадии для вкладок страницы) · v1.4 · 2026-11-30 (три стадии: квал → полуфинал → финал нарастающим итогом по sum_score_with; Ci промежуточных таблиц mafgame) · v1.3 · 2026-11-10 (награды mafgame: awards + MVP на карточку) · v1.2 · 2026-11-09 (точный Ci в протоколах: Ci_sum/k вместо 0.33) · v1.1 · 2026-11-09 (Ci: допуск на округление протоколов mafgame) · v1.0 · 2026-11-09
    Назначение: закрытие турнира по регламенту README («Как ЗАКРЫВАТЬ турнир») одной командой в GitHub Actions
    (у раннера прямой доступ к mafgame.org; из облачной сессии Claude mafgame закрыт).
 
@@ -109,7 +109,7 @@ function patchCardMvp(tid, mvp) {
         if (restOk) ciRound.push(`${n} (${(PD[st] || {}).name || st}): Ci по играм ${p.c.toFixed(2)}, в таблице ${ci.toFixed(4)}`);
         else bad.push(`стадия ${st} ${n}: mafgame ${tot}, у нас ${p.s.toFixed(4)} (Ci у нас ${p.c.toFixed(4)}, у mafgame ${ci.toFixed(4)})`);
       }
-      return { place: i + 1, name: n, sigma: +(+r.scores.total_score).toFixed(4), wins: r.scores.wins, games: r.games_played, st };
+      return { place: i + 1, name: n, sigma: +(+r.scores.total_score).toFixed(4), ci: +(+(r.scores.Ci_sum || 0)).toFixed(4), wins: r.scores.wins, games: r.games_played, st };
     });
   }
   if (bad.length) { console.error('СВЕРКА НЕ СОШЛАСЬ — ничего не пишу:\n' + bad.join('\n')); process.exit(1); }
@@ -140,6 +140,10 @@ function patchCardMvp(tid, mvp) {
     const lab = (+(PD[st] || {}).is_final === 1) ? 'финал' : ((PD[st] || {}).name || 'квалификация').toLowerCase();
     standings.push({ place: standings.length + 1, name: r.name, sigma: r.sigma, stage: lab, wins: r.wins, games: r.games });
   }
+  /* v1.5 (30.11): официальные таблицы КАЖДОЙ стадии - страница турнира показывает их во вкладках 1:1 (Ci промежуточных таблиц mafgame считает по-своему) */
+  const stLab = st => (+(PD[st] || {}).is_final === 1) ? 'Финал' : (/полу/i.test((PD[st] || {}).name || '') ? 'Полуфинал' : 'Квалификация');
+  const stage_tables = {}; for (const st of stages) stage_tables[stLab(st)] = rowsOf[st].map(r => ({ name: r.name, sigma: r.sigma, ci: r.ci, wins: r.wins, games: r.games }));
+  TJ.stage_tables = stage_tables;
   Object.assign(TJ, { closed: true, in_progress: false, upcoming: false, games_played: nGames, games_total: nGames,
     champion: standings[0].name, winners: standings.slice(0, 3).map(r => r.name), standings,
     reconciliation: `Сверено с официальной таблицей mafgame ${today}: ` + stages.map(st => `${(PD[st] || {}).name || st} ${rowsOf[st].length}/${rowsOf[st].length}`).join(', ') + ' — совпадают до сотых' + (ciRound.length ? ` (кроме округления Ci в протоколах mafgame: ${ciRound.join('; ')}; в таблице — официальные суммы)` : '') + '.' });
