@@ -1,3 +1,4 @@
+// MafgameStat | tournaments.js | v4.18 | 2026-11-30 | 801 Dutch Open -> finished (чемпион Сью 13.51, KEX 12.82, Tommy 11.89; MVP LogisticPro; таблица mafgame 1:1)
 // MafgameStat | tournaments.js | v4.17 | 2026-11-27 | 757 MCL Europe финал -> finished (чемпион KEX 11.35, TOPS 10.68, DOVOD 7.87; MVP KEX; 16 игр)
 // MafgameStat | tournaments.js | v4.11 | 2026-11-26 | канон карточки v1.0: приз «N €», даты и названия без длинных тире, поле reg (closed - записи нет), 757 закрыт (чемпион KEX)
 // MafgameStat | tournaments.js | v4.10 | 2026-11-26 | +685 Arena Moldova Cup, Grand Final (Кишинёв 28-29.11, 2★): страница t685, смотровая watch685, состав с mafgame
@@ -241,9 +242,9 @@ window.TOURNAMENTS_DB = {
     "days": 2,
     "stars": 4,
     "prize": "600 € + MVP 75 €",
-    "status": "upcoming",
-    "phase": 3,
-    "statusLabel": "Скоро · 34 подтверждены при ожидаемых 33 (+Саботаж 11.11) · рассадка - когда опубликует mafgame",
+    "status": "finished",
+    "phase": 1,
+    "statusLabel": "Завершён · 17 игр (11 отбора, 2 полуфинала, 4 финала) · чемпион Сью",
     "eloAvg": 1127,
     "eloN": 28,
     "eloTotal": 33,
@@ -278,6 +279,12 @@ window.TOURNAMENTS_DB = {
     "liveFrom": "2026-11-28",
     "liveTo": "2026-11-29",
     "strength": {"lvl": "элитный", "rank": 5, "of": 44, "win": "рейтинговых турниров, май 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 28.0, "eq": 25.0, "pts": 26, "cplus": 19, "proj": false, "reg": 33, "exp": 33, "places": 10},
+    "champion": "Сью",
+    "top3": [
+      "Сью",
+      "KEX",
+      "Tommy"
+    ],
     "mvp": "LogisticPro"
   },
   {
