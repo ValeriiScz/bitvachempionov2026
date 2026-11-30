@@ -1,5 +1,5 @@
 {
- "snapshot": "2026-11-29",
+ "snapshot": "2026-11-30",
  "parents": [
   {
    "file": "2025_478.json",
@@ -207,7 +207,7 @@
    "start_date": "2026-12-05",
    "stars": 2,
    "series": 10,
-   "played": 9,
+   "played": 10,
    "final": true
   },
   {
