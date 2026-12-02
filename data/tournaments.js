@@ -1,3 +1,4 @@
+// MafgameStat | tournaments.js | v4.19 | 2026-12-02 | 726 Prague Cup: страница t726 (копия t801 без полуфинала), обложка организаторов, тема, смотровая watch726, 44 игрока, судьи столов 2-4 и финала
 // MafgameStat | tournaments.js | v4.18 | 2026-11-30 | 801 Dutch Open -> finished (чемпион Сью 13.51, KEX 12.82, Tommy 11.89; MVP LogisticPro; таблица mafgame 1:1)
 // MafgameStat | tournaments.js | v4.17 | 2026-11-27 | 757 MCL Europe финал -> finished (чемпион KEX 11.35, TOPS 10.68, DOVOD 7.87; MVP KEX; 16 игр)
 // MafgameStat | tournaments.js | v4.11 | 2026-11-26 | канон карточки v1.0: приз «N €», даты и названия без длинных тире, поле reg (closed - записи нет), 757 закрыт (чемпион KEX)
@@ -290,17 +291,20 @@ window.TOURNAMENTS_DB = {
   {
     "id": "726",
     "theme": "dovod",
+    "art": "assets/prague726_card.jpg",
+    "thumb": "assets/prague726_thumb.jpg",
+    "artRatio": "16 / 9",
     "name": "Prague Cup 2026",
     "posterTitle": "Prague|Cup",
     "dates": "5-6 декабря 2026",
     "city": "Прага",
     "country": "Чехия",
-    "players": 40,
+    "players": 44,
     "days": 2,
     "stars": 3,
     "status": "upcoming",
     "phase": 2,
-    "statusLabel": "Скоро · идёт набор: 34 из 40 подтверждены",
+    "statusLabel": "Скоро · 44 из 44 · страница турнира готова, ждём рассадку",
     "eloAvg": 1066,
     "eloN": 43,
     "eloTotal": 44,
@@ -308,25 +312,19 @@ window.TOURNAMENTS_DB = {
     "mmrN": 44,
     "mmrTiers": {"L": 3, "S": 7, "A": 5, "B": 6, "C": 9, "D": 10, "E": 3, "F": 1},
     "mmrTop": [["Lюц", 2180, "L", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1050/05d587e41edd71e3a3dc89f2b04b75c964af8cfe.png"], ["Flame", 2142, "L", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2589/0371b90e7ab581f2eb51a0d438b6b7d23cc20566.png"], ["Gangster", 2054, "L", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2547/eb53900c47fc03a2b681bbcbe62f994021e9f4d8.png"], ["Буржуй", 1941, "S", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_287/3ddee352574f767cc2ee00cb7690d518c58915a2.png"], ["Саботаж", 1913, "S", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_68/e5f69d0c89c3ecec9dee013970b56f8219c70d70.png"], ["Tripok", 1890, "S", "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_263/4281f453dafa967aa19b4f5e30653e3719a0d317.png"], ["RAMZES", 1884, "S", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_499/a4d55d9d5fa815a6c00f4e29d18ab1fba282f6fe.png"], ["ParadoXx", 1861, "S", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_709/dbee97c29e0e3c355d090f6dd6a1600b3b238b6c.png"], ["Korolevich", 1832, "S", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_461/58bb4e89d26946125a2acc449c729d44547c1485.png"], ["DOVOD", 1829, "S", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1493/1f30664fe58edefde9864af8e39d1508286597f7.png"]],
-    "organizer": "Adrenaline · главный судья YeS",
-    "page": "participants.html?t=726",
+    "organizer": "Adrenaline · орг Чива · главный судья YeS",
+    "page": "t726.html",
+    "watch": "watch726.html",
     "mafgame": "https://mafgame.org/tournaments/726/view",
-    "note": "mafgame: 3★, ожидается 40 игроков, взнос 100 €, клуб-организатор Adrenaline, главный судья YeS. На 12.11 подтверждены 34 — в составе Lюц, Gangster, Буржуй, Korolevich, RAMZES, DOVOD.",
+    "note": "mafgame: 3★, 44 игрока, взнос 100 €, клуб Adrenaline, орг Чива, главный судья YeS. Формат: 11 игр отбора на 4 столах (у каждого 10), финал топ-10 из 4 игр (×1.3). Судьи столов: 2 - Кирпич, 3 - Yokai, 4 - Loki, финал - YeS. Адрес: Kolbenova 942/38a (ICJ).",
     "sections": [
-      {
-        "href": "participants.html?t=726",
-        "title": "Участники и рейтинг",
-        "desc": "34 из 40 · MMR и ELO markery"
-      },
-      {
-        "soon": true,
-        "title": "Страница турнира",
-        "desc": "рассадка, сила столов, live-результаты"
-      }
+      {"href": "t726.html", "title": "Страница турнира", "desc": "Обзор · Игроки · Столы · Таблица · номинации и судьи"},
+      {"href": "watch726.html", "title": "▶ Смотровая · эфиры", "desc": "четыре стола в одном окне, мои игроки"},
+      {"href": "participants.html?t=726", "title": "Участники и рейтинг", "desc": "44 игрока · MMR и ELO markery"}
     ],
     "start": "2026-12-05",
-    "accent": "#2bb39a",
-    "accent2": "#0c5c56",
+    "accent": "#f0b43c",
+    "accent2": "#e0442a",
     "liveFrom": "2026-12-05",
     "liveTo": "2026-12-06",
     "strength": {"lvl": "сильный", "rank": 10, "of": 40, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 32.0, "eq": 25.0, "pts": 28, "cplus": 30, "proj": false, "reg": 44, "exp": 44, "places": 10}

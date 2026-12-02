@@ -1,0 +1,71 @@
+{
+ "avatars": {
+  "Maverick": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1657/113c46e18eb1f0829d8677456a66a8e412e76de6.png",
+  "Ru": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1417/e1814d965c2df83eb9e7ca22f5406f2d15bcba07.png",
+  "Landing": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1481/b033e4506014e23586818760a88ede88a7b79d3d.png",
+  "Korolevich": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_461/58bb4e89d26946125a2acc449c729d44547c1485.png",
+  "Буржуй": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_287/3ddee352574f767cc2ee00cb7690d518c58915a2.png",
+  "BES": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2838/f90cfae3c6087fff30e1dacc9b221f4b51726a11.png",
+  "Сергеевна": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2168/dff414a72842031be16dfa7648b24b1bd247980c.png",
+  "TOPS": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1495/242ba9676071458139c03c4fe6781dc6bb820d82.png",
+  "Kleo": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1642/59d41b0e9f6b546a3dcd4eac04e04960001fc6f1.png",
+  "RAMZES": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_499/a4d55d9d5fa815a6c00f4e29d18ab1fba282f6fe.png",
+  "FenRiR": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_784/368f6b4dab8885958237d8a3fba26d8c3ad230d4.png",
+  "LogisticPro": "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_201/98c31a1573883b9daa1d7d4790032a6bbffa2ef0.png",
+  "Selenix": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2247/e6103c02579c9ed338c5b2e86c0930e61d179cd3.png",
+  "aptah": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1358/236f3274a9d37c8006c6d3e18edd9b8071d0ce48.png",
+  "DOVOD": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1493/1f30664fe58edefde9864af8e39d1508286597f7.png",
+  "Марселия": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_282/b43f73e347a622a29fabc839b816f78e934e28c9.png",
+  "Stimorol": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2870/274fcfb206b0de1266bf5271849afa6848faef0c.png",
+  "Продюсерка": "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_2389/688865b69c3f3de04b214c0fc2215008998d7cb6.png",
+  "Берлин": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_245/cb14a71248657cd2bd8d75958c55166568bcc84c.png",
+  "ParadoXx": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_709/dbee97c29e0e3c355d090f6dd6a1600b3b238b6c.png",
+  "Ух-Ты": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_219/178474485d455a486f03426c17ea1b7dee40e393.png",
+  "Afina": "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_2862/81dd2353160caae1683e164eff2dd7f1a10b3d7b.png",
+  "Електрик": "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_2376/f66f0e239a363fe3027b17e1a4a61fc70dca485c.png",
+  "Gangster": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2547/eb53900c47fc03a2b681bbcbe62f994021e9f4d8.png",
+  "Не Злая": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_152/5ebb58af65c0e6171372d5a0391a6805c35a8a8b.png",
+  "Sever": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_227/a2865db6058247b84f61bf8e10afbb6379699203.png",
+  "Link": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1307/96843d97fe9b9add3869edce3969301031e49ec9.png",
+  "Malvina": "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_2400/3f1f192b6d765a40eec7934da96cc8604428e37c.png",
+  "Miss Belle": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2522/7fda5ce1d63dd710c4815f81e9de1ed0e5e817bb.png",
+  "Lюц": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1050/05d587e41edd71e3a3dc89f2b04b75c964af8cfe.png",
+  "Миф": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_3/1493fad8fde203a4cb33d771a92ac1ca3d4cea97.png",
+  "qUAest0r": "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_704/cb992e7f4e61248af45ce2b424390cd9c20d1849.png",
+  "Асе": "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_3178/9733576bbd97723907da7f8eff57c8603548fe1d.png",
+  "Tapok": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_561/3b6199eba3053f42603cffa3d110a2a0a0a47d18.png",
+  "Саботаж": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_68/e5f69d0c89c3ecec9dee013970b56f8219c70d70.png",
+  "Мини": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_317/c9e2e25fbac508a1012c0a81d87406f703b3e58c.png",
+  "Capybara": "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_2866/34a5c3484ad9ba9fec299f15a147d8f72c78cc1a.png",
+  "Tripok": "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_263/4281f453dafa967aa19b4f5e30653e3719a0d317.png",
+  "mobi.": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1281/960ab7dc8267e632e25fc0116f4ee109395be241.png",
+  "Приезжий": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1013/e3660050920dad5e1a4ef9df3485e0f663d1086b.png",
+  "Гамбитик": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1413/c6d66080078a6e6d8caa51041ac10b34010971ed.png",
+  "Flame": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2589/0371b90e7ab581f2eb51a0d438b6b7d23cc20566.png",
+  "Чива": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_444/a612a160076928110ca7e40eb8be206a82442fc7.png",
+  "Urs": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_273/4dca0c50d18fde72ac7488e667b4510ad1a0b791.png"
+ },
+ "judges": {
+  "2": {
+   "name": "Кирпич",
+   "avatar": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_164/992027dc35737e051a1ad59ec823fe973cf8d59e.png"
+  },
+  "3": {
+   "name": "Yokai",
+   "avatar": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_378/7f92183f5baa092eef75c7eb10d1aaa01b7dad2e.png"
+  },
+  "4": {
+   "name": "Loki",
+   "avatar": "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_136/9038a91559c47ea8cd3ca58fc44b35ea84c881dc.png"
+  }
+ },
+ "duty": null,
+ "commentator": null,
+ "referees": [
+  {
+   "name": "YeS",
+   "avatar": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_101/07fc4320b90a9dde889cabc002d1cec60c7a5583.png",
+   "main": true
+  }
+ ]
+}
