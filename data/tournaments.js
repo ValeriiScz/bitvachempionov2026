@@ -1,3 +1,4 @@
+// MafgameStat | tournaments.js | v4.20 | 2026-12-02 | 685 Arena Moldova Cup -> finished (чемпион Магнат 13.725, Bard 12.24, Зима 12.105; MVP Магнат); таблица 1:1 с mafgame
 // MafgameStat | tournaments.js | v4.19 | 2026-12-02 | 726 Prague Cup: страница t726 (копия t801 без полуфинала), обложка организаторов, тема, смотровая watch726, 44 игрока, судьи столов 2-4 и финала
 // MafgameStat | tournaments.js | v4.18 | 2026-11-30 | 801 Dutch Open -> finished (чемпион Сью 13.51, KEX 12.82, Tommy 11.89; MVP LogisticPro; таблица mafgame 1:1)
 // MafgameStat | tournaments.js | v4.17 | 2026-11-27 | 757 MCL Europe финал -> finished (чемпион KEX 11.35, TOPS 10.68, DOVOD 7.87; MVP KEX; 16 игр)
@@ -119,10 +120,10 @@ window.TOURNAMENTS_DB = {
     "days": 2,
     "stars": 2,
     "prize": "1200 €",
-    "status": "upcoming",
+    "status": "finished",
     "reg": "closed",
-    "phase": 3,
-    "statusLabel": "Скоро · финал серии: 20 игроков, 12 игр на двух столах и финал топ-10",
+    "phase": 1,
+    "statusLabel": "Завершён · 17 игр (12 + финал 5) · чемпион Магнат",
     "eloAvg": 1022,
     "eloN": 20,
     "eloTotal": 20,
@@ -136,19 +137,21 @@ window.TOURNAMENTS_DB = {
     "start": "2026-11-28",
     "format": "12 игр × 2 стола (все играют каждую) → финал топ-10 (5 игр, ×1.3)",
     "mafgame": "https://mafgame.org/tournaments/685/view",
-    "note": "Grand Final серии Arena Moldova Cup 2026: 20 игроков по итогам десяти отборочных серий. Призовой фонд 1200 €: 450 / 250 / 150 € и 350 € MVP. Состав - подтверждённые на mafgame (20 из 20), восемь играют по регламенту замен.",
+    "note": "Завершён 29.11.2026. Чемпион - Магнат (Σ 13.725), 2-е Bard (12.24), 3-е Зима ❄️ (12.105). MVP - Магнат. Grand Final серии Arena Moldova Cup 2026: 20 игроков, 12 игр на двух столах и финал топ-10 из 5 игр (×1.3). Призовой фонд 1200 €: 450 / 250 / 150 € и 350 € MVP. Таблица 1:1 с официальной mafgame.",
+    "champion": "Магнат",
+    "top3": ["Магнат", "Bard", "Зима ❄️"],
     "accent": "#f2c230",
     "accent2": "#ffe28a",
     "sections": [
       {
         "href": "t685.html",
         "title": "Страница финала",
-        "desc": "Информация · Состав · Рассадка · Таблица · Игры"
+        "desc": "Итоги · Таблица · Игроки · Игры"
       },
       {
         "href": "watch685.html",
         "title": "▶ Смотровая · эфиры",
-        "desc": "столы, live-таблица, следить за игроком"
+        "desc": "записи эфиров"
       },
       {
         "href": "participants.html?t=685",
@@ -156,7 +159,8 @@ window.TOURNAMENTS_DB = {
         "desc": "20 из 20 · MMR и ELO markery"
       }
     ],
-    "strength": {"lvl": "ровный", "rank": 17, "of": 40, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 37.4, "eq": 25.0, "pts": 6, "cplus": 16, "proj": false, "reg": 20, "exp": 20, "places": 5}
+    "strength": {"lvl": "ровный", "rank": 17, "of": 40, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 37.4, "eq": 25.0, "pts": 6, "cplus": 16, "proj": false, "reg": 20, "exp": 20, "places": 5},
+    "mvp": "Магнат"
   },
   {
     "id": "757",
@@ -291,8 +295,8 @@ window.TOURNAMENTS_DB = {
   {
     "id": "726",
     "theme": "dovod",
-    "art": "assets/prague726_card.jpg",
-    "thumb": "assets/prague726_thumb.jpg",
+    "art": "assets/prague726_wide_card.jpg",
+    "thumb": "assets/prague726_wide_thumb.jpg",
     "artRatio": "16 / 9",
     "name": "Prague Cup 2026",
     "posterTitle": "Prague|Cup",

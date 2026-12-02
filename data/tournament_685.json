@@ -11,12 +11,12 @@
  "fee_eur": 100,
  "stars": 2,
  "format": "Финал серии: 20 игроков - 12 игр основного этапа на 2 столах (8 в первый день, 4 во второй), затем финал 10 человек (5 игр, ×1.3).",
- "closed": false,
+ "closed": true,
  "in_progress": false,
  "live_from": "2026-11-28",
  "live_to": "2026-11-29",
- "upcoming": true,
- "games_played": 0,
+ "upcoming": false,
+ "games_played": 17,
  "games_total": 17,
  "final_coef": 1.3,
  "accent": "#f2c230",
@@ -30,5 +30,421 @@
  "referees_by_table": {
   "1": "Mermaid",
   "2": "Mariposa"
- }
+ },
+ "stage_tables": {
+  "Квалификация": [
+   {
+    "name": "Зима ❄️",
+    "sigma": 9.05,
+    "ci": 0,
+    "wins": 9,
+    "games": 12
+   },
+   {
+    "name": "Магнат",
+    "sigma": 8.98,
+    "ci": 0.08,
+    "wins": 8,
+    "games": 12
+   },
+   {
+    "name": "Dron",
+    "sigma": 8.67,
+    "ci": 0.32,
+    "wins": 8,
+    "games": 12
+   },
+   {
+    "name": "Bard",
+    "sigma": 7.95,
+    "ci": 0,
+    "wins": 7,
+    "games": 12
+   },
+   {
+    "name": "Арбуз",
+    "sigma": 7.95,
+    "ci": 0,
+    "wins": 9,
+    "games": 12
+   },
+   {
+    "name": "Удача (lucky)",
+    "sigma": 7.9,
+    "ci": 0,
+    "wins": 8,
+    "games": 12
+   },
+   {
+    "name": "Runa Y",
+    "sigma": 7.5,
+    "ci": 0,
+    "wins": 6,
+    "games": 12
+   },
+   {
+    "name": "Гелиус",
+    "sigma": 7.14,
+    "ci": 0.24,
+    "wins": 6,
+    "games": 12
+   },
+   {
+    "name": "Impact",
+    "sigma": 7.05,
+    "ci": 0,
+    "wins": 7,
+    "games": 12
+   },
+   {
+    "name": "Мини",
+    "sigma": 6.47,
+    "ci": 0.32,
+    "wins": 5,
+    "games": 12
+   },
+   {
+    "name": "Maverick",
+    "sigma": 6.37,
+    "ci": 0.32,
+    "wins": 5,
+    "games": 12
+   },
+   {
+    "name": "Тян",
+    "sigma": 6.36,
+    "ci": 0.16,
+    "wins": 6,
+    "games": 12
+   },
+   {
+    "name": "Vivа",
+    "sigma": 5.65,
+    "ci": 0,
+    "wins": 5,
+    "games": 12
+   },
+   {
+    "name": "Фанта3ёр",
+    "sigma": 5.65,
+    "ci": 0,
+    "wins": 7,
+    "games": 12
+   },
+   {
+    "name": "Annvie",
+    "sigma": 5.61,
+    "ci": 0.16,
+    "wins": 5,
+    "games": 12
+   },
+   {
+    "name": "Крутой",
+    "sigma": 5.45,
+    "ci": 0,
+    "wins": 5,
+    "games": 12
+   },
+   {
+    "name": "Mosafir",
+    "sigma": 3.65,
+    "ci": 0,
+    "wins": 5,
+    "games": 12
+   },
+   {
+    "name": "Chudo",
+    "sigma": 3.05,
+    "ci": 0,
+    "wins": 3,
+    "games": 12
+   },
+   {
+    "name": "adapt",
+    "sigma": 2.5,
+    "ci": 0,
+    "wins": 4,
+    "games": 12
+   },
+   {
+    "name": "KRASNII",
+    "sigma": 1.9,
+    "ci": 0,
+    "wins": 2,
+    "games": 12
+   }
+  ],
+  "Финал": [
+   {
+    "name": "Магнат",
+    "sigma": 13.725,
+    "ci": 0.08,
+    "wins": 11,
+    "games": 5
+   },
+   {
+    "name": "Bard",
+    "sigma": 12.24,
+    "ci": 0,
+    "wins": 11,
+    "games": 5
+   },
+   {
+    "name": "Зима ❄️",
+    "sigma": 12.105,
+    "ci": 0,
+    "wins": 12,
+    "games": 5
+   },
+   {
+    "name": "Dron",
+    "sigma": 11.27,
+    "ci": 0.32,
+    "wins": 10,
+    "games": 5
+   },
+   {
+    "name": "Гелиус",
+    "sigma": 10.715,
+    "ci": 1.28,
+    "wins": 8,
+    "games": 5
+   },
+   {
+    "name": "Удача (lucky)",
+    "sigma": 10.37,
+    "ci": 0,
+    "wins": 10,
+    "games": 5
+   },
+   {
+    "name": "Арбуз",
+    "sigma": 10.16,
+    "ci": 0,
+    "wins": 11,
+    "games": 5
+   },
+   {
+    "name": "Impact",
+    "sigma": 10.04,
+    "ci": 0,
+    "wins": 9,
+    "games": 5
+   },
+   {
+    "name": "Runa Y",
+    "sigma": 9.255,
+    "ci": 0,
+    "wins": 7,
+    "games": 5
+   },
+   {
+    "name": "Мини",
+    "sigma": 9.2,
+    "ci": 0.58,
+    "wins": 7,
+    "games": 5
+   }
+  ]
+ },
+ "champion": "Магнат",
+ "winners": [
+  "Магнат",
+  "Bard",
+  "Зима ❄️"
+ ],
+ "standings": [
+  {
+   "place": 1,
+   "name": "Магнат",
+   "sigma": 13.725,
+   "stage": "финал",
+   "wins": 11,
+   "games": 5
+  },
+  {
+   "place": 2,
+   "name": "Bard",
+   "sigma": 12.24,
+   "stage": "финал",
+   "wins": 11,
+   "games": 5
+  },
+  {
+   "place": 3,
+   "name": "Зима ❄️",
+   "sigma": 12.105,
+   "stage": "финал",
+   "wins": 12,
+   "games": 5
+  },
+  {
+   "place": 4,
+   "name": "Dron",
+   "sigma": 11.27,
+   "stage": "финал",
+   "wins": 10,
+   "games": 5
+  },
+  {
+   "place": 5,
+   "name": "Гелиус",
+   "sigma": 10.715,
+   "stage": "финал",
+   "wins": 8,
+   "games": 5
+  },
+  {
+   "place": 6,
+   "name": "Удача (lucky)",
+   "sigma": 10.37,
+   "stage": "финал",
+   "wins": 10,
+   "games": 5
+  },
+  {
+   "place": 7,
+   "name": "Арбуз",
+   "sigma": 10.16,
+   "stage": "финал",
+   "wins": 11,
+   "games": 5
+  },
+  {
+   "place": 8,
+   "name": "Impact",
+   "sigma": 10.04,
+   "stage": "финал",
+   "wins": 9,
+   "games": 5
+  },
+  {
+   "place": 9,
+   "name": "Runa Y",
+   "sigma": 9.255,
+   "stage": "финал",
+   "wins": 7,
+   "games": 5
+  },
+  {
+   "place": 10,
+   "name": "Мини",
+   "sigma": 9.2,
+   "stage": "финал",
+   "wins": 7,
+   "games": 5
+  },
+  {
+   "place": 11,
+   "name": "Maverick",
+   "sigma": 6.37,
+   "stage": "квалификационные игры",
+   "wins": 5,
+   "games": 12
+  },
+  {
+   "place": 12,
+   "name": "Тян",
+   "sigma": 6.36,
+   "stage": "квалификационные игры",
+   "wins": 6,
+   "games": 12
+  },
+  {
+   "place": 13,
+   "name": "Vivа",
+   "sigma": 5.65,
+   "stage": "квалификационные игры",
+   "wins": 5,
+   "games": 12
+  },
+  {
+   "place": 14,
+   "name": "Фанта3ёр",
+   "sigma": 5.65,
+   "stage": "квалификационные игры",
+   "wins": 7,
+   "games": 12
+  },
+  {
+   "place": 15,
+   "name": "Annvie",
+   "sigma": 5.61,
+   "stage": "квалификационные игры",
+   "wins": 5,
+   "games": 12
+  },
+  {
+   "place": 16,
+   "name": "Крутой",
+   "sigma": 5.45,
+   "stage": "квалификационные игры",
+   "wins": 5,
+   "games": 12
+  },
+  {
+   "place": 17,
+   "name": "Mosafir",
+   "sigma": 3.65,
+   "stage": "квалификационные игры",
+   "wins": 5,
+   "games": 12
+  },
+  {
+   "place": 18,
+   "name": "Chudo",
+   "sigma": 3.05,
+   "stage": "квалификационные игры",
+   "wins": 3,
+   "games": 12
+  },
+  {
+   "place": 19,
+   "name": "adapt",
+   "sigma": 2.5,
+   "stage": "квалификационные игры",
+   "wins": 4,
+   "games": 12
+  },
+  {
+   "place": 20,
+   "name": "KRASNII",
+   "sigma": 1.9,
+   "stage": "квалификационные игры",
+   "wins": 2,
+   "games": 12
+  }
+ ],
+ "reconciliation": "Сверено с официальной таблицей mafgame 02.12.2026: Квалификационные игры 20/20, Финал 10/10 — совпадают до сотых.",
+ "awards": {
+  "most_valuable_players": [
+   "Магнат (4.72)",
+   "Runa Y (3.78)",
+   "Bard (3.09)"
+  ],
+  "most_valuable_mafia": [
+   "Bard (2.02)",
+   "Магнат (1.64)",
+   "Runa Y (1.48)"
+  ],
+  "most_valuable_citizen": [
+   "Магнат (3.08)",
+   "Гелиус (2.99)",
+   "Impact (2.74)"
+  ],
+  "best_don": [
+   "Магнат (3/0.29)",
+   "Runa Y (2/0.48)",
+   "Maverick (2/0.20)"
+  ],
+  "best_sheriff": [
+   "Annvie (2/0.15)",
+   "Мини (1/0.50)",
+   "Магнат (1/0.40)"
+  ],
+  "most_killed": [
+   "Мини (5)"
+  ]
+ },
+ "mvp": "Магнат"
 }

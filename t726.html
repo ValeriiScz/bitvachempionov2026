@@ -990,7 +990,7 @@ function renderTop(){
   const eloAvg=eloVals.length?Math.round(eloVals.reduce((a,b)=>a+b,0)/eloVals.length):null;const mmrVals=D.players.map(p=>num(p.r_ms_mmr)).filter(v=>v!=null);const mmrAvg=mmrVals.length?Math.round(mmrVals.reduce((a,b)=>a+b,0)/mmrVals.length):null;
   const started=(D.gp||t.games_played||0)>0;
   document.getElementById('topband').innerHTML=`
-    <div class="poster dvposter"><img src="assets/prague726_card.jpg" alt="Prague Cup 2026" onerror="this.remove()"></div></div>
+    <div class="poster dvposter"><img src="assets/prague726_wide_card.jpg" alt="Prague Cup 2026" onerror="this.remove()"></div></div>
     <div class="info"><div class="kick"><i></i>${CFG.kick}</div><h1>${CFG.h1}</h1>
       <div class="meta">${CFG.dates} · ${CFG.place} · ${D.players.length} игроков · ${CFG.tables} стола</div>
       <div class="chips">
