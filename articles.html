@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- DOVOD · articles.html · v1.0 · 2026-10-29 (03.12: + «Восемь на четыре») · раздел «Статьи»: открытые материалы (без пароля). Список — массив ARTICLES ниже; новая статья = файл в articles/ + строка в массиве. Закрытые разборы — в Лаборатории (lab.html). -->
+<!-- DOVOD · articles.html · v1.1 · 2026-12-03 · карточки без дубля заголовка: под обложкой только дата и «Читать» · v1.0 · 2026-10-29 (03.12: + «Восемь на четыре») · раздел «Статьи»: открытые материалы (без пароля). Список — массив ARTICLES ниже; новая статья = файл в articles/ + строка в массиве. Закрытые разборы — в Лаборатории (lab.html). -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Статьи — DOVOD</title>
@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-sys
 .kick{display:flex;align-items:center;gap:10px;font:700 10.5px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}.kick i{width:26px;height:2px;background:var(--cyan)}
 h1{margin:0;font:900 clamp(34px,7vw,64px)/.95 var(--disp);text-transform:uppercase;background:linear-gradient(180deg,#fff,#aeb6c4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .sub{color:var(--mut);font-size:14px;margin:10px 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:30px 18px}
 .a{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .15s,transform .15s}
 .a:hover{border-color:rgba(38,224,255,.5);transform:translateY(-2px)}
 .a img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
@@ -28,6 +28,11 @@ h1{margin:0;font:900 clamp(34px,7vw,64px)/.95 var(--disp);text-transform:upperca
 .a .m{font:700 10.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .a .t{font:800 19px/1.25 Inter}.a .d{font-size:13.5px;color:var(--mut);line-height:1.5}
 .a .go{font:800 13px/1 Inter;color:var(--cyan);margin-top:4px}
+.a .f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;min-height:48px;background:#151925;border-top:2px solid rgba(38,224,255,.35)}
+.a.pst{border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.a .f .go{margin:0}
+.a.pst img{border-bottom:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .note{margin-top:30px;font-size:12.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:14px}.note a{color:var(--mut)}
 </style>
 </head>
@@ -47,7 +52,13 @@ const ARTICLES=[
  {href:'articles/mgp-2026.html',img:'assets/articles/mgp-2026-card.jpg',date:'29.10.2026',tag:'Анонс · гонка за дюжину',title:'Финишная прямая начинается на Кипре',desc:'Mediterranean Grand-Prix: пять звёзд, день рождения федерации и почти вся гонка за дюжину за одними столами. Кто уже внутри, кто борется за три места, кто догоняет.'}
 ];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.getElementById('list').innerHTML=ARTICLES.map(a=>`<a class="a" href="${a.href}"><img src="${a.img}" alt="" loading="lazy"><div class="b"><div class="m">${esc(a.date)} · ${esc(a.tag)}</div><div class="t">${esc(a.title)}</div><div class="d">${esc(a.desc)}</div><div class="go">Читать →</div></div></a>`).join('');
+/* v1.1 (03.12): у обложек с заголовком внутри (poster:true по умолчанию) текст под картинкой не повторяем -
+   на телефоне заголовок и подводка шли дважды. Под обложкой - одна строка: дата · «Читать →». Заголовок остаётся в alt и для поиска.
+   Если у новой обложки текста нет - ставим poster:false, и под ней будет полный блок (рубрика, заголовок, подводка). */
+document.getElementById('list').innerHTML=ARTICLES.map(a=>{const P=a.poster!==false;
+  return `<a class="a${P?' pst':''}" href="${a.href}" aria-label="${esc(a.title)}"><img src="${a.img}" alt="${esc(a.title)}" loading="lazy">`+
+  (P?`<div class="f"><span class="m">${esc(a.date)}</span><span class="go">Читать →</span><span class="sr">${esc(a.title)}. ${esc(a.desc)}</span></div>`
+    :`<div class="b"><div class="m">${esc(a.date)} · ${esc(a.tag)}</div><div class="t">${esc(a.title)}</div><div class="d">${esc(a.desc)}</div><div class="go">Читать →</div></div>`)+`</a>`;}).join('');
 </script>
 <script src="/assets/share.js?v=4" defer></script>
 </body>
