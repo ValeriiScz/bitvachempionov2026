@@ -1,3 +1,4 @@
+// MafgameStat | tournaments.js | v4.19 | 2026-12-04 | 670: акцент по афише - золото #f2b632 / #ffe08a (было алый)
 // MafgameStat | tournaments.js | v4.20 | 2026-12-02 | 685 Arena Moldova Cup -> finished (чемпион Магнат 13.725, Bard 12.24, Зима 12.105; MVP Магнат); таблица 1:1 с mafgame
 // MafgameStat | tournaments.js | v4.19 | 2026-12-02 | 726 Prague Cup: страница t726 (копия t801 без полуфинала), обложка организаторов, тема, смотровая watch726, 44 игрока, судьи столов 2-4 и финала
 // MafgameStat | tournaments.js | v4.18 | 2026-11-30 | 801 Dutch Open -> finished (чемпион Сью 13.51, KEX 12.82, Tommy 11.89; MVP LogisticPro; таблица mafgame 1:1)
@@ -392,8 +393,8 @@ window.TOURNAMENTS_DB = {
     "format": "14 игр × 2 стола (все играют каждую), финального стола нет - место по сумме",
     "mafgame": "https://mafgame.org/tournaments/670/view",
     "note": "Финал серии «Васлуйская Битва 2026. Реванш», 2★, клуб mafia.md, Кишинёв. 20 игроков из десяти отборочных серий, из них 7 замен (играют вне рейтинговых баллов, но за призовые). 14 игр на двух столах, место по сумме. Призовой фонд 700 €: 350/200/100/50. Организатор и главный судья - Весная, судьи - Весная и Shepard.",
-    "accent": "#e5484d",
-    "accent2": "#ffb4a8",
+    "accent": "#f2b632",
+    "accent2": "#ffe08a",
     "sections": [
       {
         "href": "t670.html",

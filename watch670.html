@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <script>/* DOVOD v2-redirect · 2026-11-14 · основная смотровая теперь watch2.html; прежняя - ?old=1 */(function(){var q=new URLSearchParams(location.search);if(q.get('old')!=='1'){var tb=q.get('tb');location.replace('watch2.html?id=670'+(tb?'&tb='+encodeURIComponent(tb):''));}})();</script>
-<!-- DOVOD · watch670.html · v1.0 · 2026-12-04 · смотровая «Васлуйская Битва 2026. Реванш» (2 стола, 14 игр, без финального стола) - копия watch670 v1.0. Основная смотровая - watch2.html?id=670 (сюда редирект сверху).-->
+<!-- DOVOD · watch670.html · v1.1 · 2026-12-04 · тема по афише: золото, багрянец, триколор Молдовы · v1.0 · 2026-12-04 · смотровая «Васлуйская Битва 2026. Реванш» (2 стола, 14 игр, без финального стола) - копия watch670 v1.0. Основная смотровая - watch2.html?id=670 (сюда редирект сверху).-->
 <!-- DOVOD · watch673.html (канон) · v1.0 · 2026-10-09 · «Смотровая» Чемпионата Молдовы 2026 (mafgame 673): все трансляции столов в одном окне.
      Назначение: зрителю с телефона — один эфир + переключатель столов + «кто за столом сейчас»; режим «Все столы» (на телефоне стопкой,
      повёрнутый телефон и комп — в ряд / «большой + два»); «Следить за игроком» — эфир сам переходит на его стол в каждой новой игре.
@@ -154,6 +154,10 @@ button{font:inherit;color:inherit}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#11141d;border:1px solid var(--cyan);color:var(--ink);padding:10px 14px;border-radius:10px;font-size:13px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none;max-width:92vw}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.status .live::before{animation:none}}
+  /* ── watch670 v1.1 (04.12.2026): тема по афише организаторов - золото и багрянец, триколор Молдовы ── */
+  :root{--cyan:#f2b632;--yel:#ffe08a;--bg:#0a0606;--panel:#140c0b;--panel2:#1c1210;--line:rgba(242,182,50,.22);}
+  body{background:radial-gradient(900px 520px at 85% -10%,rgba(216,38,58,.20),transparent 60%),radial-gradient(800px 520px at -10% 110%,rgba(0,70,174,.16),transparent 60%),var(--bg)!important;}
+  body::before{content:"";position:fixed;left:0;right:0;top:0;height:3px;z-index:99;background:linear-gradient(90deg,#0046ae 0 33.33%,#ffd200 33.33% 66.66%,#cc092f 66.66%);pointer-events:none}
 </style>
 <style id="dvcrumbcss">
 .dv-crumb{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:11px 14px;margin:0;
