@@ -19,7 +19,8 @@
    "D": 1125,
    "E": 925
   },
-  "roster_snap": "2026-12-04"
+  "roster_snap": "2026-12-04",
+  "elo_snap": "2026-12-04"
  },
  "players": [
   {
@@ -45,7 +46,7 @@
    "mg_rank": null,
    "m_rank": null,
    "mk_match": "id",
-   "elo_snap": "2026-12-02",
+   "elo_snap": "2026-12-04",
    "ms": {
     "id": 1309,
     "rating": 1396.8,
@@ -57,7 +58,7 @@
    "r_ms_mmr": 1396.8,
    "r_ms_rank": 494,
    "r_ms_tier": "C",
-   "r_rank": 1331,
+   "r_rank": 1332,
    "mk_last": "2026-11-28"
   },
   {
@@ -72,7 +73,14 @@
    "added": "2026-12-04",
    "series": null,
    "series_place": null,
-   "series_score": null
+   "series_score": null,
+   "markery_id": 16545,
+   "r_elo_cur": 1014,
+   "r_rank": 1628,
+   "r_tier": "C",
+   "elo_snap": "2026-12-04",
+   "mk_match": "uid",
+   "mk_last": "2026-07-05"
   },
   {
    "nick": "Vivа",
@@ -97,7 +105,7 @@
    "mg_rank": null,
    "m_rank": null,
    "mk_match": "id",
-   "elo_snap": "2026-12-02",
+   "elo_snap": "2026-12-04",
    "ms": {
     "id": 1289,
     "rating": 1214.4,
@@ -135,7 +143,7 @@
    "mg_rank": null,
    "m_rank": null,
    "mk_match": "id",
-   "elo_snap": "2026-12-02",
+   "elo_snap": "2026-12-04",
    "ms": {
     "id": 1353,
     "rating": 1367.4,
@@ -173,7 +181,7 @@
    "mg_rank": null,
    "m_rank": null,
    "mk_match": "id",
-   "elo_snap": "2026-12-02",
+   "elo_snap": "2026-12-04",
    "ms": {
     "id": 682,
     "rating": 1922.2,
@@ -205,19 +213,19 @@
    "country": "Молдова",
    "flag": "🇲🇩",
    "markery_id": 16434,
-   "r_elo_cur": 1048,
+   "r_elo_cur": 1061,
    "r_tier": "C",
    "r_elo_ly": null,
    "mg_rank": null,
    "m_rank": null,
    "mk_match": "id",
-   "elo_snap": "2026-11-13",
+   "elo_snap": "2026-12-04",
    "ms": null,
    "r_ms_mmr": 1573.1,
    "r_ms_rank": 219,
    "r_ms_tier": "B",
-   "r_rank": 782,
-   "mk_last": "2026-10-10"
+   "r_rank": 641,
+   "mk_last": "2026-11-14"
   },
   {
    "nick": "Док",
@@ -236,19 +244,19 @@
    "country": "Молдова",
    "flag": "🇲🇩",
    "markery_id": 19255,
-   "r_elo_cur": 963,
+   "r_elo_cur": 950,
    "r_tier": "D",
    "r_elo_ly": null,
    "mg_rank": null,
    "m_rank": null,
    "mk_match": "id",
-   "elo_snap": "2026-11-13",
+   "elo_snap": "2026-12-04",
    "ms": null,
    "r_ms_mmr": 1333.6,
    "r_ms_rank": null,
    "r_ms_tier": "D",
-   "r_rank": 6949,
-   "mk_last": "2026-11-01"
+   "r_rank": 7451,
+   "mk_last": "2026-11-14"
   },
   {
    "nick": "Impact",
@@ -273,7 +281,7 @@
    "mg_rank": null,
    "m_rank": null,
    "mk_match": "id",
-   "elo_snap": "2026-12-02",
+   "elo_snap": "2026-12-04",
    "ms": {
     "id": 65538,
     "rating": 1511.1,
@@ -311,13 +319,13 @@
    "mg_rank": null,
    "m_rank": null,
    "mk_match": "id",
-   "elo_snap": "2026-11-13",
+   "elo_snap": "2026-12-04",
    "ms": null,
    "r_ms_mmr": 1908.6,
    "r_ms_rank": 51,
    "r_ms_tier": "S",
-   "r_rank": 69,
-   "mk_last": "2026-11-01"
+   "r_rank": 71,
+   "mk_last": "2026-11-14"
   },
   {
    "nick": "Shokerkill",
@@ -331,7 +339,14 @@
    "added": "2026-12-04",
    "series": null,
    "series_place": null,
-   "series_score": null
+   "series_score": null,
+   "markery_id": 19045,
+   "r_elo_cur": 977,
+   "r_rank": 6118,
+   "r_tier": "D",
+   "elo_snap": "2026-12-04",
+   "mk_match": "uid",
+   "mk_last": "2026-06-06"
   },
   {
    "nick": "Stalker",
@@ -356,13 +371,13 @@
    "mg_rank": null,
    "m_rank": null,
    "mk_match": "id",
-   "elo_snap": "2026-11-13",
+   "elo_snap": "2026-12-04",
    "ms": null,
    "r_ms_mmr": 1333.6,
    "r_ms_rank": null,
    "r_ms_tier": "D",
-   "r_rank": 7143,
-   "mk_last": "2026-11-07"
+   "r_rank": 7125,
+   "mk_last": "2026-11-14"
   },
   {
    "nick": "Chudo",
@@ -387,7 +402,7 @@
    "mg_rank": null,
    "m_rank": null,
    "mk_match": "id",
-   "elo_snap": "2026-12-02",
+   "elo_snap": "2026-12-04",
    "ms": {
     "id": 1369,
     "rating": 1339.7,
@@ -425,7 +440,7 @@
    "mg_rank": null,
    "m_rank": null,
    "mk_match": "id",
-   "elo_snap": "2026-12-02",
+   "elo_snap": "2026-12-04",
    "ms": {
     "id": 1370,
     "rating": 1359.4,
@@ -463,7 +478,7 @@
    "mg_rank": null,
    "m_rank": null,
    "mk_match": "id",
-   "elo_snap": "2026-12-02",
+   "elo_snap": "2026-12-04",
    "ms": {
     "id": 65551,
     "rating": 1572.1,
@@ -501,7 +516,7 @@
    "mg_rank": null,
    "m_rank": null,
    "mk_match": "id",
-   "elo_snap": "2026-12-02",
+   "elo_snap": "2026-12-04",
    "ms": {
     "id": 1493,
     "rating": 1310.4,
@@ -533,19 +548,19 @@
    "country": "Молдова",
    "flag": "🇲🇩",
    "markery_id": 18864,
-   "r_elo_cur": 1017,
+   "r_elo_cur": 1025,
    "r_tier": "C",
    "r_elo_ly": null,
    "mg_rank": null,
    "m_rank": null,
    "mk_match": "id",
-   "elo_snap": "2026-11-13",
+   "elo_snap": "2026-12-04",
    "ms": null,
    "r_ms_mmr": 1454.3,
    "r_ms_rank": null,
    "r_ms_tier": "C",
-   "r_rank": 1474,
-   "mk_last": "2026-08-02"
+   "r_rank": 1207,
+   "mk_last": "2026-11-25"
   },
   {
    "nick": "Гелиус",
@@ -570,7 +585,7 @@
    "mg_rank": null,
    "m_rank": null,
    "mk_match": "id",
-   "elo_snap": "2026-12-02",
+   "elo_snap": "2026-12-04",
    "ms": {
     "id": 678,
     "rating": 1693.3,
@@ -602,13 +617,13 @@
    "country": "",
    "flag": "",
    "markery_id": 19165,
-   "r_elo_cur": 999,
+   "r_elo_cur": 1016,
    "r_tier": "C",
    "r_elo_ly": 989,
    "mg_rank": 117,
    "m_rank": null,
-   "mk_match": "uid",
-   "elo_snap": "2026-10-30",
+   "mk_match": "id",
+   "elo_snap": "2026-12-04",
    "ms": {
     "id": 1837,
     "rating": 1498.0,
@@ -620,7 +635,8 @@
    "r_ms_mmr": 1498.0,
    "r_ms_rank": null,
    "r_ms_tier": "C",
-   "r_rank": 3252
+   "r_rank": 1547,
+   "mk_last": "2026-10-31"
   },
   {
    "nick": "Амфибия",
@@ -639,19 +655,19 @@
    "country": "Молдова",
    "flag": "🇲🇩",
    "markery_id": 22764,
-   "r_elo_cur": 997,
-   "r_tier": "C",
+   "r_elo_cur": 989,
+   "r_tier": "D",
    "r_elo_ly": null,
    "mg_rank": null,
    "m_rank": null,
    "mk_match": "id",
-   "elo_snap": "2026-11-13",
+   "elo_snap": "2026-12-04",
    "ms": null,
    "r_ms_mmr": 1489.4,
    "r_ms_rank": null,
    "r_ms_tier": "C",
-   "r_rank": 3546,
-   "mk_last": "2026-10-31"
+   "r_rank": 4865,
+   "mk_last": "2026-11-14"
   },
   {
    "nick": "Дядя",
@@ -665,7 +681,14 @@
    "added": "2026-12-04",
    "series": null,
    "series_place": null,
-   "series_score": null
+   "series_score": null,
+   "markery_id": 21512,
+   "r_elo_cur": 990,
+   "r_rank": 4746,
+   "r_tier": "D",
+   "elo_snap": "2026-12-04",
+   "mk_match": "uid",
+   "mk_last": "2026-11-25"
   }
  ]
 }
