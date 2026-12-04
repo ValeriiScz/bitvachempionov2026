@@ -86,8 +86,7 @@ jobs:
         run: |
           git config user.name  "dovod-bot"
           git config user.email "noreply@dovod-mafia.com"
-          FILES="vault/race.json data/series2026.js data/race2026.js"   # 04.12.2026: + открытая копия, гонка без пароля
-          #   # 19.10.2026: calendar.html и meta.js больше НЕ копируем (затирали свежий снимок refresh-data) — top50 ставится заново на свежем main
+          FILES="vault/race.json data/series2026.js"   # 19.10.2026: calendar.html и meta.js больше НЕ копируем (затирали свежий снимок refresh-data) — top50 ставится заново на свежем main
           DIRS="data/research/ledger data/research/series"
           rm -rf /tmp/gen && mkdir -p /tmp/gen
           for f in $FILES; do mkdir -p /tmp/gen/$(dirname $f); cp $f /tmp/gen/$f; done
