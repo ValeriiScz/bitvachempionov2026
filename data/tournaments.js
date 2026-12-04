@@ -293,6 +293,126 @@ window.TOURNAMENTS_DB = {
     "strength": {"lvl": "элитный", "rank": 4, "of": 41, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 28.0, "eq": 25.0, "pts": 26, "cplus": 19, "proj": false, "reg": 33, "exp": 33, "places": 10}
   },
   {
+    "id": "670",
+    "theme": "dovod",
+    "art": "assets/vaslui670_card.jpg",
+    "thumb": "assets/vaslui670_thumb.jpg",
+    "artRatio": "16 / 9",
+    "page": "t670.html",
+    "watch": "watch670.html",
+    "name": "Васлуйская Битва 2026. Реванш",
+    "posterTitle": "Васлуйская|Битва",
+    "dates": "5-6 декабря 2026",
+    "city": "Кишинёв",
+    "country": "Молдова",
+    "players": 20,
+    "days": 2,
+    "stars": 2,
+    "prize": "700 €",
+    "status": "upcoming",
+    "reg": "closed",
+    "phase": 2,
+    "statusLabel": "Скоро · финал серии · 20 из 20 · рассадка опубликована",
+    "mmrAvg": 1487,
+    "mmrN": 17,
+    "mmrTiers": {
+      "C": 6,
+      "-": 3,
+      "D": 5,
+      "S": 2,
+      "B": 3,
+      "A": 1
+    },
+    "mmrTop": [
+      [
+        "Bard",
+        1922,
+        "S",
+        "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1031/1fa426591383a408e84f609803cd3197c731dade.png"
+      ],
+      [
+        "Білий",
+        1909,
+        "S",
+        "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_21/3aef373a6b5b3d37237f963dd9006ebbaa583b04.png"
+      ],
+      [
+        "Гелиус",
+        1693,
+        "A",
+        "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1225/6909824e7e8ea37161592e938b3973869e0e5423.png"
+      ],
+      [
+        "Mermaid",
+        1573,
+        "B",
+        "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1063/69cfe81d666c583bea5148278d07fb3f07e09aff.png"
+      ],
+      [
+        "Тян",
+        1572,
+        "B",
+        "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_3041/944ff7b2056ca906fcaaa174df015ae3ca8c3e0f.png"
+      ],
+      [
+        "Impact",
+        1511,
+        "B",
+        "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2959/e55997598c21776a0627a84ced49f45df987205c.png"
+      ],
+      [
+        "Rivierra",
+        1498,
+        "C",
+        "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2397/ccd8ee17af8f32f5da086806eebb41c54739998b.png"
+      ],
+      [
+        "Амфибия",
+        1489,
+        "C",
+        "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_2942/994ab60d53813eb61dcdf6382a54421a415ac1b3.png"
+      ],
+      [
+        "Динозавр",
+        1454,
+        "C",
+        "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_2137/448b5bea0111a717a0c7eb42e508ed5c360efb5d.png"
+      ],
+      [
+        "KRASNII",
+        1397,
+        "C",
+        "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2337/58436cd9de6a9b8348c93e505db938f4fc267998.png"
+      ]
+    ],
+    "organizer": "mafia.md · организатор и главный судья Весная",
+    "liveFrom": "2026-12-05",
+    "liveTo": "2026-12-06",
+    "start": "2026-12-05",
+    "format": "14 игр × 2 стола (все играют каждую), финального стола нет - место по сумме",
+    "mafgame": "https://mafgame.org/tournaments/670/view",
+    "note": "Финал серии «Васлуйская Битва 2026. Реванш», 2★, клуб mafia.md, Кишинёв. 20 игроков из десяти отборочных серий, из них 7 замен (играют вне рейтинговых баллов, но за призовые). 14 игр на двух столах, место по сумме. Призовой фонд 700 €: 350/200/100/50. Организатор и главный судья - Весная, судьи - Весная и Shepard.",
+    "accent": "#e5484d",
+    "accent2": "#ffb4a8",
+    "sections": [
+      {
+        "href": "t670.html",
+        "title": "Страница турнира",
+        "desc": "Обзор · Игроки · Столы · Таблица"
+      },
+      {
+        "href": "watch670.html",
+        "title": "▶ Смотровая · эфиры",
+        "desc": "два стола в одном окне, мои игроки"
+      },
+      {
+        "href": "participants.html?t=670",
+        "title": "Участники и рейтинг",
+        "desc": "20 игроков · MMR и ELO markery"
+      }
+    ]
+  },
+  {
     "id": "726",
     "theme": "dovod",
     "art": "assets/prague726_wide_card.jpg",
