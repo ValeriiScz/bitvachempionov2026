@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""run_all.py · v1.3 · 2026-11-23 (+ finish: блок «Финишная прямая», нужен scipy) · v1.2 · 2026-10-21 · пересбор 10.11.2026 вручную после свежих заявок mafgame (Gangster — Prague Cup); бот-коммит данных не запускает пересбор гонки (GITHUB_TOKEN) (+ whatif: 12 сценариев «что если» → RACE.whatif) · v1.1 · 2026-09-21 (+ update_top50: D.top50 календаря и ratingUpdated в meta.js) · v1.0 — весь конвейер «Гонки за золотую дюжину» одной командой.
+"""run_all.py · v1.4 · 2026-12-04 (+ открытая копия data/race2026.js: гонка без пароля) · v1.3 · 2026-11-23 (+ finish: блок «Финишная прямая», нужен scipy) · v1.2 · 2026-10-21 · пересбор 10.11.2026 вручную после свежих заявок mafgame (Gangster — Prague Cup); бот-коммит данных не запускает пересбор гонки (GITHUB_TOKEN) (+ whatif: 12 сценариев «что если» → RACE.whatif) · v1.1 · 2026-09-21 (+ update_top50: D.top50 календаря и ratingUpdated в meta.js) · v1.0 — весь конвейер «Гонки за золотую дюжину» одной командой.
 Шаги: recal (прогноз 3000 сезонов) → scenarios3 (планки 1/2/3) → tickets → plan2 → build_race (race2026.js)
       → encrypt_race (vault/race.json, пароль из RACE_PASS) → build_series (data/series2026.js) → update_top50 (calendar.html D.top50, data/meta.js) → bump CACHE_VERSION в sw.js.
 Окружение: GD_REPO (корень репо; по умолчанию — три уровня вверх от этого файла), GD_T (дата снимка, по умолчанию сегодня),
@@ -35,6 +35,8 @@ step('encrypt',    'encrypt_race.py', plain, vault, '--pass', PASS)
 step('build_series','build_series.py')
 step('top50+дата рейтинга','update_top50.py')
 shutil.copy(os.path.join(OUT,'series2026.js'), os.path.join(REPO,'data','series2026.js'))
+# v1.4 (04.12.2026): гонка открыта без пароля (решение Валерия) - открытая копия данных для race.html
+shutil.copy(plain, os.path.join(REPO,'data','race2026.js'))
 if '--keep-plain' not in sys.argv: os.remove(plain)
 if '--no-sw' not in sys.argv:
     sw=os.path.join(REPO,'sw.js'); s=open(sw,encoding='utf-8').read()
