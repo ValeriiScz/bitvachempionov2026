@@ -8,7 +8,7 @@
   "fee": "0.00",
   "stars": 2,
   "expected": 20,
-  "players_confirmed": 20,
+  "players_confirmed": 21,
   "rating_note": "Состав - подтверждённые на mafgame (снимок 04.12: 20 из 20, из них 7 замен). MMR - mafiastats.com (у новых для сайта игроков подтянется роботом); ELO/тир - markery.online, последний снимок по игроку.",
   "ms_ladder": {
    "L": 1950,
@@ -19,7 +19,7 @@
    "D": 1125,
    "E": 925
   },
-  "roster_snap": "2026-12-04",
+  "roster_snap": "2026-12-05",
   "elo_snap": "2026-12-04"
  },
  "players": [
@@ -689,6 +689,34 @@
    "elo_snap": "2026-12-04",
    "mk_match": "uid",
    "mk_last": "2026-11-25"
+  },
+  {
+   "nick": "Мишка Япончик",
+   "uid": 3112,
+   "real": "Михаил",
+   "av": "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_3112/a80bcc64dfe86ecdc3b46bcb7a3dabc23ffeee83.png",
+   "status": "confirmed",
+   "club": "Decem Mafia Club",
+   "cc": null,
+   "country": null,
+   "flag": null,
+   "markery_id": null,
+   "r_elo_cur": null,
+   "r_tier": null,
+   "r_elo_ly": null,
+   "mg_rank": null,
+   "m_rank": null,
+   "player_number": 21,
+   "mk_match": null,
+   "elo_snap": null,
+   "series": null,
+   "series_place": null,
+   "series_score": null,
+   "ms": null,
+   "r_ms_mmr": 1483.8,
+   "r_ms_rank": null,
+   "r_ms_tier": "C",
+   "added": "2026-12-05"
   }
  ]
 }

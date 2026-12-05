@@ -315,9 +315,9 @@ window.TOURNAMENTS_DB = {
     "phase": 2,
     "statusLabel": "Скоро · финал серии · 20 из 20 · рассадка опубликована",
     "mmrAvg": 1487,
-    "mmrN": 17,
-    "mmrTiers": {"S": 2, "A": 1, "B": 3, "C": 6, "D": 5, "-": 3},
-    "mmrTop": [["Bard", 1922, "S", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1031/1fa426591383a408e84f609803cd3197c731dade.png"], ["Білий", 1909, "S", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_21/3aef373a6b5b3d37237f963dd9006ebbaa583b04.png"], ["Гелиус", 1693, "A", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1225/6909824e7e8ea37161592e938b3973869e0e5423.png"], ["Mermaid", 1573, "B", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1063/69cfe81d666c583bea5148278d07fb3f07e09aff.png"], ["Тян", 1572, "B", "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_3041/944ff7b2056ca906fcaaa174df015ae3ca8c3e0f.png"], ["Impact", 1511, "B", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2959/e55997598c21776a0627a84ced49f45df987205c.png"], ["Rivierra", 1498, "C", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2397/ccd8ee17af8f32f5da086806eebb41c54739998b.png"], ["Амфибия", 1489, "C", "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_2942/994ab60d53813eb61dcdf6382a54421a415ac1b3.png"], ["Динозавр", 1454, "C", "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_2137/448b5bea0111a717a0c7eb42e508ed5c360efb5d.png"], ["KRASNII", 1397, "C", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2337/58436cd9de6a9b8348c93e505db938f4fc267998.png"]],
+    "mmrN": 18,
+    "mmrTiers": {"S": 2, "A": 1, "B": 3, "C": 7, "D": 5, "-": 3},
+    "mmrTop": [["Bard", 1922, "S", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1031/1fa426591383a408e84f609803cd3197c731dade.png"], ["Білий", 1909, "S", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_21/3aef373a6b5b3d37237f963dd9006ebbaa583b04.png"], ["Гелиус", 1693, "A", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1225/6909824e7e8ea37161592e938b3973869e0e5423.png"], ["Mermaid", 1573, "B", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1063/69cfe81d666c583bea5148278d07fb3f07e09aff.png"], ["Тян", 1572, "B", "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_3041/944ff7b2056ca906fcaaa174df015ae3ca8c3e0f.png"], ["Impact", 1511, "B", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2959/e55997598c21776a0627a84ced49f45df987205c.png"], ["Rivierra", 1498, "C", "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2397/ccd8ee17af8f32f5da086806eebb41c54739998b.png"], ["Амфибия", 1489, "C", "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_2942/994ab60d53813eb61dcdf6382a54421a415ac1b3.png"], ["Мишка Япончик", 1484, "C", "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_3112/a80bcc64dfe86ecdc3b46bcb7a3dabc23ffeee83.png"], ["Динозавр", 1454, "C", "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_2137/448b5bea0111a717a0c7eb42e508ed5c360efb5d.png"]],
     "organizer": "mafia.md · организатор и главный судья Весная",
     "liveFrom": "2026-12-05",
     "liveTo": "2026-12-06",
@@ -344,7 +344,7 @@ window.TOURNAMENTS_DB = {
         "desc": "20 игроков · MMR и ELO markery"
       }
     ],
-    "strength": {"lvl": "ровный", "rank": 23, "of": 43, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 39.9, "eq": 25.0, "pts": 5, "cplus": 12, "proj": false, "reg": 20, "exp": 20, "places": 5}
+    "strength": {"lvl": "ровный", "rank": 23, "of": 43, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 40.0, "eq": 25.0, "pts": 5, "cplus": 13, "proj": false, "reg": 21, "exp": 20, "places": 5}
   },
   {
     "id": "726",
