@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- DOVOD · t726.html · v1.1 · 2026-12-04 · судья стола 1 - YeS (он же главный и финал); эфиры из плейлиста MAFGAME в data/streams_726.json · v1.0 · 2026-12-02 · Prague Cup 2026 (mafgame 726, Прага, 5–6 декабря, 3★): копия t801 v1.7 (свежий движок: MMR, пропуск по рассадке, залы, таблицы закрытого турнира 1:1) без полуфинала — 11 игр отбора на 4 столах (44 игрока, в каждой игре четверо отдыхают) → финал топ-10 из 4 игр (×1.3). Тема — по постеру организатора: тёмно-бордовый, янтарный огонь, кремовый заголовок Oswald, золотые звёзды; номинации и судьи — обложки организаторов.
+<!-- DOVOD · t726.html · v1.2 · 2026-12-05 · формат по mafgame: 40 игроков, 12 игр отбора (каждый играет все 12), финал топ-10 из 4 игр · v1.1 · 2026-12-04 · судья стола 1 - YeS (он же главный и финал); эфиры из плейлиста MAFGAME в data/streams_726.json · v1.0 · 2026-12-02 · Prague Cup 2026 (mafgame 726, Прага, 5–6 декабря, 3★): копия t801 v1.7 (свежий движок: MMR, пропуск по рассадке, залы, таблицы закрытого турнира 1:1) без полуфинала — 11 игр отбора на 4 столах (44 игрока, в каждой игре четверо отдыхают) → финал топ-10 из 4 игр (×1.3). Тема — по постеру организатора: тёмно-бордовый, янтарный огонь, кремовый заголовок Oswald, золотые звёзды; номинации и судьи — обложки организаторов.
      Данные: data/*_726* (состав, рассадка и игры — live с mafgame через live.js; эфиры — data/streams_726.json). Смотровая — watch2.html?id=726. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prague Cup 2026 — DOVOD</title>
-<meta name="description" content="Prague Cup 2026, Прага, 5–6 декабря, 3★: 44 игрока, MMR и ELO, рассадка, сила столов, live-таблица, прогноз, номинации.">
+<meta name="description" content="Prague Cup 2026, Прага, 5–6 декабря, 3★: 40 игроков, MMR и ELO, рассадка, сила столов, live-таблица, прогноз, номинации.">
 <link rel="icon" href="assets/icons/icon-32.png" sizes="32x32">
 <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
@@ -871,8 +871,8 @@ const TIER_ORD={L:-1,S:0,A:1,B:2,C:3,D:4,E:5,F:6};
 /* ── КОНФИГ ТУРНИРА: новый турнир = копия файла + правка этого блока + data/*_{id}* ── */
 const CFG={id:'726',ls:'t726_',name:'Prague Cup 2026',short:'Prague Cup',kick:'Prague Cup · 3★ · Прага',h1:'<b>Prague</b> Cup 2026',
   dates:'5–6 декабря 2026',place:'Прага',startLab:'старт 5 декабря',startShort:'05.12',
-  quals:11,tables:4,semiN:10,semis:0,finalN:10,finals:4,fmt:'11+4',
-  intro:'Трёхзвёздочный турнир клуба Adrenaline в Праге, 5–6 декабря: 44 игрока, 11 игр отбора на четырёх столах (у каждого по 10, в каждой игре четверо отдыхают), затем финал топ‑10 из четырёх игр (×1.3, баллы отбора сохраняются). Главный судья — YeS, организатор — Чива. Судьи за столами: стол 1 и финал - YeS, стол 2 - Кирпич, стол 3 - Yokai, стол 4 - Loki. Взнос 100 €. Адрес: Kolbenova 942/38a, языковой институт ICJ.',
+  quals:12,tables:4,semiN:10,semis:0,finalN:10,finals:4,fmt:'12+4',
+  intro:'Трёхзвёздочный турнир клуба Adrenaline в Праге, 5–6 декабря: 40 игроков, 12 игр отбора на четырёх столах (каждый играет все 12), затем финал топ-10 из четырёх игр (×1.3, баллы отбора сохраняются). Главный судья — YeS, организатор — Чива. Судьи за столами: стол 1 и финал - YeS, стол 2 - Кирпич, стол 3 - Yokai, стол 4 - Loki. Взнос 100 €. Адрес: Kolbenova 942/38a, языковой институт ICJ.',
   watch:'watch2.html?id=726',mafgame:'https://mafgame.org/tournaments/726/view'};
 const START='2026-12-05T10:00:00+01:00'; /* ГИПОТЕЗА: время старта на mafgame не указано — 10:00 по Праге до расписания организатора */
 const DEF_AV='https://mafgame.org/build/assets/avatar-default2-33e44bae.png';
@@ -1043,7 +1043,7 @@ const RENDER={
     const eloAvg=eloVals.length?Math.round(eloVals.reduce((a,b)=>a+b,0)/eloVals.length):null;const mmrVals=D.players.map(p=>num(p.r_ms_mmr)).filter(v=>v!=null);const mmrAvg=mmrVals.length?Math.round(mmrVals.reduce((a,b)=>a+b,0)/mmrVals.length):null;
     const stats=`<div class="stats">
       <div class="stat"><div class="k">Формат</div><div class="v">${CFG.fmt}<small> игр</small></div></div>
-      <div class="stat"><div class="k">Игроков</div><div class="v">${D.players.length}<small> · по 10 игр из 11</small></div></div>
+      <div class="stat"><div class="k">Игроков</div><div class="v">${D.players.length}<small> · все 12 игр</small></div></div>
       <div class="stat"><div class="k">Столов</div><div class="v">${CFG.tables}<small> · ${CFG.tables*10} мест</small></div></div>
       <div class="stat"><div class="k">Ср. ELO</div><div class="v">${eloAvg!=null?eloAvg:'—'}<small> markery</small></div></div>${mmrAvg!=null?`<div class="stat"><div class="k">Ср. MMR</div><div class="v">${mmrAvg}<small> mafiastats</small></div></div>`:''}
       <div class="stat"><div class="k">Звёзд</div><div class="v">${t.stars||4}<small> ★ mafgame</small></div></div></div>`;
@@ -1071,7 +1071,7 @@ const RENDER={
   seating(){
     if(!D.games.length)return `<div class="view"><div class="secttl">&#9638; Интерактивная рассадка</div><div class="panel"><div class="stub"><div class="si">&#9638;</div><h3>Рассадка недоступна</h3><p>Данные рассадки не загрузились.</p></div></div></div>`;
     return `<div class="view"><div class="secttl">&#9638; Интерактивная рассадка</div>${roomsPanel()}
-      <div class="note" style="margin:0 0 12px">${CFG.quals} игр × ${CFG.tables} стола · каждый играет 10 из 11 (одну отдыхает) · тап по игроку — все его столы. Цветная метка у стола — его сила по MMR (см. «Сила столов»).</div>
+      <div class="note" style="margin:0 0 12px">${CFG.quals} игр × ${CFG.tables} стола · каждый играет все 12 · тап по игроку — все его столы. Цветная метка у стола — его сила по MMR (см. «Сила столов»).</div>
       <div id="seatArea"></div></div>`;
   },
   streams(){return `<div class="view"><div class="secttl">&#9654; Трансляции</div>${window.DVST?DVST.html(CFG,D):streamsPanel()}</div>`;},
@@ -1323,7 +1323,7 @@ function pcRefsPanel(){const R=[['стол 1 и финал','Г-н YeS · гла
 function pcNomPanel(){const N=[['mvp','MVP'],['red','Лучший красный'],['black','Лучший чёрный'],['don','Лучший дон'],['sheriff','Лучший шериф'],['killed','Самый убиваемый']];
   return `<div class="panel"><h3>Номинации</h3><div class="pcgal">`+N.map(n=>`<figure><img src="assets/prague726_nom_${n[0]}.jpg" alt="${esc(n[1])}" loading="lazy"><figcaption>${esc(n[1])}</figcaption></figure>`).join('')+`</div><div class="note" style="margin-top:8px">Награды турнира — по итогам mafgame (MVP, лучшие по ролям, чаще всех убит). После закрытия турнира здесь будут победители.</div></div>`;}
 function stagesPanel(){return `<div class="panel"><h3>Формат: 2 стадии</h3><div class="stages">
-    <div class="stage"><span class="sbadge">${CFG.startLab}</span><div class="sn">Квалификация</div><div class="sg">${CFG.quals} игр · ${CFG.tables} стола · каждый играет 10</div><div class="sd">Все ${D.players.length} играют отбор, в каждой игре четверо отдыхают — у каждого 10 игр из 11. По сумме — топ‑${CFG.finalN} в финал.</div></div>
+    <div class="stage"><span class="sbadge">${CFG.startLab}</span><div class="sn">Квалификация</div><div class="sg">${CFG.quals} игр · ${CFG.tables} стола · каждый играет все 12</div><div class="sd">Все ${D.players.length} играют все 12 игр отбора, без пропусков. По сумме — топ‑${CFG.finalN} в финал.</div></div>
     <div class="stage"><span class="sbadge">×1.3</span><div class="sn">Финал</div><div class="sg">${CFG.finals} игры · топ‑${CFG.finalN} · один стол</div><div class="sd">Баллы отбора сохраняются, все баллы финала идут с коэффициентом 1.3 (по данным платформы).</div></div></div></div>`;}
 
 

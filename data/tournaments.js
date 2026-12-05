@@ -357,12 +357,12 @@ window.TOURNAMENTS_DB = {
     "dates": "5-6 декабря 2026",
     "city": "Прага",
     "country": "Чехия",
-    "players": 44,
+    "players": 40,
     "days": 2,
     "stars": 3,
     "status": "upcoming",
     "phase": 2,
-    "statusLabel": "Скоро · 44 из 44 · страница турнира готова, ждём рассадку",
+    "statusLabel": "Скоро · 40 из 40 · страница турнира готова, ждём рассадку",
     "eloAvg": 1064,
     "eloN": 41,
     "eloTotal": 43,
@@ -374,11 +374,11 @@ window.TOURNAMENTS_DB = {
     "page": "t726.html",
     "watch": "watch726.html",
     "mafgame": "https://mafgame.org/tournaments/726/view",
-    "note": "mafgame: 3★, 44 игрока, взнос 100 €, клуб Adrenaline, орг Чива, главный судья YeS. Формат: 11 игр отбора на 4 столах (у каждого 10), финал топ-10 из 4 игр (×1.3). Судьи столов: 1 и финал - YeS, 2 - Кирпич, 3 - Yokai, 4 - Loki. Адрес: Kolbenova 942/38a (ICJ).",
+    "note": "mafgame: 3★, 40 игроков, взнос 100 €, клуб Adrenaline, орг Чива, главный судья YeS. Формат: 12 игр отбора на 4 столах (каждый играет все 12), финал топ-10 из 4 игр (×1.3). Судьи столов: 1 и финал - YeS, 2 - Кирпич, 3 - Yokai, 4 - Loki. Адрес: Kolbenova 942/38a (ICJ).",
     "sections": [
       {"href": "t726.html", "title": "Страница турнира", "desc": "Обзор · Игроки · Столы · Таблица · номинации и судьи"},
       {"href": "watch726.html", "title": "▶ Смотровая · эфиры", "desc": "четыре стола в одном окне, мои игроки"},
-      {"href": "participants.html?t=726", "title": "Участники и рейтинг", "desc": "44 игрока · MMR и ELO markery"}
+      {"href": "participants.html?t=726", "title": "Участники и рейтинг", "desc": "40 игроков · MMR и ELO markery"}
     ],
     "start": "2026-12-05",
     "accent": "#f0b43c",
