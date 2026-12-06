@@ -1,5 +1,5 @@
 {
- "snapshot": "2026-12-05",
+ "snapshot": "2026-12-06",
  "parents": [
   {
    "file": "2025_478.json",
@@ -208,7 +208,7 @@
    "stars": 2,
    "series": 10,
    "played": 10,
-   "final": true
+   "final": false
   },
   {
    "file": "2026_749.json",
@@ -234,6 +234,7 @@
   }
  ],
  "errors": [
-  "https://dovod-mafia.com/mafgame/tournaments/579/results: HTTP Error 403: Forbidden"
+  "https://dovod-mafia.com/mafgame/tournaments/579/results: HTTP Error 403: Forbidden",
+  "https://dovod-mafia.com/mafgame/tournaments/670/results: HTTP Error 403: Forbidden"
  ]
 }
