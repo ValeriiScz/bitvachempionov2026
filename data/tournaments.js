@@ -161,7 +161,7 @@ window.TOURNAMENTS_DB = {
       }
     ],
     "mvp": "Магнат",
-    "strength": {"lvl": "ровный", "rank": 17, "of": 43, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 37.4, "eq": 25.0, "pts": 6, "cplus": 16, "proj": false, "reg": 20, "exp": 20, "places": 5}
+    "strength": {"lvl": "ровный", "rank": 18, "of": 43, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 37.4, "eq": 25.0, "pts": 6, "cplus": 16, "proj": false, "reg": 20, "exp": 20, "places": 5}
   },
   {
     "id": "757",
@@ -430,7 +430,7 @@ window.TOURNAMENTS_DB = {
     "accent": "#e8b34a",
     "accent2": "#f3d89a",
     "mvp": "Магнат",
-    "strength": {"lvl": "ровный", "rank": 20, "of": 43, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 39.0, "eq": 25.0, "pts": 5, "cplus": 14, "proj": false, "reg": 20, "exp": 20, "places": 5}
+    "strength": {"lvl": "ровный", "rank": 21, "of": 43, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 39.0, "eq": 25.0, "pts": 5, "cplus": 14, "proj": false, "reg": 20, "exp": 20, "places": 5}
   },
   {
     "id": "615",
