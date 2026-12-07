@@ -1119,6 +1119,34 @@
    "added": "2026-12-07",
    "r_rank": 1469,
    "mk_last": "2026-10-10"
+  },
+  {
+   "nick": "DOVOD",
+   "uid": 1493,
+   "real": "Valerii S",
+   "av": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1493/1f30664fe58edefde9864af8e39d1508286597f7.png",
+   "status": "applied",
+   "club": "MafiaCL Prague",
+   "cc": "CZ",
+   "country": "Чехия",
+   "flag": "🇨🇿",
+   "markery_id": 17342,
+   "r_elo_cur": 1223,
+   "r_tier": "A",
+   "r_elo_ly": null,
+   "mg_rank": null,
+   "m_rank": null,
+   "player_number": null,
+   "mk_match": "id",
+   "elo_snap": "2026-10-26",
+   "series": null,
+   "series_place": null,
+   "series_score": null,
+   "ms": null,
+   "r_ms_mmr": 1828.6,
+   "r_ms_rank": 69,
+   "r_ms_tier": "S",
+   "added": "2026-12-07"
   }
  ]
 }

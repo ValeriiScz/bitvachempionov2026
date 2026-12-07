@@ -94,7 +94,7 @@ window.TOURNAMENTS_DB = {
         "desc": "30 игроков · MMR и ELO markery"
       }
     ],
-    "strength": {"lvl": "сильный", "rank": 17, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 35.7, "eq": 25.0, "pts": 14, "cplus": 19, "proj": false, "reg": 30, "exp": 30, "places": 10}
+    "strength": {"lvl": "сильный", "rank": 14, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 34.6, "eq": 25.0, "pts": 16, "cplus": 20, "proj": false, "reg": 31, "exp": 30, "places": 10}
   },
   {
     "id": "740",
@@ -195,7 +195,7 @@ window.TOURNAMENTS_DB = {
     "accent": "#ffce00",
     "accent2": "#dd0000",
     "mvp": "Licht",
-    "strength": {"lvl": "сильный", "rank": 16, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 34.9, "eq": 25.0, "pts": 19, "cplus": 28, "proj": false, "reg": 40, "exp": 40, "places": 10}
+    "strength": {"lvl": "сильный", "rank": 17, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 34.9, "eq": 25.0, "pts": 19, "cplus": 28, "proj": false, "reg": 40, "exp": 40, "places": 10}
   },
   {
     "id": "685",
@@ -1213,7 +1213,7 @@ window.TOURNAMENTS_DB = {
       "Саботаж"
     ],
     "mvp": "KEX",
-    "strength": {"lvl": "сильный", "rank": 15, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 34.8, "eq": 25.0, "pts": 23, "cplus": 30, "proj": false, "reg": 44, "exp": 44, "places": 10}
+    "strength": {"lvl": "сильный", "rank": 16, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 34.8, "eq": 25.0, "pts": 23, "cplus": 30, "proj": false, "reg": 44, "exp": 44, "places": 10}
   },
   {
     "id": "667",
