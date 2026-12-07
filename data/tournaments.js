@@ -1,3 +1,5 @@
+// MafgameStat | tournaments.js | v4.22 | 2026-12-07 | +671 Cyprus Open Winter (Лимассол 12-13.12, 4★, страница t671, смотровая watch671, дефолтный дизайн) и +740 Benelux Plus финал (Брюссель 12-13.12, 2★, t740, watch740)
+// MafgameStat | tournaments.js | v4.21 | 2026-12-07 | 670 Васлуйская Битва -> finished (чемпион Динозавр 10.90, Mermaid 10.23, Impact 10.20; MVP Динозавр); 726 Prague Cup -> finished (чемпион DOVOD 15.075, Flame 13.58, Lюц 11.935; MVP Korolevich); таблицы 1:1 с mafgame
 // MafgameStat | tournaments.js | v4.19 | 2026-12-04 | 670: акцент по афише - золото #f2b632 / #ffe08a (было алый)
 // MafgameStat | tournaments.js | v4.20 | 2026-12-02 | 685 Arena Moldova Cup -> finished (чемпион Магнат 13.725, Bard 12.24, Зима 12.105; MVP Магнат); таблица 1:1 с mafgame
 // MafgameStat | tournaments.js | v4.19 | 2026-12-02 | 726 Prague Cup: страница t726 (копия t801 без полуфинала), обложка организаторов, тема, смотровая watch726, 44 игрока, судьи столов 2-4 и финала
@@ -49,6 +51,95 @@
 // MafgameStat | tournaments.js | v4.0 | 2026-10-26 | +615 Four Seasons: Black Circle (Брюссель 7–8.11, 4★): t615 + watch615 на движке DOVOD (формат 12+4 — гипотеза), участники 30 + 1
 window.TOURNAMENTS_DB = {
   "tournaments": [
+  {
+    "id": "671",
+    "theme": "dovod",
+    "page": "t671.html",
+    "watch": "watch671.html",
+    "name": "Four Seasons: Cyprus Open Winter 2026",
+    "posterTitle": "Cyprus Open|Winter",
+    "dates": "12-13 декабря 2026",
+    "city": "Лимассол",
+    "country": "Кипр",
+    "players": 30,
+    "days": 2,
+    "stars": 4,
+    "prize": "1095 €",
+    "status": "gathering",
+    "phase": 2,
+    "statusLabel": "Сбор · 24 из 30 подтверждены, ещё 6 заявок · запись открыта",
+    "organizer": "Mafia Club Cyprus · организатор и главный судья Aragil",
+    "liveFrom": "2026-12-12",
+    "liveTo": "2026-12-13",
+    "start": "2026-12-12",
+    "format": "формат на mafgame ещё не опубликован (ожидаем 3 стола и финал топ-10)",
+    "mafgame": "https://mafgame.org/tournaments/671/view",
+    "note": "Four Seasons, 4★, клуб Mafia Club Cyprus, Лимассол. Ожидается 30 игроков, на 07.12 подтверждены 24 и 6 заявок. Взнос 130 €, призовой фонд по mafgame 1095 € (предварительный пересчёт). Организатор и главный судья - Aragil. Стадии и рассадка на mafgame ещё не опубликованы.",
+    "accent": "#26e0ff",
+    "accent2": "#8ff3ff",
+    "sections": [
+      {
+        "href": "t671.html",
+        "title": "Страница турнира",
+        "desc": "Обзор · Игроки · Столы · Таблица"
+      },
+      {
+        "href": "watch671.html",
+        "title": "▶ Смотровая · эфиры",
+        "desc": "три стола в одном окне, мои игроки"
+      },
+      {
+        "href": "participants.html?t=671",
+        "title": "Участники и рейтинг",
+        "desc": "30 игроков · MMR и ELO markery"
+      }
+    ]
+  },
+  {
+    "id": "740",
+    "theme": "dovod",
+    "page": "t740.html",
+    "watch": "watch740.html",
+    "name": "Benelux Plus 2026: финал",
+    "posterTitle": "Benelux Plus|финал",
+    "dates": "12-13 декабря 2026",
+    "city": "Брюссель",
+    "country": "Бельгия",
+    "players": 10,
+    "days": 2,
+    "stars": 2,
+    "prize": "1000 €",
+    "status": "upcoming",
+    "reg": "closed",
+    "phase": 2,
+    "statusLabel": "Скоро · финал серии · 10 по зачёту серий, состав на mafgame ещё не внесён",
+    "organizer": "AtomNøir · организатор Sova",
+    "liveFrom": "2026-12-12",
+    "liveTo": "2026-12-13",
+    "start": "2026-12-12",
+    "format": "1 стол: 9 игр квалификации → финал 14 игр ×1.3 нарастающим итогом (так на mafgame, уточняется)",
+    "mafgame": "https://mafgame.org/tournaments/740/view",
+    "note": "Финал серии Benelux Plus 2026, 2★, клуб AtomNøir, Брюссель. 10 финалистов по сумме двух лучших серий: ParadoXx, Tripok, RAMZES, Licht, Zico, Sancho, Sof1, DreamLord, Day, AquaMarine. Призовой фонд 1000 €: 500/300/200. Организатор - Sova. В регламенте финал на 19-20.12, на mafgame - 12-13.12.",
+    "accent": "#26e0ff",
+    "accent2": "#8ff3ff",
+    "sections": [
+      {
+        "href": "t740.html",
+        "title": "Страница финала",
+        "desc": "Обзор · Игроки · Стол · Таблица"
+      },
+      {
+        "href": "watch740.html",
+        "title": "▶ Смотровая · эфиры",
+        "desc": "стол, таблица, мои игроки"
+      },
+      {
+        "href": "participants.html?t=740",
+        "title": "Участники и рейтинг",
+        "desc": "10 финалистов · MMR и ELO markery"
+      }
+    ]
+  },
   {
     "id": "664",
     "theme": "dovod",
@@ -310,10 +401,10 @@ window.TOURNAMENTS_DB = {
     "days": 2,
     "stars": 2,
     "prize": "700 €",
-    "status": "upcoming",
+    "status": "finished",
     "reg": "closed",
-    "phase": 2,
-    "statusLabel": "Скоро · финал серии · 20 из 20 · рассадка опубликована",
+    "phase": 1,
+    "statusLabel": "Завершён · 14 игр на 2 столах, место по сумме · чемпион Динозавр",
     "mmrAvg": 1487,
     "mmrN": 18,
     "mmrTiers": {"S": 2, "A": 1, "B": 3, "C": 7, "D": 5, "-": 3},
@@ -324,7 +415,7 @@ window.TOURNAMENTS_DB = {
     "start": "2026-12-05",
     "format": "14 игр × 2 стола (все играют каждую), финального стола нет - место по сумме",
     "mafgame": "https://mafgame.org/tournaments/670/view",
-    "note": "Финал серии «Васлуйская Битва 2026. Реванш», 2★, клуб mafia.md, Кишинёв. 20 игроков из десяти отборочных серий, из них 7 замен (играют вне рейтинговых баллов, но за призовые). 14 игр на двух столах, место по сумме. Призовой фонд 700 €: 350/200/100/50. Организатор и главный судья - Весная, судьи - Весная и Shepard.",
+    "note": "Завершён 06.12.2026. Чемпион - Динозавр (Σ 10.90), 2-е Mermaid (10.23), 3-е Impact (10.20). MVP - Динозавр. Финал серии «Васлуйская Битва 2026. Реванш», 2★, клуб mafia.md, Кишинёв: 20 игроков, 14 игр на двух столах, место по сумме. Призовой фонд 700 €: 350/200/100/50. Таблица 1:1 с официальной mafgame.",
     "accent": "#f2b632",
     "accent2": "#ffe08a",
     "sections": [
@@ -344,7 +435,10 @@ window.TOURNAMENTS_DB = {
         "desc": "20 игроков · MMR и ELO markery"
       }
     ],
-    "strength": {"lvl": "ровный", "rank": 23, "of": 43, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 40.0, "eq": 25.0, "pts": 5, "cplus": 13, "proj": false, "reg": 21, "exp": 20, "places": 5}
+    "strength": {"lvl": "ровный", "rank": 23, "of": 43, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 40.0, "eq": 25.0, "pts": 5, "cplus": 13, "proj": false, "reg": 21, "exp": 20, "places": 5},
+    "mvp": "Динозавр",
+    "champion": "Динозавр",
+    "top3": ["Динозавр", "Mermaid", "Impact"]
   },
   {
     "id": "726",
@@ -360,9 +454,9 @@ window.TOURNAMENTS_DB = {
     "players": 40,
     "days": 2,
     "stars": 3,
-    "status": "upcoming",
-    "phase": 2,
-    "statusLabel": "Скоро · 40 из 40 · страница турнира готова, ждём рассадку",
+    "status": "finished",
+    "phase": 1,
+    "statusLabel": "Завершён · 16 игр (12 + финал 4) · чемпион DOVOD",
     "eloAvg": 1064,
     "eloN": 41,
     "eloTotal": 43,
@@ -374,7 +468,7 @@ window.TOURNAMENTS_DB = {
     "page": "t726.html",
     "watch": "watch726.html",
     "mafgame": "https://mafgame.org/tournaments/726/view",
-    "note": "mafgame: 3★, 40 игроков, взнос 100 €, клуб Adrenaline, орг Чива, главный судья YeS. Формат: 12 игр отбора на 4 столах (каждый играет все 12), финал топ-10 из 4 игр (×1.3). Судьи столов: 1 и финал - YeS, 2 - Кирпич, 3 - Yokai, 4 - Loki. Адрес: Kolbenova 942/38a (ICJ).",
+    "note": "Завершён 06.12.2026. Чемпион - DOVOD (Σ 15.075), 2-е Flame (13.58), 3-е Lюц (11.935). MVP - Korolevich. 3★, клуб Adrenaline, Прага: 40 игроков, 12 игр отбора на четырёх столах и финал топ-10 из 4 игр (×1.3). Главный судья YeS. Таблица 1:1 с официальной mafgame.",
     "sections": [
       {"href": "t726.html", "title": "Страница турнира", "desc": "Обзор · Игроки · Столы · Таблица · номинации и судьи"},
       {"href": "watch726.html", "title": "▶ Смотровая · эфиры", "desc": "четыре стола в одном окне, мои игроки"},
@@ -385,7 +479,12 @@ window.TOURNAMENTS_DB = {
     "accent2": "#e0442a",
     "liveFrom": "2026-12-05",
     "liveTo": "2026-12-06",
-    "strength": {"lvl": "сильный", "rank": 10, "of": 43, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 30.9, "eq": 25.0, "pts": 27, "cplus": 26, "proj": false, "reg": 40, "exp": 40, "places": 10}
+    "strength": {"lvl": "сильный", "rank": 10, "of": 43, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 30.9, "eq": 25.0, "pts": 27, "cplus": 26, "proj": false, "reg": 40, "exp": 40, "places": 10},
+    "mvp": "Korolevich",
+    "reg": "closed",
+    "format": "12 игр отбора на 4 столах (все играют каждую) → финал топ-10 (4 игры, ×1.3)",
+    "champion": "DOVOD",
+    "top3": ["DOVOD", "Flame", "Lюц"]
   },
   {
     "id": "725",

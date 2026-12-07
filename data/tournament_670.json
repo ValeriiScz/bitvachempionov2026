@@ -11,12 +11,12 @@
  "fee_eur": 0,
  "stars": 2,
  "format": "Финал серии: 20 игроков, 14 игр на 2 столах, финального стола нет - место по сумме.",
- "closed": false,
+ "closed": true,
  "in_progress": false,
  "live_from": "2026-12-05",
  "live_to": "2026-12-06",
- "upcoming": true,
- "games_played": 0,
+ "upcoming": false,
+ "games_played": 14,
  "games_total": 14,
  "final_coef": 1,
  "accent": "#f2b632",
@@ -26,5 +26,394 @@
  "referees": [
   "Весная",
   "Shepard"
- ]
+ ],
+ "stage_tables": {
+  "Финал": [
+   {
+    "name": "Динозавр",
+    "sigma": 10.9,
+    "ci": 0,
+    "wins": 8,
+    "games": 14
+   },
+   {
+    "name": "Mermaid",
+    "sigma": 10.2333,
+    "ci": 0.5333,
+    "wins": 8,
+    "games": 14
+   },
+   {
+    "name": "Impact",
+    "sigma": 10.2,
+    "ci": 0,
+    "wins": 10,
+    "games": 14
+   },
+   {
+    "name": "Гелиус",
+    "sigma": 10.05,
+    "ci": 0,
+    "wins": 9,
+    "games": 14
+   },
+   {
+    "name": "Chudo",
+    "sigma": 10,
+    "ci": 0,
+    "wins": 10,
+    "games": 14
+   },
+   {
+    "name": "Bard",
+    "sigma": 8.85,
+    "ci": 0.6,
+    "wins": 7,
+    "games": 14
+   },
+   {
+    "name": "Rivierra",
+    "sigma": 8.7,
+    "ci": 0,
+    "wins": 8,
+    "games": 14
+   },
+   {
+    "name": "Stalker",
+    "sigma": 8.1667,
+    "ci": 0.0667,
+    "wins": 7,
+    "games": 14
+   },
+   {
+    "name": "Goldy 🦋",
+    "sigma": 8,
+    "ci": 0,
+    "wins": 8,
+    "games": 14
+   },
+   {
+    "name": "Арбуз",
+    "sigma": 6.9,
+    "ci": 0,
+    "wins": 8,
+    "games": 14
+   },
+   {
+    "name": "Амфибия",
+    "sigma": 6.3167,
+    "ci": 0.0667,
+    "wins": 7,
+    "games": 14
+   },
+   {
+    "name": "Білий",
+    "sigma": 6.2,
+    "ci": 0,
+    "wins": 6,
+    "games": 11
+   },
+   {
+    "name": "Mosafir",
+    "sigma": 5.9833,
+    "ci": 0.1333,
+    "wins": 7,
+    "games": 14
+   },
+   {
+    "name": "Vivа",
+    "sigma": 5.8333,
+    "ci": 0.1333,
+    "wins": 6,
+    "games": 14
+   },
+   {
+    "name": "Док",
+    "sigma": 5.4667,
+    "ci": 0.0667,
+    "wins": 6,
+    "games": 14
+   },
+   {
+    "name": "Крутой",
+    "sigma": 5.15,
+    "ci": 0.4,
+    "wins": 5,
+    "games": 14
+   },
+   {
+    "name": "KRASNII",
+    "sigma": 4.05,
+    "ci": 0,
+    "wins": 5,
+    "games": 14
+   },
+   {
+    "name": "Дядя",
+    "sigma": 3.75,
+    "ci": 0,
+    "wins": 5,
+    "games": 14
+   },
+   {
+    "name": "Тян",
+    "sigma": 3.25,
+    "ci": 0,
+    "wins": 3,
+    "games": 8
+   },
+   {
+    "name": "Annvie",
+    "sigma": 2.35,
+    "ci": 0,
+    "wins": 3,
+    "games": 6
+   },
+   {
+    "name": "OdИn",
+    "sigma": 1.15,
+    "ci": 0,
+    "wins": 1,
+    "games": 6
+   },
+   {
+    "name": "Мишка Япончик",
+    "sigma": 0.95,
+    "ci": 0,
+    "wins": 1,
+    "games": 3
+   },
+   {
+    "name": "Shokerkill",
+    "sigma": 0.1,
+    "ci": 0,
+    "wins": 2,
+    "games": 8
+   }
+  ]
+ },
+ "champion": "Динозавр",
+ "winners": [
+  "Динозавр",
+  "Mermaid",
+  "Impact"
+ ],
+ "standings": [
+  {
+   "place": 1,
+   "name": "Динозавр",
+   "sigma": 10.9,
+   "stage": "финал",
+   "wins": 8,
+   "games": 14
+  },
+  {
+   "place": 2,
+   "name": "Mermaid",
+   "sigma": 10.2333,
+   "stage": "финал",
+   "wins": 8,
+   "games": 14
+  },
+  {
+   "place": 3,
+   "name": "Impact",
+   "sigma": 10.2,
+   "stage": "финал",
+   "wins": 10,
+   "games": 14
+  },
+  {
+   "place": 4,
+   "name": "Гелиус",
+   "sigma": 10.05,
+   "stage": "финал",
+   "wins": 9,
+   "games": 14
+  },
+  {
+   "place": 5,
+   "name": "Chudo",
+   "sigma": 10,
+   "stage": "финал",
+   "wins": 10,
+   "games": 14
+  },
+  {
+   "place": 6,
+   "name": "Bard",
+   "sigma": 8.85,
+   "stage": "финал",
+   "wins": 7,
+   "games": 14
+  },
+  {
+   "place": 7,
+   "name": "Rivierra",
+   "sigma": 8.7,
+   "stage": "финал",
+   "wins": 8,
+   "games": 14
+  },
+  {
+   "place": 8,
+   "name": "Stalker",
+   "sigma": 8.1667,
+   "stage": "финал",
+   "wins": 7,
+   "games": 14
+  },
+  {
+   "place": 9,
+   "name": "Goldy 🦋",
+   "sigma": 8,
+   "stage": "финал",
+   "wins": 8,
+   "games": 14
+  },
+  {
+   "place": 10,
+   "name": "Арбуз",
+   "sigma": 6.9,
+   "stage": "финал",
+   "wins": 8,
+   "games": 14
+  },
+  {
+   "place": 11,
+   "name": "Амфибия",
+   "sigma": 6.3167,
+   "stage": "финал",
+   "wins": 7,
+   "games": 14
+  },
+  {
+   "place": 12,
+   "name": "Білий",
+   "sigma": 6.2,
+   "stage": "финал",
+   "wins": 6,
+   "games": 11
+  },
+  {
+   "place": 13,
+   "name": "Mosafir",
+   "sigma": 5.9833,
+   "stage": "финал",
+   "wins": 7,
+   "games": 14
+  },
+  {
+   "place": 14,
+   "name": "Vivа",
+   "sigma": 5.8333,
+   "stage": "финал",
+   "wins": 6,
+   "games": 14
+  },
+  {
+   "place": 15,
+   "name": "Док",
+   "sigma": 5.4667,
+   "stage": "финал",
+   "wins": 6,
+   "games": 14
+  },
+  {
+   "place": 16,
+   "name": "Крутой",
+   "sigma": 5.15,
+   "stage": "финал",
+   "wins": 5,
+   "games": 14
+  },
+  {
+   "place": 17,
+   "name": "KRASNII",
+   "sigma": 4.05,
+   "stage": "финал",
+   "wins": 5,
+   "games": 14
+  },
+  {
+   "place": 18,
+   "name": "Дядя",
+   "sigma": 3.75,
+   "stage": "финал",
+   "wins": 5,
+   "games": 14
+  },
+  {
+   "place": 19,
+   "name": "Тян",
+   "sigma": 3.25,
+   "stage": "финал",
+   "wins": 3,
+   "games": 8
+  },
+  {
+   "place": 20,
+   "name": "Annvie",
+   "sigma": 2.35,
+   "stage": "финал",
+   "wins": 3,
+   "games": 6
+  },
+  {
+   "place": 21,
+   "name": "OdИn",
+   "sigma": 1.15,
+   "stage": "финал",
+   "wins": 1,
+   "games": 6
+  },
+  {
+   "place": 22,
+   "name": "Мишка Япончик",
+   "sigma": 0.95,
+   "stage": "финал",
+   "wins": 1,
+   "games": 3
+  },
+  {
+   "place": 23,
+   "name": "Shokerkill",
+   "sigma": 0.1,
+   "stage": "финал",
+   "wins": 2,
+   "games": 8
+  }
+ ],
+ "reconciliation": "Сверено с официальной таблицей mafgame 07.12.2026: Квалификационные игры 23/23 — совпадают до сотых (кроме округления Ci в протоколах mafgame: Mermaid (Квалификационные игры): Ci по играм 0.54, в таблице 0.5333; в таблице — официальные суммы).",
+ "awards": {
+  "most_valuable_players": [
+   "Динозавр (4.90)",
+   "Mermaid (3.70)",
+   "Гелиус (3.30)"
+  ],
+  "most_valuable_mafia": [
+   "Chudo (1.70)",
+   "Bard (1.30)",
+   "Гелиус (1.00)"
+  ],
+  "most_valuable_citizen": [
+   "Динозавр (4.20)",
+   "Mermaid (3.30)",
+   "Stalker (2.85)"
+  ],
+  "best_don": [
+   "Impact (2/0.23)",
+   "Гелиус (2/0.23)",
+   "Білий (1/0.50)"
+  ],
+  "best_sheriff": [
+   "Амфибия (3/-0.03)",
+   "Goldy 🦋 (2/-0.15)",
+   "Rivierra (1/0.40)"
+  ],
+  "most_killed": [
+   "Mermaid (4)"
+  ]
+ },
+ "mvp": "Динозавр"
 }

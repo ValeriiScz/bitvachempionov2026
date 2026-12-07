@@ -11,12 +11,12 @@
  "fee_eur": 100,
  "stars": 3,
  "format": "Регламент mafgame: 40 игроков - 12 отборочных игр на 4 столах (каждый играет все 12), финал 10 человек (4 игры, ×1.3).",
- "closed": false,
+ "closed": true,
  "in_progress": false,
  "live_from": "2026-12-04",
  "live_to": "2026-12-07",
- "upcoming": true,
- "games_played": 0,
+ "upcoming": false,
+ "games_played": 16,
  "games_total": 16,
  "final_coef": 1.3,
  "accent": "#f0b43c",
@@ -36,5 +36,721 @@
   "4": "Loki"
  },
  "referee_final": "YeS",
- "referees_note": "Судьи столов 2–4 и финала — обложки организаторов (прислал Валерий 02.12.2026). Стол 1 - YeS (Валерий 04.12)."
+ "referees_note": "Судьи столов 2–4 и финала — обложки организаторов (прислал Валерий 02.12.2026). Стол 1 - YeS (Валерий 04.12).",
+ "stage_tables": {
+  "Квалификация": [
+   {
+    "name": "DOVOD",
+    "sigma": 11.5,
+    "ci": 0,
+    "wins": 12,
+    "games": 12
+   },
+   {
+    "name": "Landing",
+    "sigma": 9.6,
+    "ci": 0,
+    "wins": 10,
+    "games": 12
+   },
+   {
+    "name": "TOPS",
+    "sigma": 9.43,
+    "ci": 0.48,
+    "wins": 9,
+    "games": 12
+   },
+   {
+    "name": "Flame",
+    "sigma": 8.77,
+    "ci": 0.72,
+    "wins": 6,
+    "games": 12
+   },
+   {
+    "name": "Lюц",
+    "sigma": 8.49,
+    "ci": 0.64,
+    "wins": 7,
+    "games": 12
+   },
+   {
+    "name": "Korolevich",
+    "sigma": 8.38,
+    "ci": 0.08,
+    "wins": 6,
+    "games": 12
+   },
+   {
+    "name": "FenRiR",
+    "sigma": 8.3,
+    "ci": 0,
+    "wins": 8,
+    "games": 12
+   },
+   {
+    "name": "Tripok",
+    "sigma": 8.05,
+    "ci": 0,
+    "wins": 7,
+    "games": 12
+   },
+   {
+    "name": "Мини",
+    "sigma": 7.48,
+    "ci": 0.08,
+    "wins": 7,
+    "games": 12
+   },
+   {
+    "name": "Sever",
+    "sigma": 7.32,
+    "ci": 0.32,
+    "wins": 5,
+    "games": 12
+   },
+   {
+    "name": "Буржуй",
+    "sigma": 7.28,
+    "ci": 0.08,
+    "wins": 6,
+    "games": 12
+   },
+   {
+    "name": "Capybara",
+    "sigma": 7.2,
+    "ci": 0,
+    "wins": 8,
+    "games": 12
+   },
+   {
+    "name": "Сергеевна",
+    "sigma": 7.18,
+    "ci": 0.08,
+    "wins": 7,
+    "games": 12
+   },
+   {
+    "name": "Gangster",
+    "sigma": 7.1,
+    "ci": 0,
+    "wins": 6,
+    "games": 12
+   },
+   {
+    "name": "Берлин",
+    "sigma": 7.01,
+    "ci": 0.16,
+    "wins": 7,
+    "games": 12
+   },
+   {
+    "name": "Саботаж",
+    "sigma": 6.98,
+    "ci": 0.08,
+    "wins": 6,
+    "games": 12
+   },
+   {
+    "name": "Гамбитик",
+    "sigma": 6.95,
+    "ci": 0,
+    "wins": 7,
+    "games": 12
+   },
+   {
+    "name": "RAMZES",
+    "sigma": 6.8,
+    "ci": 0,
+    "wins": 6,
+    "games": 12
+   },
+   {
+    "name": "qUAest0r",
+    "sigma": 6.4,
+    "ci": 0,
+    "wins": 6,
+    "games": 12
+   },
+   {
+    "name": "aptah",
+    "sigma": 6.18,
+    "ci": 0.08,
+    "wins": 6,
+    "games": 12
+   },
+   {
+    "name": "Продюсерка",
+    "sigma": 6.16,
+    "ci": 0.16,
+    "wins": 7,
+    "games": 12
+   },
+   {
+    "name": "Не Злая",
+    "sigma": 6.1,
+    "ci": 0,
+    "wins": 6,
+    "games": 12
+   },
+   {
+    "name": "LogisticPro",
+    "sigma": 5.9,
+    "ci": 0,
+    "wins": 6,
+    "games": 12
+   },
+   {
+    "name": "Baudouin",
+    "sigma": 5.85,
+    "ci": 0,
+    "wins": 8,
+    "games": 12
+   },
+   {
+    "name": "ParadoXx",
+    "sigma": 5.42,
+    "ci": 0.32,
+    "wins": 4,
+    "games": 12
+   },
+   {
+    "name": "Приезжий",
+    "sigma": 5.28,
+    "ci": 0.08,
+    "wins": 6,
+    "games": 12
+   },
+   {
+    "name": "Kleo",
+    "sigma": 5.1,
+    "ci": 0,
+    "wins": 6,
+    "games": 12
+   },
+   {
+    "name": "Stimorol",
+    "sigma": 5.05,
+    "ci": 0,
+    "wins": 5,
+    "games": 12
+   },
+   {
+    "name": "Miss Belle",
+    "sigma": 4.85,
+    "ci": 0,
+    "wins": 5,
+    "games": 12
+   },
+   {
+    "name": "Maverick",
+    "sigma": 4.75,
+    "ci": 0,
+    "wins": 5,
+    "games": 12
+   },
+   {
+    "name": "Марселия",
+    "sigma": 4.53,
+    "ci": 0.08,
+    "wins": 5,
+    "games": 12
+   },
+   {
+    "name": "Selenix",
+    "sigma": 3.7,
+    "ci": 0,
+    "wins": 4,
+    "games": 12
+   },
+   {
+    "name": "Ru",
+    "sigma": 3.65,
+    "ci": 0,
+    "wins": 5,
+    "games": 12
+   },
+   {
+    "name": "Afina",
+    "sigma": 3.2,
+    "ci": 0,
+    "wins": 4,
+    "games": 12
+   },
+   {
+    "name": "Асе",
+    "sigma": 3.15,
+    "ci": 0,
+    "wins": 5,
+    "games": 12
+   },
+   {
+    "name": "Tapok",
+    "sigma": 2.9,
+    "ci": 0,
+    "wins": 4,
+    "games": 12
+   },
+   {
+    "name": "Urs",
+    "sigma": 2.61,
+    "ci": 0.16,
+    "wins": 3,
+    "games": 12
+   },
+   {
+    "name": "mobi.",
+    "sigma": 2.3,
+    "ci": 0,
+    "wins": 2,
+    "games": 12
+   },
+   {
+    "name": "Link",
+    "sigma": 1.95,
+    "ci": 0,
+    "wins": 2,
+    "games": 12
+   },
+   {
+    "name": "BES",
+    "sigma": 1.1,
+    "ci": 0,
+    "wins": 2,
+    "games": 12
+   }
+  ],
+  "Финал": [
+   {
+    "name": "DOVOD",
+    "sigma": 15.075,
+    "ci": 0,
+    "wins": 15,
+    "games": 4
+   },
+   {
+    "name": "Flame",
+    "sigma": 13.58,
+    "ci": 0.72,
+    "wins": 10,
+    "games": 4
+   },
+   {
+    "name": "Lюц",
+    "sigma": 11.935,
+    "ci": 0.64,
+    "wins": 10,
+    "games": 4
+   },
+   {
+    "name": "Landing",
+    "sigma": 11.745,
+    "ci": 0,
+    "wins": 11,
+    "games": 4
+   },
+   {
+    "name": "Korolevich",
+    "sigma": 11.63,
+    "ci": 0.34,
+    "wins": 8,
+    "games": 4
+   },
+   {
+    "name": "FenRiR",
+    "sigma": 11.355,
+    "ci": 0,
+    "wins": 11,
+    "games": 4
+   },
+   {
+    "name": "TOPS",
+    "sigma": 11.185,
+    "ci": 0.48,
+    "wins": 10,
+    "games": 4
+   },
+   {
+    "name": "Мини",
+    "sigma": 10.21,
+    "ci": 0.08,
+    "wins": 9,
+    "games": 4
+   },
+   {
+    "name": "Tripok",
+    "sigma": 9.935,
+    "ci": 0.26,
+    "wins": 8,
+    "games": 4
+   },
+   {
+    "name": "Sever",
+    "sigma": 7.32,
+    "ci": 0.32,
+    "wins": 5,
+    "games": 4
+   }
+  ]
+ },
+ "champion": "DOVOD",
+ "winners": [
+  "DOVOD",
+  "Flame",
+  "Lюц"
+ ],
+ "standings": [
+  {
+   "place": 1,
+   "name": "DOVOD",
+   "sigma": 15.075,
+   "stage": "финал",
+   "wins": 15,
+   "games": 4
+  },
+  {
+   "place": 2,
+   "name": "Flame",
+   "sigma": 13.58,
+   "stage": "финал",
+   "wins": 10,
+   "games": 4
+  },
+  {
+   "place": 3,
+   "name": "Lюц",
+   "sigma": 11.935,
+   "stage": "финал",
+   "wins": 10,
+   "games": 4
+  },
+  {
+   "place": 4,
+   "name": "Landing",
+   "sigma": 11.745,
+   "stage": "финал",
+   "wins": 11,
+   "games": 4
+  },
+  {
+   "place": 5,
+   "name": "Korolevich",
+   "sigma": 11.63,
+   "stage": "финал",
+   "wins": 8,
+   "games": 4
+  },
+  {
+   "place": 6,
+   "name": "FenRiR",
+   "sigma": 11.355,
+   "stage": "финал",
+   "wins": 11,
+   "games": 4
+  },
+  {
+   "place": 7,
+   "name": "TOPS",
+   "sigma": 11.185,
+   "stage": "финал",
+   "wins": 10,
+   "games": 4
+  },
+  {
+   "place": 8,
+   "name": "Мини",
+   "sigma": 10.21,
+   "stage": "финал",
+   "wins": 9,
+   "games": 4
+  },
+  {
+   "place": 9,
+   "name": "Tripok",
+   "sigma": 9.935,
+   "stage": "финал",
+   "wins": 8,
+   "games": 4
+  },
+  {
+   "place": 10,
+   "name": "Sever",
+   "sigma": 7.32,
+   "stage": "финал",
+   "wins": 5,
+   "games": 4
+  },
+  {
+   "place": 11,
+   "name": "Буржуй",
+   "sigma": 7.28,
+   "stage": "квалификационные игры",
+   "wins": 6,
+   "games": 12
+  },
+  {
+   "place": 12,
+   "name": "Capybara",
+   "sigma": 7.2,
+   "stage": "квалификационные игры",
+   "wins": 8,
+   "games": 12
+  },
+  {
+   "place": 13,
+   "name": "Сергеевна",
+   "sigma": 7.18,
+   "stage": "квалификационные игры",
+   "wins": 7,
+   "games": 12
+  },
+  {
+   "place": 14,
+   "name": "Gangster",
+   "sigma": 7.1,
+   "stage": "квалификационные игры",
+   "wins": 6,
+   "games": 12
+  },
+  {
+   "place": 15,
+   "name": "Берлин",
+   "sigma": 7.01,
+   "stage": "квалификационные игры",
+   "wins": 7,
+   "games": 12
+  },
+  {
+   "place": 16,
+   "name": "Саботаж",
+   "sigma": 6.98,
+   "stage": "квалификационные игры",
+   "wins": 6,
+   "games": 12
+  },
+  {
+   "place": 17,
+   "name": "Гамбитик",
+   "sigma": 6.95,
+   "stage": "квалификационные игры",
+   "wins": 7,
+   "games": 12
+  },
+  {
+   "place": 18,
+   "name": "RAMZES",
+   "sigma": 6.8,
+   "stage": "квалификационные игры",
+   "wins": 6,
+   "games": 12
+  },
+  {
+   "place": 19,
+   "name": "qUAest0r",
+   "sigma": 6.4,
+   "stage": "квалификационные игры",
+   "wins": 6,
+   "games": 12
+  },
+  {
+   "place": 20,
+   "name": "aptah",
+   "sigma": 6.18,
+   "stage": "квалификационные игры",
+   "wins": 6,
+   "games": 12
+  },
+  {
+   "place": 21,
+   "name": "Продюсерка",
+   "sigma": 6.16,
+   "stage": "квалификационные игры",
+   "wins": 7,
+   "games": 12
+  },
+  {
+   "place": 22,
+   "name": "Не Злая",
+   "sigma": 6.1,
+   "stage": "квалификационные игры",
+   "wins": 6,
+   "games": 12
+  },
+  {
+   "place": 23,
+   "name": "LogisticPro",
+   "sigma": 5.9,
+   "stage": "квалификационные игры",
+   "wins": 6,
+   "games": 12
+  },
+  {
+   "place": 24,
+   "name": "Baudouin",
+   "sigma": 5.85,
+   "stage": "квалификационные игры",
+   "wins": 8,
+   "games": 12
+  },
+  {
+   "place": 25,
+   "name": "ParadoXx",
+   "sigma": 5.42,
+   "stage": "квалификационные игры",
+   "wins": 4,
+   "games": 12
+  },
+  {
+   "place": 26,
+   "name": "Приезжий",
+   "sigma": 5.28,
+   "stage": "квалификационные игры",
+   "wins": 6,
+   "games": 12
+  },
+  {
+   "place": 27,
+   "name": "Kleo",
+   "sigma": 5.1,
+   "stage": "квалификационные игры",
+   "wins": 6,
+   "games": 12
+  },
+  {
+   "place": 28,
+   "name": "Stimorol",
+   "sigma": 5.05,
+   "stage": "квалификационные игры",
+   "wins": 5,
+   "games": 12
+  },
+  {
+   "place": 29,
+   "name": "Miss Belle",
+   "sigma": 4.85,
+   "stage": "квалификационные игры",
+   "wins": 5,
+   "games": 12
+  },
+  {
+   "place": 30,
+   "name": "Maverick",
+   "sigma": 4.75,
+   "stage": "квалификационные игры",
+   "wins": 5,
+   "games": 12
+  },
+  {
+   "place": 31,
+   "name": "Марселия",
+   "sigma": 4.53,
+   "stage": "квалификационные игры",
+   "wins": 5,
+   "games": 12
+  },
+  {
+   "place": 32,
+   "name": "Selenix",
+   "sigma": 3.7,
+   "stage": "квалификационные игры",
+   "wins": 4,
+   "games": 12
+  },
+  {
+   "place": 33,
+   "name": "Ru",
+   "sigma": 3.65,
+   "stage": "квалификационные игры",
+   "wins": 5,
+   "games": 12
+  },
+  {
+   "place": 34,
+   "name": "Afina",
+   "sigma": 3.2,
+   "stage": "квалификационные игры",
+   "wins": 4,
+   "games": 12
+  },
+  {
+   "place": 35,
+   "name": "Асе",
+   "sigma": 3.15,
+   "stage": "квалификационные игры",
+   "wins": 5,
+   "games": 12
+  },
+  {
+   "place": 36,
+   "name": "Tapok",
+   "sigma": 2.9,
+   "stage": "квалификационные игры",
+   "wins": 4,
+   "games": 12
+  },
+  {
+   "place": 37,
+   "name": "Urs",
+   "sigma": 2.61,
+   "stage": "квалификационные игры",
+   "wins": 3,
+   "games": 12
+  },
+  {
+   "place": 38,
+   "name": "mobi.",
+   "sigma": 2.3,
+   "stage": "квалификационные игры",
+   "wins": 2,
+   "games": 12
+  },
+  {
+   "place": 39,
+   "name": "Link",
+   "sigma": 1.95,
+   "stage": "квалификационные игры",
+   "wins": 2,
+   "games": 12
+  },
+  {
+   "place": 40,
+   "name": "BES",
+   "sigma": 1.1,
+   "stage": "квалификационные игры",
+   "wins": 2,
+   "games": 12
+  }
+ ],
+ "reconciliation": "Сверено с официальной таблицей mafgame 07.12.2026: Квалификационные игры 40/40, Финал 10/10 — совпадают до сотых.",
+ "awards": {
+  "most_valuable_players": [
+   "Korolevich (4.84)",
+   "Flame (4.46)",
+   "Tripok (3.45)"
+  ],
+  "most_valuable_mafia": [
+   "Flame (1.39)",
+   "FenRiR (1.33)",
+   "Буржуй (1.30)"
+  ],
+  "most_valuable_citizen": [
+   "Korolevich (3.64)",
+   "Flame (3.07)",
+   "Landing (3.01)"
+  ],
+  "best_don": [
+   "Flame (3/0.36)",
+   "Sever (3/0.30)",
+   "Саботаж (2/0.40)"
+  ],
+  "best_sheriff": [
+   "DOVOD (3/0.22)",
+   "Korolevich (2/0.44)",
+   "TOPS (2/0.40)"
+  ],
+  "most_killed": [
+   "Lюц (6)"
+  ]
+ },
+ "mvp": "Korolevich"
 }
