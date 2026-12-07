@@ -11,6 +11,7 @@
 #   быстрый  — без скачивания, модель на уже лежащих в репо данных (~5 мин): правка файлов модели/этого файла (ручные вводные), Run workflow с mode=fast;
 #   добор    — качаем только новое (новые закрытые турниры, изменившиеся рейтинги, свежие серии) + модель (~8–10 мин): каждый день 04:30 UTC и пн 15:00 UTC;
 #   полный   — всё заново (FULL=1) + модель (~25 мин): вс 23:00 UTC и Run workflow с mode=full.
+# 07.12.2026 · раздел открыт: робот коммитит и открытый data/race2026.js (race.html читает его, vault/race.json - запасной путь).
 # 01.12.2026 · внеплановый быстрый прогон: Сью снялась с Prague Cup (состав 726 обновлён роботом 10:46 UTC, утренний пересбор шёл на старом).
 name: Пересбор гонки за дюжину
 
@@ -86,7 +87,7 @@ jobs:
         run: |
           git config user.name  "dovod-bot"
           git config user.email "noreply@dovod-mafia.com"
-          FILES="vault/race.json data/series2026.js"   # 19.10.2026: calendar.html и meta.js больше НЕ копируем (затирали свежий снимок refresh-data) — top50 ставится заново на свежем main
+          FILES="vault/race.json data/race2026.js data/series2026.js"   # 07.12.2026: + data/race2026.js - раздел открыт без пароля   # 19.10.2026: calendar.html и meta.js больше НЕ копируем (затирали свежий снимок refresh-data) — top50 ставится заново на свежем main
           DIRS="data/research/ledger data/research/series"
           rm -rf /tmp/gen && mkdir -p /tmp/gen
           for f in $FILES; do mkdir -p /tmp/gen/$(dirname $f); cp $f /tmp/gen/$f; done

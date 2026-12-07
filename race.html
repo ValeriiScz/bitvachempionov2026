@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Гонка за золотую дюжину · DOVOD</title>
-<!-- race.html v4.6 · 04.12.2026 · новый пароль; пробует и вариант с заглавной первой буквой · v4.5 · 27.11.2026 · «100%» больше не показываем (только >99% или ✓), в сценарии вылета - как часто он случается в модели · v4.4 · 25.11.2026 · телефон: под линией игрока крупные кнопки турниров с местом (44 px), линия только показывает · v4.3 · 25.11.2026 · конструктор под телефон: панель игрока снизу (турниры чипами, места крупной сеткой, стрелки по игрокам), нажатие на всю строку · v4.2 · 25.11.2026 · «Конструктор» вместо «Сыграй расклад»: линия игрока из результатов турниров, старт - прогноз модели (finish.forecast), место меняется в два касания, «+» добавляет турнир · v4.1 · 25.11.2026 · «Финишная прямая» перекроена: лестница с чертой и шкалой, матрица «турнир решает», «Сыграй расклад» (расставь места - таблица пересчитается) · v4.0 · 23.11.2026 · «Финишная прямая» - режим по умолчанию (RACE.finish из finish.py): кто прошёл математически, шансы, что кому нужно, при каком раскладе выпадет; прежние вкладки - «Гонка в течение года» (архив) · v3.9 · 16.11.2026 · «Сценарии»: крупно — планка с поправкой (как на «Планке»), сырая — в скобках; раньше крупно стояла сырая, и цифры вкладок не сходились · v3.8 · 16.11.2026 · поправка планки — к приросту (×1.18 к тому, что добавится к нынешнему 12-му), а не ×1.07 ко всей сумме · v3.7 · 16.11.2026 · генератор: один турнир в день и для финалов серий (Benelux 12.12 = Кипр-зима — или туда, или туда); «Сценарии» — текст без устаревшего GMC · v3.6 · 21.10.2026 · слова: «старт» → «турнир», «пузырь» → «гонка» (Валерий) · v3.5 · 21.10.2026 · «Сценарии»: в каждой карточке «X мест заняты» и «за оставшиеся Y — Z игроков», черта между проходящими и догоняющими, у борющихся — шанс «≈ k из 10» и полоска; в заголовке карточки — короткая сводка · v3.4 · 21.10.2026 · вкладка «Сценарии» (12 «что если» из whatif.py: планка, дюжина, кто двигается — словами); на «Планке» — поправка ×1.07 с объяснением курсивом и сырые цифры · v3.3 · 20.10.2026 · «Откуда ≈Σ»: обычные турниры + финалы серийников чистыми; колонка «финалы» в генераторе; описание финалов и малых полей в модели · v3.2 · 20.10.2026 · гейт: пароль без учёта регистра; ошибка страницы после верного пароля больше не выдаётся за «пароль не подошёл» (показывает причину, сбрасывает выбранного игрока) · v3.1 · 20.10.2026 · явка v2 (заявки × сроки, петля R1), незаписанные серым, в вердикте строка «что держит прогноз — сила или поездки» и таблица «если сыграть N турниров» (вернули компактно) · v3.0 · 19.10.2026 · страница пересобрана под игрока: вкладки «Я в гонке» (вердикт словами, коридор по результатам/маркерам при малой выборке, маршрут по датам с баллами чистыми, конкуренты за место), «Таблица» (прогноз словами), «Пул баллов» (дорожная карта по выходным, один турнир в день), «Модель» (три слоя + схема системной динамики: запасы, потоки, петли R1–R3/B1–B3, числа выбранного игрока), «Планка», «Генератор», «Посчитать себя». Сила v2 (gd_strength2: ELO-опора, σ, форма). Предыдущая v2.2 (13.10.2026) — в _Архив/ -->
+<!-- race.html v4.7 · 07.12.2026 · раздел открыт без пароля: данные из data/race2026.js (запасной путь - vault/race.json), при первом входе дисклеймер «данные модельные» + клятва (вариант B «Чернила проступают») · v4.6 · 04.12.2026 · новый пароль; пробует и вариант с заглавной первой буквой · v4.5 · 27.11.2026 · «100%» больше не показываем (только >99% или ✓), в сценарии вылета - как часто он случается в модели · v4.4 · 25.11.2026 · телефон: под линией игрока крупные кнопки турниров с местом (44 px), линия только показывает · v4.3 · 25.11.2026 · конструктор под телефон: панель игрока снизу (турниры чипами, места крупной сеткой, стрелки по игрокам), нажатие на всю строку · v4.2 · 25.11.2026 · «Конструктор» вместо «Сыграй расклад»: линия игрока из результатов турниров, старт - прогноз модели (finish.forecast), место меняется в два касания, «+» добавляет турнир · v4.1 · 25.11.2026 · «Финишная прямая» перекроена: лестница с чертой и шкалой, матрица «турнир решает», «Сыграй расклад» (расставь места - таблица пересчитается) · v4.0 · 23.11.2026 · «Финишная прямая» - режим по умолчанию (RACE.finish из finish.py): кто прошёл математически, шансы, что кому нужно, при каком раскладе выпадет; прежние вкладки - «Гонка в течение года» (архив) · v3.9 · 16.11.2026 · «Сценарии»: крупно — планка с поправкой (как на «Планке»), сырая — в скобках; раньше крупно стояла сырая, и цифры вкладок не сходились · v3.8 · 16.11.2026 · поправка планки — к приросту (×1.18 к тому, что добавится к нынешнему 12-му), а не ×1.07 ко всей сумме · v3.7 · 16.11.2026 · генератор: один турнир в день и для финалов серий (Benelux 12.12 = Кипр-зима — или туда, или туда); «Сценарии» — текст без устаревшего GMC · v3.6 · 21.10.2026 · слова: «старт» → «турнир», «пузырь» → «гонка» (Валерий) · v3.5 · 21.10.2026 · «Сценарии»: в каждой карточке «X мест заняты» и «за оставшиеся Y — Z игроков», черта между проходящими и догоняющими, у борющихся — шанс «≈ k из 10» и полоска; в заголовке карточки — короткая сводка · v3.4 · 21.10.2026 · вкладка «Сценарии» (12 «что если» из whatif.py: планка, дюжина, кто двигается — словами); на «Планке» — поправка ×1.07 с объяснением курсивом и сырые цифры · v3.3 · 20.10.2026 · «Откуда ≈Σ»: обычные турниры + финалы серийников чистыми; колонка «финалы» в генераторе; описание финалов и малых полей в модели · v3.2 · 20.10.2026 · гейт: пароль без учёта регистра; ошибка страницы после верного пароля больше не выдаётся за «пароль не подошёл» (показывает причину, сбрасывает выбранного игрока) · v3.1 · 20.10.2026 · явка v2 (заявки × сроки, петля R1), незаписанные серым, в вердикте строка «что держит прогноз — сила или поездки» и таблица «если сыграть N турниров» (вернули компактно) · v3.0 · 19.10.2026 · страница пересобрана под игрока: вкладки «Я в гонке» (вердикт словами, коридор по результатам/маркерам при малой выборке, маршрут по датам с баллами чистыми, конкуренты за место), «Таблица» (прогноз словами), «Пул баллов» (дорожная карта по выходным, один турнир в день), «Модель» (три слоя + схема системной динамики: запасы, потоки, петли R1–R3/B1–B3, числа выбранного игрока), «Планка», «Генератор», «Посчитать себя». Сила v2 (gd_strength2: ELO-опора, σ, форма). Предыдущая v2.2 (13.10.2026) — в _Архив/ -->
 <meta name="description" content="Рейтинг MAFGAME 2026: сколько и каких турниров нужно до золотой дюжины, пул баллов по выходным, модель расчёта, калькулятор по своему профилю.">
 <meta name="theme-color" content="#05060a">
 <link rel="manifest" href="manifest.json">
@@ -507,14 +507,8 @@ ul.wml{margin:6px 0 0;padding-left:18px;color:#c3cad6;font-size:13px} ul.wml li{
   </header>
 
   <div class="gate" id="gate">
-    <div class="glab"><svg viewBox="0 0 12 14" fill="none"><rect x=".8" y="5.6" width="10.4" height="7.6" rx="1.4" stroke="currentColor" stroke-width="1.3"/><path d="M3.2 5.6V3.8a2.8 2.8 0 0 1 5.6 0v1.8" stroke="currentColor" stroke-width="1.3"/></svg>Раздел закрыт · доступ по паролю</div>
-    <form class="gform" id="gform" autocomplete="off">
-      <input type="password" id="gpw" placeholder="пароль" aria-label="Пароль" autocomplete="current-password">
-      <button class="btn" id="gbtn" type="submit">Войти</button>
-    </form>
-    <label class="rem"><input type="checkbox" id="grem" checked> запомнить на этом устройстве</label>
-    <div class="gerr" id="gerr">Пароль не подошёл.</div>
-    <div class="gnote">Данные гонки лежат на сервере зашифрованными и расшифровываются в вашем браузере. Пароль никуда не отправляется. Пароль — у автора: <a href="https://t.me/SivValerii" target="_blank" rel="noopener" style="color:#c3cad6">@SivValerii</a>.</div>
+    <div class="glab">Загружаем данные модели…</div>
+    <div class="gerr" id="gerr"></div>
   </div>
 
   <div class="msw" id="msw" hidden>
@@ -1338,58 +1332,168 @@ function initRace(){
   if(FINISH&&!TABS.includes(location.hash.slice(1))){showTab('me',false);setMode('fin');}else{showTab((location.hash||'#me').slice(1),false);setMode('year');}
 }
 
-/* ── гейт: vault/race.json → window.RACE → initRace() ── */
+/* ── загрузка: data/race2026.js (открыто с 07.12.2026) → window.RACE → initRace(); запасной путь - vault/race.json ── */
 (function(){
   'use strict';
-  var KEY='dovod_race_pw', CRYPTO=window.crypto&&window.crypto.subtle;
-  var $=function(s){return document.querySelector(s);};
-  var gate=$('#gate'), form=$('#gform'), pw=$('#gpw'), btn=$('#gbtn'), err=$('#gerr'), rem=$('#grem'), shell=$('#shell');
+  var gate=document.getElementById('gate'), err=document.getElementById('gerr'), shell=document.getElementById('shell');
+  var CRYPTO=window.crypto&&window.crypto.subtle;
   function b2a(b64){var s=atob(b64),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;}
-  async function fetchDec(path,pass){
-    var r=await fetch(path,{cache:'no-store'}); if(!r.ok) throw new Error('http '+r.status);
+  async function fromVault(){
+    if(!CRYPTO) throw new Error('нет crypto.subtle');
+    var r=await fetch('vault/race.json',{cache:'no-store'}); if(!r.ok) throw new Error('http '+r.status);
     var o=await r.json();
-    var base=await CRYPTO.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+    var base=await CRYPTO.importKey('raw',new TextEncoder().encode('DOVOD26'),'PBKDF2',false,['deriveKey']);
     var key=await CRYPTO.deriveKey({name:'PBKDF2',salt:b2a(o.s),iterations:o.it||250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-    var pt=await CRYPTO.decrypt({name:'AES-GCM',iv:b2a(o.i)},key,b2a(o.c));
-    return new TextDecoder().decode(pt);
+    return new TextDecoder().decode(await CRYPTO.decrypt({name:'AES-GCM',iv:b2a(o.i)},key,b2a(o.c)));
   }
-  async function unlock(pass,silent){
-    if(!CRYPTO){err.textContent='Браузер не поддерживает расшифровку (нужен https).';err.classList.add('on');return false;}
-    btn.disabled=true; btn.textContent='…';
-    var js=null, used=pass;
-    try{
-      // v3.2: пароль без учёта регистра (телефон любит делать первую букву заглавной)
-      try{ js=await fetchDec('vault/race.json',pass); }
-      catch(e1){ if(e1&&/^http/.test(e1.message)) throw e1;
-        /* v4.6 (04.12): кроме ЗАГЛАВНЫХ пробуем и «первая буква заглавная» (пароль Seasons2026 набирают и с маленькой) */
-        var cands=[pass.charAt(0).toUpperCase()+pass.slice(1),pass.toUpperCase(),pass.toLowerCase()].filter(function(x,i,a){return x!==pass&&a.indexOf(x)===i;});
-        var last=e1; for(var ci=0;ci<cands.length&&!js;ci++){ try{ used=cands[ci]; js=await fetchDec('vault/race.json',used); }catch(e2){ last=e2; } }
-        if(!js) throw last; }
-    }catch(e){
-      if(!silent){err.textContent=(e&&/^http/.test(e.message))?'Не удалось загрузить данные ('+e.message+'). Проверь интернет и обнови страницу.':'Пароль не подошёл.';err.classList.add('on');gate.classList.remove('shake');void gate.offsetWidth;gate.classList.add('shake');pw.value='';pw.focus();}
-      if(!(e&&/^http/.test(e.message))){try{localStorage.removeItem(KEY);}catch(e2){}}
-      btn.disabled=false; btn.textContent='Войти';
-      return false;
-    }
-    // пароль верный — дальше ошибки страницы, а не пароля
-    try{ if(rem.checked) localStorage.setItem(KEY,used); else localStorage.removeItem(KEY); }catch(e){}
+  async function getData(){
+    try{ var r=await fetch('data/race2026.js',{cache:'no-cache'}); if(r.ok) return await r.text(); }catch(e){}
+    return await fromVault();
+  }
+  try{localStorage.removeItem('dovod_race_pw')}catch(e){}
+  getData().then(function(js){
     try{
       (new Function(js))();
       if(!window.RACE) throw new Error('данные пустые');
       gate.hidden=true; shell.classList.remove('locked'); initRace();
-      return true;
     }catch(e){
-      console.error('[race] ошибка страницы после входа',e);
-      gate.hidden=false; err.textContent='Пароль верный, но страница не открылась: '+(e&&e.message||e)+'. Обнови страницу (если не поможет — напиши @SivValerii).';err.classList.add('on');
+      console.error('[race] ошибка страницы',e);
+      err.textContent='Страница не открылась: '+(e&&e.message||e)+'. Обновите страницу (если не поможет - напишите @SivValerii).'; err.classList.add('on');
       try{localStorage.removeItem('dovod_race_me')}catch(e3){}
-      return false;
-    }finally{btn.disabled=false; btn.textContent='Войти';}
-  }
-  form.addEventListener('submit',function(e){e.preventDefault();err.classList.remove('on');unlock(pw.value.trim(),false);});
-  var p=null; try{p=localStorage.getItem(KEY);}catch(e){}
-  if(p) unlock(p,true); else pw.focus();
+    }
+  },function(e){
+    err.textContent='Не удалось загрузить данные ('+(e&&e.message||e)+'). Проверьте интернет и обновите страницу.'; err.classList.add('on');
+  });
 })();
 </script>
 <script src="/assets/share.js?v=4" defer></script>
+<!-- ── вход: дисклеймер «данные модельные» + клятва (вариант B «Чернила проступают», 07.12.2026). Показывается один раз на браузер (localStorage dv_race_oath) ── -->
+<style>
+.ot-gate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto;background:rgba(5,6,10,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .5s;font:15px/1.55 Inter,system-ui,sans-serif;color:#eef3fb}
+.ot-gate.ot-hide{opacity:0;pointer-events:none}
+.ot-disc{width:min(560px,100%);margin:auto;background:#0b0d13;border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:26px 24px 22px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:otUp .5s ease both}
+.ot-disc .ot-kick{font:700 11px var(--mono,'JetBrains Mono',monospace);letter-spacing:.14em;text-transform:uppercase;color:#26e0ff}
+.ot-disc h1{font:900 clamp(24px,6vw,32px)/1.1 var(--disp,'Unbounded',sans-serif);margin:10px 0 14px;color:#eef3fb}
+.ot-disc p{margin:0 0 12px;color:#c9cfdb}
+.ot-disc .ot-lead{color:#eef3fb;font-size:16.5px;font-weight:600}
+.ot-disc ol{list-style:none;counter-reset:n;padding:0;margin:16px 0}
+.ot-disc li{counter-increment:n;position:relative;padding:10px 12px 10px 46px;border:1px solid rgba(255,255,255,.10);border-radius:12px;margin:8px 0;color:#c9cfdb}
+.ot-disc li::before{content:counter(n);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:7px;background:rgba(245,255,53,.12);color:#f5ff35;font:800 12px/24px var(--mono,'JetBrains Mono',monospace);text-align:center}
+.ot-disc li b{color:#eef3fb}
+.ot-disc .ot-fine{font-size:13px;color:#79808f}
+.ot-accept{appearance:none;border:0;cursor:pointer;width:100%;min-height:52px;margin-top:6px;border-radius:12px;padding:16px 22px;background:#f5ff35;color:#05060a;font:800 15px/1 var(--disp,'Unbounded',sans-serif);box-shadow:0 8px 30px rgba(245,255,53,.18);transition:transform .15s}
+.ot-accept:active{transform:scale(.98)}
+@media (max-width:480px){.ot-gate{padding:10px}.ot-disc{padding:18px 16px 14px;border-radius:16px}.ot-disc h1{margin:8px 0 10px}.ot-disc p{font-size:14px;margin-bottom:10px}.ot-disc .ot-lead{font-size:15px}.ot-disc ol{margin:10px 0}.ot-disc li{padding:8px 10px 8px 42px;font-size:14px;margin:6px 0;line-height:1.45}.ot-disc li::before{top:8px;left:10px}.ot-disc .ot-fine{margin-bottom:8px}}
+.ot-oath{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px;overflow:hidden;
+ background:linear-gradient(rgba(38,224,255,.05) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(38,224,255,.05) 1px,transparent 1px) 0 0/34px 34px,radial-gradient(ellipse at 50% 45%,#0d1320,#05060a 70%);transition:opacity .9s}
+.ot-oath.ot-show{display:flex}.ot-oath.ot-hide{opacity:0;pointer-events:none}
+.ot-glow{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(245,255,53,.13),transparent 65%);pointer-events:none;transform:translate(-50%,-50%);left:50%;top:50%;transition:left .25s ease-out,top .25s ease-out}
+.ot-kickb{font:700 11px var(--mono,'JetBrains Mono',monospace);letter-spacing:.16em;text-transform:uppercase;color:#26e0ff;margin-bottom:16px;position:relative;z-index:2}
+.ot-blank{position:relative;z-index:2;width:min(88vw,380px);padding:26px 22px 22px;border-radius:4px;transform:rotate(-1.2deg);color:#3b2412;text-align:center;
+ background:radial-gradient(ellipse at 30% 20%,rgba(255,250,225,.55),transparent 55%),repeating-linear-gradient(97deg,rgba(90,60,20,.05) 0 2px,transparent 2px 7px),linear-gradient(160deg,#efdcae,#d8bb80 55%,#bf9b5e);
+ box-shadow:inset 0 0 36px rgba(80,45,10,.45),0 24px 60px rgba(0,0,0,.6)}
+.ot-blank .ot-q{font:21px/1.3 'Marck Script',cursive;opacity:.8;margin:0 0 18px}
+.ot-btn{appearance:none;cursor:pointer;display:block;width:100%;min-height:96px;background:rgba(255,248,220,.25);border:1.5px solid rgba(59,36,18,.45);border-radius:12px;padding:14px;color:#2a170a;font:27px/1.2 'Marck Script',cursive;text-align:center;transition:background .2s}
+.ot-btn:hover{background:rgba(255,248,220,.5)}
+.ot-btn .ot-c{opacity:0;transition:opacity .25s}.ot-btn .ot-c.ot-on{opacity:1}
+.ot-tap{margin-top:12px;font:600 10.5px var(--mono,'JetBrains Mono',monospace);letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.ot-fph{position:absolute;inset:0;pointer-events:none;z-index:1}
+.ot-fph svg ellipse{filter:drop-shadow(0 0 4px rgba(217,187,128,.6))}
+.ot-ink{position:absolute;inset:0;z-index:5;pointer-events:none;clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path 1.3s cubic-bezier(.7,0,.2,1);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#3b2412;
+ background:radial-gradient(ellipse at 30% 20%,rgba(255,250,225,.5),transparent 55%),repeating-linear-gradient(97deg,rgba(90,60,20,.05) 0 2px,transparent 2px 7px),linear-gradient(160deg,#efdcae,#d8bb80 55%,#bf9b5e)}
+.ot-ink.ot-go{clip-path:circle(150% at var(--x,50%) var(--y,50%))}
+.ot-ink .ot-ln{font:clamp(22px,5.6vw,30px)/1.25 'Marck Script',cursive;opacity:0;transform:translateY(6px);transition:opacity .7s,transform .7s}
+.ot-ink .ot-ln.ot-on{opacity:.92;transform:none}
+.ot-ink h3{font:900 clamp(24px,7vw,40px)/1.05 var(--disp,'Unbounded',sans-serif);text-transform:uppercase;margin:10px 0;opacity:0;letter-spacing:.02em;transition:opacity .9s;color:#3b2412}
+.ot-ink h3.ot-on{opacity:1}
+@keyframes otFp{0%{opacity:0}12%{opacity:.85}70%{opacity:.6}100%{opacity:0}}
+@keyframes otUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+<div class="ot-gate" id="ot1" hidden><div class="ot-disc">
+  <div class="ot-kick">DOVOD · гонка за дюжину</div>
+  <h1>Прежде чем войти</h1>
+  <p class="ot-lead">Всё, что внутри, посчитала модель. Это не итоговая таблица и не официальный рейтинг mafgame.</p>
+  <p>Мы берём сыгранные турниры, силу составов и календарь до конца сезона и разыгрываем остаток сезона 3000 раз. Процент на странице - это как часто расклад выпал в этих розыгрышах. 87% значит не «точно пройдёт», а «прошёл в 87 сезонах из 100».</p>
+  <ol>
+    <li><b>Цифры живые.</b> Один турнир меняет картину, обновляем после каждого.</li>
+    <li><b>Модель знает не всё.</b> Кто поедет, кто заболеет, кому повезёт с рассадкой - этого в ней нет.</li>
+    <li><b>Верить или нет - решаете вы.</b> Это ориентир и повод поспорить, а не приговор и не ставка.</li>
+  </ol>
+  <p class="ot-fine">Нашли ошибку - напишите <a href="https://t.me/SivValerii" target="_blank" rel="noopener" style="color:#c3cad6">@SivValerii</a>, поправим.</p>
+  <button class="ot-accept" id="otAccept" type="button">Принимаю</button>
+</div></div>
+<div class="ot-oath" id="ot2">
+  <div class="ot-glow" id="otGlow"></div>
+  <div class="ot-fph" id="otFph"></div>
+  <div class="ot-kickb">DOVOD · гонка за дюжину</div>
+  <div class="ot-blank">
+    <p class="ot-q">Эта карта пуста для тех,<br>кто не знает нужных слов.</p>
+    <button class="ot-btn" id="otBtn" type="button"></button>
+    <div class="ot-tap">нажмите, чтобы произнести</div>
+  </div>
+  <div class="ot-ink" id="otInk"><div>
+    <div class="ot-ln">Господа Модель, Шанс, Прогноз и Монте-Карло,</div>
+    <div class="ot-ln">поставщики расчётов для турнирных хулиганов,</div>
+    <div class="ot-ln">с гордостью представляют</div>
+    <h3>Карту гонки<br>за дюжину</h3>
+  </div></div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var KEY='dv_race_oath', OATH='Торжественно клянусь, что замышляю шалость, и только шалость!';
+  var seen=false; try{seen=localStorage.getItem(KEY)==='1'||/[?&]oath=0/.test(location.search)}catch(e){}
+  if(/[?&]oath=1/.test(location.search)) seen=false;   /* ?oath=1 - показать снова */
+  var g1=document.getElementById('ot1'), g2=document.getElementById('ot2');
+  if(seen){g1.remove();g2.remove();return;}
+  /* шрифт для рукописи - только когда экран реально показываем */
+  var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family=Marck+Script&display=swap';document.head.appendChild(lk);
+  g1.hidden=false; document.documentElement.style.overflow='hidden';
+  function footsteps(host,pts,o){
+    var step=o.step||26,life=o.life||1600,every=o.every||210,color=o.color||'#3b2412',size=o.size||1,path=[];
+    for(var i=0;i<pts.length-1;i++){var x1=pts[i][0],y1=pts[i][1],x2=pts[i+1][0],y2=pts[i+1][1],d=Math.hypot(x2-x1,y2-y1),n=Math.max(1,Math.round(d/step));
+      for(var k=0;k<n;k++)path.push([x1+(x2-x1)*k/n,y1+(y2-y1)*k/n,Math.atan2(y2-y1,x2-x1)]);}
+    var j=0,t=setInterval(function(){
+      if(j>=path.length){clearInterval(t);o.done&&o.done();return;}
+      var p=path[j],side=j%2?1:-1,el=document.createElement('i');
+      var ox=Math.cos(p[2]+Math.PI/2)*6*side*size,oy=Math.sin(p[2]+Math.PI/2)*6*side*size;
+      el.style.cssText='position:absolute;left:'+(p[0]+ox)+'px;top:'+(p[1]+oy)+'px;transform:translate(-50%,-50%) rotate('+(p[2]*180/Math.PI+90)+'deg);pointer-events:none;animation:otFp '+life+'ms ease-out forwards';
+      el.innerHTML='<svg viewBox="0 0 12 26" width="'+9*size+'" height="'+20*size+'"><ellipse cx="6" cy="8" rx="5" ry="7" fill="'+color+'"/><ellipse cx="6" cy="21" rx="3.6" ry="4.4" fill="'+color+'"/></svg>';
+      host.appendChild(el); setTimeout(function(){el.remove()},life+50); j++;
+    },every);
+    return function(){clearInterval(t)};
+  }
+  function finish(){
+    try{localStorage.setItem(KEY,'1')}catch(e){}
+    g2.classList.add('ot-hide'); document.documentElement.style.overflow='';
+    setTimeout(function(){g2.remove()},900);
+  }
+  document.getElementById('otAccept').onclick=function(){
+    g1.classList.add('ot-hide'); setTimeout(function(){g1.remove()},500);
+    g2.classList.add('ot-show');
+    var b=document.getElementById('otBtn'); b.setAttribute('aria-label',OATH);
+    b.innerHTML=Array.from(OATH).map(function(ch){return '<span class="ot-c">'+ch+'</span>'}).join('');
+    var cs=b.querySelectorAll('.ot-c'),i=0,tw=setInterval(function(){if(i>=cs.length){clearInterval(tw);return}cs[i++].classList.add('ot-on')},45);
+    var glow=document.getElementById('otGlow');
+    g2.addEventListener('pointermove',function(e){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+    var host=document.getElementById('otFph'),stop=null,alive=true;
+    (function walk(){ if(!alive) return; var W=innerWidth,H=innerHeight,from=Math.random()<.5;
+      var pts=from?[[-20,H*.9],[W*.2,H*.75],[W*.35,H*.62],[W*.5,H*.58]]:[[W+20,H*.15],[W*.8,H*.25],[W*.62,H*.34],[W*.5,H*.4]];
+      stop=footsteps(host,pts,{color:'#d9bb80',step:28,every:230,life:2200,done:function(){setTimeout(walk,600)}}); })();
+    b.onclick=function(e){
+      alive=false; stop&&stop(); b.disabled=true; clearInterval(tw);
+      cs.forEach(function(c){c.classList.add('ot-on')});
+      var ink=document.getElementById('otInk'), r=b.getBoundingClientRect();
+      ink.style.setProperty('--x',(e.clientX||r.left+r.width/2)+'px'); ink.style.setProperty('--y',(e.clientY||r.top+r.height/2)+'px');
+      ink.classList.add('ot-go');
+      var lns=ink.querySelectorAll('.ot-ln');
+      lns.forEach(function(l,k){setTimeout(function(){l.classList.add('ot-on')},1000+k*550)});
+      setTimeout(function(){ink.querySelector('h3').classList.add('ot-on')},1000+lns.length*550);
+      setTimeout(finish,1000+lns.length*550+1700);
+    };
+  };
+})();
+</script>
+
 </body>
 </html>
