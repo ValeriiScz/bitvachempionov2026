@@ -48,13 +48,13 @@
    "ms": {
     "id": 63074,
     "rating": 1721.9,
-    "rank": 108,
+    "rank": 105,
     "games": 491,
     "wr": 49.49,
     "conf": "mafgame-id"
    },
    "r_ms_mmr": 1721.9,
-   "r_ms_rank": 108,
+   "r_ms_rank": 105,
    "r_ms_tier": "A",
    "r_rank": 172,
    "mk_last": "2026-11-07"
@@ -84,13 +84,13 @@
    "ms": {
     "id": 63185,
     "rating": 1254.5,
-    "rank": 681,
+    "rank": 687,
     "games": 159,
     "wr": 46.54,
     "conf": "mafgame-id"
    },
    "r_ms_mmr": 1254.5,
-   "r_ms_rank": 681,
+   "r_ms_rank": 687,
    "r_ms_tier": "D",
    "r_rank": 8247,
    "mk_last": "2026-10-10"
@@ -120,13 +120,13 @@
    "ms": {
     "id": 1476,
     "rating": 1655.4,
-    "rank": 144,
+    "rank": 145,
     "games": 221,
     "wr": 47.51,
     "conf": "mafgame-id"
    },
    "r_ms_mmr": 1655.4,
-   "r_ms_rank": 144,
+   "r_ms_rank": 145,
    "r_ms_tier": "A",
    "r_rank": 1641,
    "mk_last": "2026-11-07"
