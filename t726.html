@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- DOVOD · t726.html · v1.2 · 2026-12-05 · формат по mafgame: 40 игроков, 12 игр отбора (каждый играет все 12), финал топ-10 из 4 игр · v1.1 · 2026-12-04 · судья стола 1 - YeS (он же главный и финал); эфиры из плейлиста MAFGAME в data/streams_726.json · v1.0 · 2026-12-02 · Prague Cup 2026 (mafgame 726, Прага, 5–6 декабря, 3★): копия t801 v1.7 (свежий движок: MMR, пропуск по рассадке, залы, таблицы закрытого турнира 1:1) без полуфинала — 11 игр отбора на 4 столах (44 игрока, в каждой игре четверо отдыхают) → финал топ-10 из 4 игр (×1.3). Тема — по постеру организатора: тёмно-бордовый, янтарный огонь, кремовый заголовок Oswald, золотые звёзды; номинации и судьи — обложки организаторов.
+<!-- DOVOD · t726.html · v1.3 · 2026-12-07 · выравнивание: постер на компьютере целиком, «⟳ live» не налезает на меню, «▶ Эфиры» не закрывает вкладку «Ещё» на планшете · v1.2 · 2026-12-05 · формат по mafgame: 40 игроков, 12 игр отбора (каждый играет все 12), финал топ-10 из 4 игр · v1.1 · 2026-12-04 · судья стола 1 - YeS (он же главный и финал); эфиры из плейлиста MAFGAME в data/streams_726.json · v1.0 · 2026-12-02 · Prague Cup 2026 (mafgame 726, Прага, 5–6 декабря, 3★): копия t801 v1.7 (свежий движок: MMR, пропуск по рассадке, залы, таблицы закрытого турнира 1:1) без полуфинала — 11 игр отбора на 4 столах (44 игрока, в каждой игре четверо отдыхают) → финал топ-10 из 4 игр (×1.3). Тема — по постеру организатора: тёмно-бордовый, янтарный огонь, кремовый заголовок Oswald, золотые звёзды; номинации и судьи — обложки организаторов.
      Данные: data/*_726* (состав, рассадка и игры — live с mafgame через live.js; эфиры — data/streams_726.json). Смотровая — watch2.html?id=726. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -710,6 +710,12 @@
 .mvA{font:700 10px/1 "JetBrains Mono",ui-monospace,monospace;margin-left:4px;white-space:nowrap}.mvA.mvu{color:#4ade80}.mvA.mvd{color:#ff6b6b}
 
   @media (max-width:520px){.seattbl{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:12px}.seattbl th{font-size:10px;padding:6px 2px;font-family:Inter,system-ui,sans-serif;letter-spacing:0}.seattbl td:first-child,.seattbl th:first-child{padding-left:5px}.seattbl td{padding:5px 2px}.seattbl .oppt{padding-left:4px}.seattbl .oppt .oav{width:18px;height:18px;margin-left:-8px;border-width:1.5px}.seattbl .kb{font-size:9.5px;padding:2px 4px;letter-spacing:.02em}} /* 05.12: на телефоне таблица не шире экрана - прокрутка вбок, а не обрезка */
+  /* v1.2 05.12: выравнивание по девайсам */
+  @media (min-width:901px) and (max-width:1024px){.wfab{bottom:calc(88px + env(safe-area-inset-bottom))}} /* планшет: нижнее меню есть, «Эфиры» поднимаем над ним */
+  @media (min-width:1025px){
+    #__refbtn{left:auto!important;right:16px!important;bottom:80px!important;z-index:79!important} /* «⟳ live» справа над «Эфирами», а не поверх меню слева */
+    .topband .poster.dvposter{align-self:center;width:clamp(280px,34%,440px)} /* постер 16:9 целиком, без обрезки «PRAGUE» */
+  }
 </style>
 <!-- PWA · 2026-07-16 · v12: манифест + iOS-меты + регистрация sw.js + промо-плашка установки (iPhone/Android). Стратегии кэша — в sw.js; live /mafgame/* кэш обходит -->
 <link rel="manifest" href="manifest.json">
