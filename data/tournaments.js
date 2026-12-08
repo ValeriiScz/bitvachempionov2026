@@ -94,7 +94,7 @@ window.TOURNAMENTS_DB = {
         "desc": "30 игроков · MMR и ELO markery"
       }
     ],
-    "strength": {"lvl": "сильный", "rank": 14, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 34.6, "eq": 25.0, "pts": 16, "cplus": 20, "proj": false, "reg": 31, "exp": 30, "places": 10}
+    "strength": {"lvl": "сильный", "rank": 14, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 33.9, "eq": 25.0, "pts": 16, "cplus": 18, "proj": false, "reg": 29, "exp": 30, "places": 5}
   },
   {
     "id": "740",
@@ -254,7 +254,7 @@ window.TOURNAMENTS_DB = {
       }
     ],
     "mvp": "Магнат",
-    "strength": {"lvl": "ровный", "rank": 19, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 37.4, "eq": 25.0, "pts": 6, "cplus": 16, "proj": false, "reg": 20, "exp": 20, "places": 5}
+    "strength": {"lvl": "ровный", "rank": 20, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 37.4, "eq": 25.0, "pts": 6, "cplus": 16, "proj": false, "reg": 20, "exp": 20, "places": 5}
   },
   {
     "id": "757",
@@ -440,7 +440,7 @@ window.TOURNAMENTS_DB = {
     "mvp": "Динозавр",
     "champion": "Динозавр",
     "top3": ["Динозавр", "Mermaid", "Impact"],
-    "strength": {"lvl": "ровный", "rank": 24, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 40.0, "eq": 25.0, "pts": 5, "cplus": 13, "proj": false, "reg": 21, "exp": 20, "places": 5}
+    "strength": {"lvl": "ровный", "rank": 25, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 40.0, "eq": 25.0, "pts": 5, "cplus": 13, "proj": false, "reg": 21, "exp": 20, "places": 5}
   },
   {
     "id": "726",
@@ -531,7 +531,7 @@ window.TOURNAMENTS_DB = {
     "accent": "#e8b34a",
     "accent2": "#f3d89a",
     "mvp": "Магнат",
-    "strength": {"lvl": "ровный", "rank": 22, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 39.0, "eq": 25.0, "pts": 5, "cplus": 14, "proj": false, "reg": 20, "exp": 20, "places": 5}
+    "strength": {"lvl": "ровный", "rank": 23, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 39.0, "eq": 25.0, "pts": 5, "cplus": 14, "proj": false, "reg": 20, "exp": 20, "places": 5}
   },
   {
     "id": "615",
@@ -696,7 +696,7 @@ window.TOURNAMENTS_DB = {
       "TOPS"
     ],
     "mvp": "Tripok",
-    "strength": {"lvl": "ровный", "rank": 26, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 40.9, "eq": 25.0, "pts": 7, "cplus": 24, "proj": false, "reg": 30, "exp": 30, "places": 10}
+    "strength": {"lvl": "ровный", "rank": 27, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 40.9, "eq": 25.0, "pts": 7, "cplus": 24, "proj": false, "reg": 30, "exp": 30, "places": 10}
   },
   {
     "id": "692",
