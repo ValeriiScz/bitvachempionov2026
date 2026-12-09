@@ -545,7 +545,7 @@ ul.wml{margin:6px 0 0;padding-left:18px;color:#c3cad6;font-size:13px} ul.wml li{
       <table class="race" id="race">
         <colgroup><col style="width:36px"><col style="width:150px"><col style="width:96px"><col style="width:120px"><col><col style="width:150px"><col style="width:112px"><col style="width:110px"></colgroup>
         <thead><tr>
-          <th>#</th><th>Игрок</th><th>Σ сейчас</th><th id="thGap">До планки</th><th>Заявки на турниры</th><th>Финалы серийников<br>(уже прошёл)</th><th title="доля турниров за 12 месяцев, где игрок взял топ-10 и топ-5">Частота за год<br>топ-10 · топ-5</th><th>Прогноз</th>
+          <th>#</th><th>Игрок</th><th>Σ сейчас</th><th id="thGap">До планки</th><th>Заявки на турниры</th><th>Финалы серийников<br>(уже прошёл)</th><th title="доля турниров за 12 месяцев, где игрок взял топ-10 и топ-5">Частота за 12 мес<br>топ-10 · топ-5</th><th>Прогноз</th>
         </tr></thead>
         <tbody id="tb"></tbody>
       </table>
@@ -930,7 +930,7 @@ function initRace(){
       <td class="gap" data-l="до планки ${PL[MODE][0]}">${gap>0?`<b class="dn">−${gap}</b>`:`<b class="up">+${-gap}</b>`}<small>${gap>0?'не хватает':'уже выше'}</small></td>
       <td class="regs" data-l="заявки"><b>${ev.length}</b><small style="color:#7e8595">${bigN?`из них ${bigN} на 4–5★`:''}</small>${regChips(r,6)}</td>
       <td class="fin" data-l="финалы серийников">${fin}</td>
-      <td class="freq" data-l="за год: топ-10 · топ-5">${r.p10!=null?`<b>${Math.round(r.p10*100)}%</b> · <b>${Math.round(r.p5*100)}%</b><small style="display:block;color:#7e8595">${r.n12m} турн. за год</small>`:'<span style="color:#7e8595">—</span>'}</td>
+      <td class="freq" data-l="за 12 мес: топ-10 · топ-5">${r.p10!=null?`<b>${Math.round(r.p10*100)}%</b> · <b>${Math.round(r.p5*100)}%</b><small style="display:block;color:#7e8595">${r.n12m} турн. в 2026</small>`:'<span style="color:#7e8595">—</span>'}</td>
       <td class="st"><span class="tag ${cls}">${txt}</span>${alt&&alt!==txt?`<small style="display:block;color:#7e8595;font-size:10.5px;margin-top:4px">по маркерам: ${alt}</small>`:''}</td>
     </tr>`;
   }

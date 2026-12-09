@@ -1,4 +1,4 @@
-"""tickets.py — «поеду X, нужно Y финалов и Z топ-5»: минимальные комбинации результатов до планок сценариев. Финал 4★ (6–10 место) ≈ 12 баллов, топ-5 4★ ≈ 24, 3★: финал ≈ 7, топ-5 ≈ 17."""
+"""tickets.py · 09.12.2026: «турн. за год» = турниры сезона (как на mafgame), доли - скользящие 12 мес. — «поеду X, нужно Y финалов и Z топ-5»: минимальные комбинации результатов до планок сценариев. Финал 4★ (6–10 место) ≈ 12 баллов, топ-5 4★ ≈ 24, 3★: финал ≈ 7, топ-5 ≈ 17."""
 import numpy as np, json, itertools, gd_data as g, gd_sim, players_expert
 gd_sim.PLAYER_TARGET=players_expert.TARGET
 from gd_cfg import T, out as OUTP
@@ -27,11 +27,18 @@ def combo(u, target, fin_mode='min'):
             if g.best10(base+[(TOP5,0)]*z+[(FIN,0)]*y)>=target: best=(z,y); break
         if best: break
     return best or (9,9)
+import datetime as _dt
+SINCE12=(_dt.date.fromisoformat(T)-_dt.timedelta(days=365)).isoformat()
 def rates(u):
-    rows=[r for r in g.L[str(u)]['rp'] if r[2]>='2025-09-14' and not r[5] and r[3] is not None and r[3]<1000]
-    n=len(rows); t10=sum(1 for r in rows if r[3]<=10); t5=sum(1 for r in rows if r[3]<=5)
+    # 09.12.2026: раньше окно было зашито с 14.09.2025 и к декабрю 2026 стало 15 месяцев - «турн. за год» показывал
+    # и осень 2025 (Призрак 19 вместо 10, Korolevich 17 вместо 13). Теперь: n - турниры сезона как на mafgame
+    # (все, вкл. финалы серий); доли топ-10/топ-5 - скользящие 12 мес от T, без серий (у финалов серий своё поле).
+    rp=g.L[str(u)]['rp']
+    rows=[r for r in rp if r[2]>=SINCE12 and r[2]<=T and not r[5] and r[3] is not None and r[3]<1000]
+    n=sum(1 for r in rp if r[0]==int(T[:4]) and r[2]<=T)
+    t10=sum(1 for r in rows if r[3]<=10); t5=sum(1 for r in rows if r[3]<=5); m=len(rows)
     # сглаживание к топ-30 средним (40% / 20%) с k0=8
-    return n, (t10+0.40*8)/(n+8), (t5+0.20*8)/(n+8)
+    return n, (t10+0.40*8)/(m+8), (t5+0.20*8)/(m+8)
 print(f"{'#':>2} {'ник':13s} {'Σ':>4} | {'топ-10%':>7} {'топ-5%':>6} | до 130: топ-5+финал → турниров | до 140 | до 150 | до 160 | финалы(мин/сред)")
 rows=[]
 for i,u in enumerate(top):
