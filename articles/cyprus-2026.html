@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- DOVOD · articles/cyprus-2026.html · v1.0 · 2026-12-09 · «Два места, два стола»: гонка за Золотую Дюжину после Prague Cup, перед Кипром и финалом Benelux (12.12). Неделю назад и сейчас, Кипр и Benelux, как Кипр-зима решал Дюжину в 2025.
+     Генерирует gen_cy.py (папка article_cyprus) из модели гонки 09.12 (6000 сезонов, сценарий «все на пике», как в прошлой статье) и данных Mafgame на 09.12. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Два места, два стола · гонка за Золотую Дюжину · DOVOD</title>
+<meta name="description" content="Prague Cup разобрал ещё два места в Золотой Дюжине. Осталось два, и пятеро разыграют их 12 декабря за двумя столами: на Кипре и в финале Benelux.">
+<meta property="og:title" content="Два места, два стола">
+<meta property="og:description" content="Гонка за Золотую Дюжину после Prague Cup: два места на пятерых, всё решится 12 декабря на Кипре и в финале Benelux.">
+<meta property="og:image" content="https://dovod-mafia.com/assets/articles/cyprus-2026-og.jpg">
+<link rel="icon" href="../assets/icons/icon-32.png?v=3" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icons/icon-180.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#05060a;--panel:#0b0d14;--panel2:#11141d;--ink:#eef3fb;--mut:#a4adbd;--dim:#79808f;--line:rgba(255,255,255,.10);
+ --cyan:#26e0ff;--yel:#f5ff35;--red:#ff5a5f;--sea:#1fb6c9;--sun:#ffb347;--disp:'Unbounded',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+ --hi:#1f7a4d;--lo:#a32d2d;--c24:#a9a69b;--c25:#3d7fd1;--c26:#c0392b}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan)}
+.dv-crumb{display:flex;gap:9px;padding:11px 14px;font:700 10px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.dv-crumb a{color:#8a91a0;text-decoration:none}.dv-crumb a.h{color:var(--yel)}.dv-crumb i{color:#39404c;font-style:normal}.dv-crumb span{color:#5f6675}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px 80px}
+/* герой */
+.hero .k{position:relative;font:700 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#ffe7a3;margin-bottom:10px}
+.hero h1{position:relative;margin:0;font:900 clamp(30px,7.2vw,52px)/1.0 var(--disp);text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero h1 b{color:var(--yel)}
+.hero .sub{position:relative;margin:12px 0 14px;font-size:17px;color:#f3eef6;max-width:560px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.chips{position:relative;display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(5,6,10,.55);border:1px solid rgba(255,255,255,.18);font:700 12px/1 Inter;color:#fff;backdrop-filter:blur(4px)}
+.meta{font:600 11.5px/1.5 var(--mono);color:var(--dim);letter-spacing:.04em;margin:-12px 0 22px}
+/* блоки */
+h2{display:flex;align-items:baseline;gap:12px;margin:46px 0 14px;font:900 clamp(20px,4.4vw,27px)/1.15 var(--disp);text-transform:uppercase;letter-spacing:-.005em}
+h2 .n{font:700 13px/1 var(--mono);color:var(--cyan);letter-spacing:.1em;flex:none;transform:translateY(-3px)}
+h3{font:800 17px/1.3 Inter;margin:20px 0 6px}
+p{margin:0 0 14px}.lead{font-size:18.5px;color:#dfe5ef}
+.mut{color:var(--mut)}
+.tldr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 10px}
+.t{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+.t .e{font-size:22px;line-height:1}.t b{display:block;font:800 15px/1.3 Inter;margin:8px 0 4px}.t span{font-size:14px;color:var(--mut);line-height:1.45;display:block}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.nm{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px}
+.nm .v{font:900 26px/1 var(--disp);color:var(--yel)}.nm .l{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.4}
+.pull{margin:26px 0;padding:18px 20px;border-radius:14px;background:linear-gradient(120deg,rgba(38,224,255,.10),rgba(245,255,53,.06));border:1px solid rgba(38,224,255,.3);font:700 18px/1.5 Inter}
+.post{position:relative;border-radius:16px;overflow:hidden;margin:14px 0 18px;padding:20px;background:linear-gradient(160deg,#103a52,#0b2233);border:1px solid rgba(31,182,201,.35)}
+.post ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.post li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}.post li i{font-style:normal;font-size:20px;line-height:1.2;flex:none}
+.years{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.yr{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.yr .y{font:900 30px/1 var(--disp);color:var(--cyan)}.yr .yt{font:800 14px/1.3 Inter;margin:6px 0 10px}
+.pod{display:flex;flex-direction:column;gap:7px}
+.pl{display:flex;align-items:center;gap:9px;font-size:14px}.pl .av{width:30px;height:30px}
+.pl em{font-style:normal;font:700 11px/1 var(--mono);color:var(--yel);width:22px}
+.av{border-radius:50%;object-fit:cover;background:#1b2030;border:1.5px solid rgba(255,255,255,.2);flex:none}
+blockquote{margin:18px 0;padding:4px 0 4px 16px;border-left:4px solid var(--yel);font:700 18px/1.5 Inter;color:#fff}
+.paper{background:#faf9f5;border-radius:14px;padding:8px;margin:12px 0 8px}
+.chart{width:100%;height:auto;display:block}
+.chart .gl{stroke:#eceae2;stroke-width:1}.chart .ax{font-size:11px;fill:#8a887f;font-family:ui-monospace,Menlo,monospace}
+.chart .now{stroke:#23221f;stroke-width:1;stroke-dasharray:3 3}.chart .mgp{stroke:var(--c26);stroke-width:1;stroke-dasharray:2 3}.chart .mg{fill:var(--c26);font-weight:700}
+.chart path{fill:none;stroke-width:2.4;stroke-linejoin:round}
+.chart .l24{stroke:var(--c24)}.chart .l25{stroke:var(--c25)}.chart .l26{stroke:var(--c26);stroke-width:3}.chart .dash{stroke-dasharray:6 5;stroke-width:2.2}
+.chart .band{fill:rgba(192,57,43,.10);stroke:none}
+.chart .c24{fill:var(--c24)}.chart .c25{fill:var(--c25)}.chart .c26{fill:var(--c26);font-weight:700}
+.chart .nm{font-size:12.5px;fill:#23221f;font-weight:600}
+.chart .rng{stroke:#cfccc2;stroke-width:3}.chart .dlo{fill:var(--lo)}.chart .dhi{fill:var(--hi)}.chart .dab{fill:#fff;stroke:#8a887f;stroke-width:1.5}.chart .dnow{fill:#23221f}.chart .dall{fill:#3d7fd1}.chart .dmid{fill:#e0a526}
+.chart .gh{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;fill:#6b6a64}.chart .gsep{stroke:#e7e5dd;stroke-width:1}
+.legend{font-size:12.5px;color:var(--mut);margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.legend b.d{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.tw{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 10.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);background:var(--panel2);white-space:nowrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td.nick{font-weight:700;white-space:nowrap}
+td.hi{color:#5fe39b;font-weight:700}td.lo{color:#ff8a8a}td.mut{color:var(--dim)}
+tr.gr td{background:var(--panel2);font:700 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+tr:last-child td{border-bottom:none}
+details{margin:6px 0 18px}summary{cursor:pointer;font:700 13px/1 var(--mono);color:var(--cyan);letter-spacing:.06em;padding:8px 0}
+/* категории */
+.cats{display:grid;gap:12px;margin:14px 0}
+.cat{border-radius:16px;padding:16px;border:1px solid var(--line);background:var(--panel)}
+.cat h4{margin:0 0 3px;font:900 15px/1.2 var(--disp);text-transform:uppercase}
+.cat .d{font-size:13.5px;color:var(--mut);margin-bottom:12px}
+.cat.c1{border-color:rgba(95,227,155,.45);background:linear-gradient(160deg,rgba(31,122,77,.22),var(--panel))}.cat.c1 h4{color:#5fe39b}
+.cat.c2{border-color:rgba(38,224,255,.4);background:linear-gradient(160deg,rgba(38,224,255,.12),var(--panel))}.cat.c2 h4{color:var(--cyan)}
+.cat.c3{border-color:rgba(245,255,53,.4);background:linear-gradient(160deg,rgba(245,255,53,.09),var(--panel))}.cat.c3 h4{color:var(--yel)}
+.cat.c4{border-color:rgba(255,90,95,.4);background:linear-gradient(160deg,rgba(255,90,95,.10),var(--panel))}.cat.c4 h4{color:#ff8a8a}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+.pc{display:flex;gap:10px;align-items:center;background:rgba(5,6,10,.45);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.pc .av{width:40px;height:40px}.pc b{display:block;font:800 14px/1.2 Inter}.pc s{display:block;text-decoration:none;font-size:12px;color:var(--mut);line-height:1.35;margin-top:2px}
+.pc .pts{margin-left:auto;font:900 15px/1 var(--disp);color:#fff}
+.flame{display:flex;gap:16px;align-items:center;margin:16px 0;padding:16px;border-radius:16px;background:linear-gradient(120deg,rgba(255,120,60,.22),rgba(255,200,60,.06));border:1px solid rgba(255,140,60,.5)}
+.flame .av{width:74px;height:74px;border-color:#ffb347}.flame b{font:900 18px/1.2 var(--disp);text-transform:uppercase;color:#ffcf7a}
+.watch{display:grid;gap:10px;counter-reset:w;margin:12px 0}
+.w{position:relative;padding:14px 14px 14px 54px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;font-size:15px}
+.w::before{counter-increment:w;content:counter(w);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:8px;background:var(--cyan);color:#05060a;font:900 15px/28px var(--disp);text-align:center}
+.fed{display:flex;align-items:center;gap:12px;margin:0 0 22px;padding:10px 14px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:12px;text-decoration:none;color:#c9d1de;font-size:13.5px;line-height:1.35;max-width:420px}.fed img{width:34px;height:34px;border-radius:8px;background:#fff;object-fit:contain;padding:3px;flex:none}.fed b{color:#fff}.fed span span,.fed:hover{color:var(--cyan)}
+.shr{display:inline-flex;align-items:center;gap:6px;margin:-10px 0 22px;padding:9px 14px;border-radius:999px;border:1px solid var(--cyan);background:none;color:var(--cyan);font:700 13.5px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;font:800 14px/1 Inter;text-decoration:none;border:1px solid var(--cyan);color:var(--cyan)}
+.btn.y{background:var(--yel);color:#05060a;border-color:var(--yel)}
+.foot{margin-top:46px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim)}
+@media (max-width:600px){.tldr,.years{grid-template-columns:1fr}.hero{min-height:380px;padding:22px 18px}body{font-size:16px}}
+
+/* герой: финишная прямая */
+.hero{position:relative;overflow:hidden;margin:18px 0 26px;border-radius:18px;min-height:420px;padding:28px 24px 26px;display:flex;flex-direction:column;justify-content:flex-end;
+ background:radial-gradient(120% 80% at 80% 10%,rgba(255,90,95,.45),transparent 60%),linear-gradient(180deg,#14060a 0%,#2a0b12 45%,#05060a 100%)}
+.hero .lanes{position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 46px,rgba(255,255,255,.06) 46px 48px);transform:skewY(-6deg) scale(1.3);opacity:.9}
+.hero .big{position:absolute;right:-6px;top:-34px;font:900 230px/1 var(--disp);color:rgba(245,255,53,.10);letter-spacing:-.06em}
+.hero .dots{position:relative;display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.hero .dots i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25)}
+.hero .dots i.on{background:var(--yel);border-color:var(--yel);box-shadow:0 0 14px rgba(245,255,53,.6)}
+.hero .k{position:relative;font:700 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#ffb0b2;margin-bottom:10px}
+.av.ini{display:inline-flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:900;color:#c9d1de}
+td .av{width:24px;height:24px;vertical-align:-7px;margin-right:4px}
+.up{color:#5fe39b;font-size:11.5px;font-weight:800}.dn{color:#ff8a8a;font-size:11.5px;font-weight:800}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:14px 0}
+.g{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:12px 6px;background:var(--panel2);border:1px solid var(--line);border-radius:14px}
+.g .av{width:56px;height:56px;margin-bottom:4px}.g b{font:800 13.5px/1.2 Inter;word-break:break-word}.g s{text-decoration:none;font-size:11.5px;color:var(--mut);line-height:1.3}.g s.n{color:var(--yel)}
+.jun{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:14px 0}
+.jn{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);opacity:.62}
+.jn.ok{opacity:1;border-color:rgba(95,227,155,.5);background:linear-gradient(160deg,rgba(31,122,77,.2),var(--panel))}
+.jn .av{width:34px;height:34px}.jn b{display:block;font:800 14px/1.2 Inter}.jn s{display:block;text-decoration:none;font-size:12px;color:var(--mut)}
+.cal{display:grid;gap:10px;margin:14px 0}
+.cd{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:14px}
+.cd .dt{font:900 20px/1.05 var(--disp);color:var(--yel)}.cd .dt small{display:block;font:700 10.5px/1.3 var(--mono);color:var(--dim);letter-spacing:.08em;margin-top:6px;text-transform:uppercase}
+.cd b{font:800 15.5px/1.3 Inter}.cd p{margin:6px 0 0;font-size:14.5px;color:#d4dae4}
+.ppl .pc .pts{font-size:14px}
+.cv .ax{font-size:12px}.cmp b.hi{color:#5fe39b}.cmp b.lo{color:#ff8a8a}
+.cmp td small{display:block;font-size:12px;color:var(--mut);font-weight:500;margin-top:2px}.cmp td.pr{font-size:13px;line-height:1.35}.cmp td.pr b{font-weight:700}
+@media (max-width:600px){.cmp td{padding:8px 7px}.hero{min-height:380px;padding:22px 18px}.hero .big{font-size:170px}.cd{grid-template-columns:1fr;gap:6px}}
+
+/* ---- v1.0 finish-2026 ---- */
+.hero .dots i.q{background:transparent;border-color:var(--red);box-shadow:0 0 12px rgba(255,90,95,.55);animation:pq 1.6s ease-in-out infinite}
+@keyframes pq{50%{background:rgba(255,90,95,.45)}}
+.hero .big{color:rgba(255,90,95,.12)}
+.chart.lad .band{fill:rgba(192,57,43,.10)}
+.chart.lad .cut{stroke:#c0392b;stroke-width:2;stroke-dasharray:5 4}
+.chart.lad .cutl{font-size:11.5px;font-weight:800;fill:#c0392b;font-family:Inter,sans-serif}
+.chart.lad .nm{font-size:12px}.chart.lad .nm.lk{fill:#6b6a64;font-weight:600}.chart.lad .nm.fg{fill:#23221f;font-weight:800}
+.chart.lad .br{stroke-width:3;stroke-linecap:round}.chart.lad .br.lk{stroke:#d9d6cc}.chart.lad .br.fg{stroke:#e0a526}
+.chart.lad .d.lk{fill:#8a887f}.chart.lad .d.fg{fill:#23221f}
+.chart.lad .rg{stroke:#3d7fd1;stroke-width:6;stroke-linecap:round;opacity:.28}
+.chart.lad .ex{fill:#3d7fd1}
+.chart.lad .v{font-size:10.5px;font-weight:700;fill:#6b6a64;font-family:ui-monospace,Menlo,monospace}
+.chart.lad .c12{stroke:#23221f;stroke-width:1.2}.chart.lad .c12t{font-size:10px;fill:#23221f;font-weight:700;font-family:ui-monospace,Menlo,monospace}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mut);margin:8px 2px 4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.lg{display:inline-block;width:14px;height:8px;border-radius:4px}
+.lg.lk{background:#8a887f}.lg.fg{background:#e0a526}.lg.ex{background:#3d7fd1;opacity:.7}.lg.bd{background:rgba(192,57,43,.35)}
+.ppl.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fg8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.fc{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--panel)}
+.fc.in{border-color:rgba(95,227,155,.40);background:linear-gradient(160deg,rgba(31,122,77,.18),var(--panel))}
+.fc.out{border-color:rgba(255,90,95,.38);background:linear-gradient(160deg,rgba(255,90,95,.10),var(--panel))}
+.fh{display:flex;gap:10px;align-items:center}.fh b{display:block;font:900 16px/1.15 var(--disp);text-transform:uppercase}
+.fh s{display:block;text-decoration:none;font-size:12px;color:var(--mut);margin-top:3px}
+.fc.in .fh s{color:#5fe39b}.fc.out .fh s{color:#ff8a8a}
+.fs{margin-left:auto;font:900 24px/1 var(--disp)}
+.fp{position:relative;margin:12px 0 10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);overflow:hidden}
+.fp span{position:relative;font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.fp b{position:relative;display:block;font:800 15px/1.2 Inter;margin-top:4px;color:#fff}
+.fp i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(38,224,255,.28),rgba(38,224,255,.10))}
+.fn{font-size:14px;line-height:1.4}.fn b{color:var(--yel)}
+.fd{font-size:13px;color:var(--mut);line-height:1.45;margin-top:6px}
+table.heat td.hm{text-align:center;color:#fff;font:800 15px/1 var(--disp);vertical-align:middle;border-bottom:2px solid var(--bg)}
+table.heat td.hm.na{background:var(--panel2);color:var(--dim)}
+table.heat th{text-align:center}table.heat th:first-child{text-align:left}
+table td small{display:block;font-size:11.5px;color:var(--mut);font-weight:500;margin-top:2px}
+.sm{font-size:13px}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.big3 div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center}
+.big3 b{display:block;font:900 30px/1 var(--disp);color:var(--yel)}.big3 span{display:block;font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.35}
+.big3 .r b{color:#ff8a8a}
+.wi{margin:14px 0}.wi h4{margin:0 0 8px;font:900 14px/1.2 var(--disp);text-transform:uppercase;color:var(--yel)}
+table.cmp td.up{color:#5fe39b;font-weight:800}table.cmp td.dn{color:#ff8a8a;font-weight:700}
+table.cmp tr.hl td{background:rgba(245,255,53,.07)}
+.chart .gb{fill:#d9d6cc}.chart .gg{fill:#1f7a4d}.chart .gt{fill:#e0a526}
+.room{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.room span{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid rgba(255,90,95,.35);border-radius:999px;padding:4px 10px 4px 4px;font-weight:700;font-size:13.5px}
+.room span .av{width:26px;height:26px}
+table.heat td,table.heat th{padding:8px 6px}table.heat td.nick{white-space:normal}
+
+/* ---- v1.1: лестница как на race.html#finish ---- */
+.lad{background:#05060a;border:1px solid var(--line);border-radius:14px;padding:12px 10px 10px;margin:12px 0 8px;--in:#5ee08a;--sure:#26e0ff;--fight:#f5ff35;--hard:#ff7a59}
+.fleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 26px;font:600 10.5px/1.4 var(--mono);color:#8a91a0}
+.fleg i{display:inline-block;vertical-align:middle;margin-right:5px}
+.ldr{position:relative}
+.lr{display:grid;grid-template-columns:20px minmax(74px,118px) 34px minmax(0,1fr) 46px;gap:7px;align-items:center;padding:5px 6px;border-radius:3px}
+.lr.g-in{--gc:var(--in)}.lr.g-sure{--gc:var(--sure)}.lr.g-fight{--gc:var(--fight)}.lr.g-hard{--gc:var(--hard)}
+.lr .rk{font:700 11px/1 var(--mono);color:#6c7382;text-align:right}
+.lr .nk{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr .sg{font:800 13.5px/1 var(--mono);text-align:right}
+.lr .ch{font:800 13.5px/1 var(--mono);text-align:right;color:var(--gc)}
+.bar{position:relative;height:22px}
+.bar .pb{position:absolute;top:-5px;bottom:-5px;background:rgba(245,255,53,.09);border-left:1px dashed rgba(245,255,53,.55);border-right:1px dashed rgba(245,255,53,.55)}
+.bar .pb b{position:absolute;top:-17px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 9.5px/1 var(--mono);color:#f5ff35;letter-spacing:.06em}
+.bar .ax{position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(255,255,255,.07)}
+.bar .mx{position:absolute;top:9px;height:4px;background:var(--gc);opacity:.22;border-radius:2px}
+.bar .rg{position:absolute;top:7px;height:8px;background:var(--gc);opacity:.75;border-radius:4px}
+.bar .dt{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--gc);border:3px solid #07080c;box-shadow:0 0 0 1px var(--gc)}
+.cut{display:flex;align-items:center;gap:10px;margin:5px 0;font:800 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#f5ff35}
+.cut::before,.cut::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,#f5ff35 0 8px,transparent 8px 14px)}
+.tt{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:#e9e4d0}
+.fx{font-size:12px;color:var(--dim);margin-top:4px;line-height:1.45}
+@media (max-width:720px){.lr{grid-template-columns:18px 84px 30px minmax(0,1fr) 40px;gap:5px;padding:5px 2px}.lr .nk{font-size:13px}.lad{padding:10px 4px}}
+
+/* ---- v1.1: обложка - корона Prague Cup (афиша организаторов, assets/prague726_wide_card.jpg) ---- */
+.hero{background:#0b0407;overflow:hidden}
+.hero::before{display:none}
+.hero .crown{position:absolute;right:-40px;top:0;bottom:0;width:72%;background:url(../assets/articles/finish-2026-hero.jpg) 60% 40%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%);opacity:.95}
+.hero .crown::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0407 0,rgba(11,4,7,.2) 45%,rgba(11,4,7,0) 70%)}
+.hero .eight{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .eight span{display:flex;align-items:center;gap:6px;background:rgba(5,6,10,.72);border:1px solid rgba(245,255,53,.35);border-radius:999px;padding:3px 10px 3px 3px;font:700 12.5px/1 Inter;backdrop-filter:blur(4px)}
+.hero .eight span .av{width:26px;height:26px;border:2px solid #f5ff35}
+.hero .eight span em{font:800 11px/1 var(--mono);font-style:normal;color:#f5ff35}
+@media (max-width:600px){.hero .crown{width:110%;right:-38%;bottom:35%;opacity:.8}}
+
+/* ---- v1.2: слоты зачёта и сценарии Праги ---- */
+.slots{background:#05060a;border:1px solid var(--line);border-radius:14px;padding:16px 14px;margin:14px 0}
+.slt{font:700 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#8a91a0;margin-bottom:14px}.slt b{color:#f5ff35}
+.slr{margin:0 0 16px}
+.slh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:7px}.slh b{font:900 15px/1 var(--disp);text-transform:uppercase}
+.slh span{font:600 11px/1 var(--mono);color:#8a91a0}.slh em{margin-left:auto;font:700 13px/1 var(--mono);font-style:normal;color:#aab1be}.slh em strong{color:#f5ff35;font-size:15px}
+.sls{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.sl{display:flex;align-items:center;justify-content:center;height:34px;border-radius:6px;background:#1a1e29;border:1px solid rgba(255,255,255,.10);font:800 13px/1 var(--mono);font-style:normal;color:#e9ecf3}
+.sl.sr{background:#24163a;border-color:rgba(193,75,189,.55);color:#e6b6f0}
+.sl.emp{background:transparent;border:1.5px dashed rgba(94,224,138,.7);color:#5ee08a;font-size:9px;letter-spacing:.04em}
+.sl.drop{background:transparent;border:1.5px dashed rgba(255,122,89,.8);color:#ff7a59;text-decoration:line-through}
+.sl.new{background:#f5ff35;border-color:#f5ff35;color:#05060a;box-shadow:0 0 14px rgba(245,255,53,.45)}
+.sln{margin-top:7px;font-size:13px;color:#aab1be}.sln b{font:900 16px/1 var(--disp);margin-right:4px}.sln b.sgn{color:#5ee08a}.sln b.srd{color:#ff7a59}
+table.ifw td{white-space:normal}table.ifw td.num{white-space:nowrap}
+.sll{display:flex;flex-wrap:wrap;gap:6px 14px;font:600 10.5px/1.4 var(--mono);color:#8a91a0}.sll i{display:inline-block;width:16px;height:12px;vertical-align:middle;margin-right:5px}
+.sc{background:#05060a;border:1px solid var(--line);border-radius:14px;padding:16px 14px;margin:14px 0}
+.sc h4{margin:0 0 12px;font:900 14px/1.2 var(--disp);text-transform:uppercase;color:#f5ff35}
+.sc p{font-size:14px;color:#c8cfdb;margin:12px 0 0}
+.wbar{display:flex;height:28px;border-radius:8px;overflow:hidden;gap:2px}.wbar i{display:block;height:100%}
+.w0{background:#f5ff35}.w1{background:#e8d22a}.w2{background:#ff7a59}.w3{background:#26e0ff}.w4{background:#5ee08a}.w5{background:#c14bbd}.w6{background:#3d7fd1}.w7{background:#ffb347}.wo{background:#1f2430}
+.wleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font:600 12px/1.4 Inter;color:#c8cfdb}.wleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}.wleg b{color:#fff}
+.cols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;height:170px;align-items:end}
+.cc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.cc i{display:block;width:100%;background:rgba(38,224,255,.35);border-radius:5px 5px 0 0}.cc.top i{background:#26e0ff;box-shadow:0 0 14px rgba(38,224,255,.4)}
+.cc em{font:700 11px/1 var(--mono);font-style:normal;color:#aab1be;margin-bottom:5px}.cc.top em{color:#26e0ff}
+.cc b{font:900 15px/1 var(--disp);margin-top:6px}
+.fr{display:grid;grid-template-columns:auto minmax(0,1fr) 40px;grid-template-areas:"av nm pc" "av fb fb";gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.fr .fav{grid-area:av;display:flex}.fr .fav .av{width:30px;height:30px;margin-left:-8px;border:2px solid #05060a}.fr .fav .av:first-child{margin-left:0}
+.fr .fnm{grid-area:nm;font-weight:700;font-size:13.5px}.fr>b{grid-area:pc;text-align:right;font:800 14px/1 var(--mono);color:#f5ff35}
+.fr .fb{grid-area:fb;height:6px;background:rgba(255,255,255,.06);border-radius:3px}.fr .fb i{display:block;height:100%;background:#f5ff35;border-radius:3px}
+.sc .big3{margin:0}
+@media (max-width:600px){.sls{grid-template-columns:repeat(6,minmax(0,1fr))}.sl{height:30px;font-size:12px}.cols{height:140px;gap:4px}.wleg{font-size:11.5px}}
+
+/* ---- v1.3: два уикенда вместе ---- */
+.tw2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.twc{background:#05060a;border:1px solid var(--line);border-radius:14px;padding:14px 12px}
+.twh{display:flex;gap:10px;align-items:center;margin-bottom:10px}.twh b{display:block;font:900 15px/1.1 var(--disp);text-transform:uppercase}.twh s{display:block;text-decoration:none;font:700 11px/1 var(--mono);color:#f5ff35;margin-top:4px}
+table.twt{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+table.twt th{background:none;padding:4px 2px;font:700 9.5px/1.2 var(--mono);color:#8a91a0;text-align:center;letter-spacing:.03em;white-space:normal}
+table.twt th.cor{text-align:left;color:#aab1be;width:30%}
+table.twt tbody th{text-align:left;color:#c8cfdb}
+table.twt td.tz{border:0;border-radius:7px;text-align:center;padding:7px 2px;color:#fff}
+table.twt td.tz b{display:block;font:800 14px/1 var(--disp)}table.twt td.tz small{display:block;font:600 9.5px/1.2 var(--mono);opacity:.85;margin-top:4px}
+table.twt td.na{background:#11141d;color:#5f6675;text-align:center}
+.twc p{font-size:13px;color:#c8cfdb;margin:10px 0 0;line-height:1.45}
+@media (max-width:720px){.tw2{grid-template-columns:1fr}}
+.peak{margin:6px 0 18px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,90,95,.45);background:linear-gradient(160deg,rgba(255,90,95,.14),var(--panel));font-size:14.5px;line-height:1.5;color:#e9e4e6}.peak b{color:#ffb0b2}
+@media (max-width:600px){.fg8,.ppl.g2{grid-template-columns:1fr}.big3 b{font-size:24px}}
+</style>
+<style>
+.hero .crown{background:url(../assets/fourseasons_logo.png) 62% 45%/min(78%,420px) no-repeat;-webkit-mask-image:none;mask-image:none;opacity:.9;filter:drop-shadow(0 0 60px rgba(255,190,90,.35))}
+.hero .k{color:#ffd88a}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:14px 0 16px;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:var(--panel)}
+.duel .p{display:flex;align-items:center;gap:10px}.duel .p.r{flex-direction:row-reverse;text-align:right}
+.duel b{display:block;font:800 17px/1.1 Inter,sans-serif}.duel s{text-decoration:none;color:var(--mut);font-size:12.5px}
+.duel .vs{font:900 18px/1 Unbounded,sans-serif;color:#f5ff35}
+.duel .pp{font:700 22px/1 'JetBrains Mono',monospace;color:#fff;margin-top:4px}
+.bpt{border-collapse:separate;border-spacing:2px;width:100%;font:700 13px/1 'JetBrains Mono',monospace}
+.bpt thead th{color:var(--mut);font-weight:400;font-size:11px;padding:4px 2px;text-align:center}.bpt thead th:first-child{text-align:left}
+.bpt tbody th{text-align:left;font:700 13px/1.15 Inter,sans-serif;padding:6px 6px 6px 0;white-space:nowrap;text-transform:none;letter-spacing:0}.bpt tbody th small{display:block;color:var(--mut);font:400 11px/1.3 Inter,sans-serif}
+.bpt td{text-align:center;color:#fff;padding:9px 1px;border-radius:6px;min-width:24px;font-size:12px}
+.cmp.wk td,.cmp.wk th{padding:9px 6px}.cmp.wk td small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}.cmp.wk td small b{color:#fff;font-size:13px}
+.dz{display:grid;gap:8px;margin:12px 0 16px}
+.dzr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid rgba(255,255,255,.08);font-weight:700}
+.dzr span{display:flex;align-items:center;gap:6px}.dzp{min-width:52px;font:800 20px/1 'JetBrains Mono',monospace;color:#f5ff35}
+.hy{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 18px}.hy.one{grid-template-columns:1fr}
+.hyc{padding:14px;border-radius:14px;background:var(--panel);border:1px solid rgba(255,255,255,.08)}
+.hyh{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}.hyh b{font:900 26px/1 Unbounded,sans-serif;color:#ffd88a}.hyh span{color:var(--mut);font-size:12.5px}
+.hrow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}
+.hrow b{display:block}.hrow span{color:#c9cdd6;font-size:13.5px}.hrow.hup b{color:#7dffa8}.hrow.hdn b{color:#ff8a8e}.hrow span{font-weight:400}
+.lesson{margin:6px 0 18px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,216,138,.4);background:linear-gradient(160deg,rgba(255,216,138,.12),var(--panel));font-size:15px;line-height:1.5}.lesson b{color:#ffd88a}
+@media (max-width:600px){.hy{grid-template-columns:1fr}.duel{grid-template-columns:1fr;text-align:center}.duel .p,.duel .p.r{justify-content:center;flex-direction:row;text-align:left}}
+</style>
+</head>
+<body>
+<nav class="dv-crumb"><a class="h" href="../index.html">DOVOD</a><i>/</i><a href="../articles.html">Статьи</a><i>/</i><span>Два места, два стола</span></nav>
+<div class="wrap">
+
+<div class="hero">
+ <div class="crown" aria-hidden="true"></div>
+ <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="q"></i><i class="q"></i></div>
+ <div class="k">Гонка за Золотую Дюжину · после Prague Cup · 9 декабря</div>
+ <h1>Два места,<br><b>два стола</b></h1>
+ <div class="sub">Prague Cup разобрал ещё два места: Flame и Lюц теперь в Дюжине. Осталось два, и пятеро разыграют их 12 декабря за двумя столами - на Кипре и в финале Benelux.</div>
+ <div class="chips"><span class="chip">5 претендентов на 2 места</span><span class="chip">проходной ≈ 165</span><span class="chip">последний день гонки - 12 декабря</span></div>
+</div>
+<div class="meta">DOVOD · 09.12.2026 · данные Mafgame на 09.12 · составы Кипра и финала Benelux на 09.12 · сценарий «все на пике» · ≈ 7 минут чтения</div>
+<a class="fed" href="https://mafgame.org" target="_blank" rel="noopener"><img src="https://mafgame.org/logo-without-text.png" alt="Mafgame" width="34" height="34" onerror="this.style.display='none'"><span><b>Рейтинг и гонка - федерации Mafgame</b><br>Рейтинг на сайте федерации ›</span></a>
+<button type="button" class="shr" data-share>↗ Поделиться статьёй</button>
+
+<h2><span class="n">00</span>За 30 секунд</h2>
+<div class="tldr">
+ <div class="t"><div class="e">🇨🇿</div><b>Прага перевернула гонку</b><span>DOVOD выиграл Prague Cup, Flame стал вторым, Lюц третьим. У Flame шанс на Дюжину был 24%, теперь он в ней почти наверняка. У Lюца было 70%.</span></div>
+ <div class="t"><div class="e">🔒</div><b>Десять мест разобраны</b><span>Шестерых уже никто не догонит математически, Магнат и ParadoXx в безопасности при нынешних заявках, Flame и Сью в модели не вылетают.</span></div>
+ <div class="t"><div class="e">⚔️</div><b>Два места на пятерых</b><span>TOPS 158, Tripok 154, Gangster 151, RAMZES и Саботаж по 142. Сейчас внутри TOPS и Tripok, но разрыв между 11-м и 15-м местом - 16 баллов.</span></div>
+ <div class="t"><div class="e">🎯</div><b>Проходной ≈ 165</b><span>Коридор 159-168. Неделю назад было 164: черта почти не сдвинулась, сдвинулись люди.</span></div>
+</div>
+<div class="peak"><b>🔥 Все на пике.</b> Как и в прошлой статье, считаем, что участники гонки играют на своём максимуме: с августа они попадают в десятку больших турниров в 56% случаев, а обычная модель давала бы им около 37%. Так цифры двух статей можно сравнивать напрямую. На странице гонки - обычная модель, поэтому шансы там немного другие: TOPS 64%, Tripok 50%, Gangster 46%, RAMZES 26%, Саботаж 14%.</div>
+<div id="dv-social-note"></div>
+
+<h2><span class="n">01</span>Неделю назад и сейчас</h2>
+<p class="lead">3 декабря мы писали: восемь человек на четыре места, и всё решит Прага. Вот что с ними стало.</p>
+<div class="tw"><table class="cmp wk"><thead><tr><th>Игрок</th><th>03.12<br><small>Σ · шанс</small></th><th>Прага</th><th>09.12<br><small>Σ · шанс</small></th><th>±</th></tr></thead><tbody><tr class="hl"><td class="nick">Flame</td><td class="num">145<small>24%</small></td><td class="num">2-е<small>+23</small></td><td class="num">168<small><b>>99%</b></small></td><td class="num up">+76</td></tr><tr class="hl"><td class="nick">Lюц</td><td class="num">154<small>70%</small></td><td class="num">3-е<small>+21</small></td><td class="num">175<small><b>>99%</b></small></td><td class="num up">+30</td></tr><tr><td class="nick">TOPS</td><td class="num">151<small>46%</small></td><td class="num">7-е<small>+12</small></td><td class="num">158<small><b>59%</b></small></td><td class="num up">+13</td></tr><tr><td class="nick">Tripok</td><td class="num">152<small>75%</small></td><td class="num">9-е<small>+8</small></td><td class="num">154<small><b>50%</b></small></td><td class="num dn">-26</td></tr><tr><td class="nick">Gangster</td><td class="num">148<small>78%</small></td><td class="num">14-е<small>+3</small></td><td class="num">151<small><b>57%</b></small></td><td class="num dn">-21</td></tr><tr class="hl"><td class="nick">RAMZES</td><td class="num">139<small>51%</small></td><td class="num">18-е<small>+3</small></td><td class="num">142<small><b>20%</b></small></td><td class="num dn">-31</td></tr><tr class="hl"><td class="nick">Саботаж</td><td class="num">142<small>46%</small></td><td class="num">16-е<small>+3</small></td><td class="num">142<small><b>13%</b></small></td><td class="num dn">-33</td></tr><tr><td class="nick">aptah</td><td class="num">135<small>10%</small></td><td class="num">20-е<small>+3</small></td><td class="num">135<small><b><1%</b></small></td><td class="num dn">-10</td></tr></tbody></table></div>
+<p class="mut sm">Шанс - доля из 6000 доигранных сезонов, где игрок заканчивает год в Дюжине. Обе колонки посчитаны одной моделью в сценарии «все на пике».</p>
+<p><b>Что угадали.</b> Мы писали, что скорее всего в десятку Праги попадут четверо из восьми - так и вышло: Flame, Lюц, TOPS и Tripok. В тройку, по модели, чаще всего попадали один или двое - попали двое. Про Lюца мы писали, что тройка в Праге даёт ему больше 99%. Он стал третьим, и сейчас у него больше 99%.</p>
+<p><b>Что не угадали.</b> Flame. Мы давали ему 5% на победу в Праге и 24% на Дюжину - меньше, чем любому из семи конкурентов, кроме aptah. Он стал вторым, +23 балла, с 13-го места на 9-е. Ещё мы писали, что самая вероятная четвёрка - Lюц, Tripok, Gangster и RAMZES. Из неё сейчас наверняка проходит только Lюц.</p>
+<div class="lesson"><b>Своё место - это ещё не всё.</b> Мы писали, что Tripok с местом с 4-го по 10-е проходит в 81% сезонов. Он стал девятым, а шанс сейчас 50%. Причина в Flame: его второе место забрало одно из четырёх кресел, которые модель в большинстве сезонов отдавала другим. Каждый следил за своим результатом, а решил чужой.</div>
+
+<h2><span class="n">02</span>Где проходит черта</h2>
+<p>Мы доиграли последний день гонки 6000 раз: с реальными заявками на Кипр и финал Benelux, сетками баллов и участниками гонки на пике формы. В половине сезонов двенадцатому месту хватает <b>165</b> баллов, в восьми из десяти - от 159 до 168.</p>
+<div class="lad"><div class="fleg"><span><i style="width:10px;height:10px;border-radius:50%;background:#aab1be"></i>баллы сейчас</span><span><i style="width:18px;height:6px;border-radius:3px;background:#aab1be;opacity:.75"></i>куда дойдёт по модели</span><span><i style="width:18px;height:3px;background:#aab1be;opacity:.3"></i>потолок 12 декабря</span><span><i style="width:12px;height:12px;background:rgba(245,255,53,.2);border:1px dashed #f5ff35"></i>проходной</span><span>справа - шанс пройти</span></div><div class="ldr"><div class="lr g-in"><span class="rk">1</span><span class="nk">DOVOD</span><span class="sg">203</span><span class="bar"><i class="pb" style="left:35.00%;width:11.25%"><b>проходной 159-168</b></i><i class="ax"></i><i class="mx" style="left:90.00%;width:10.00%"></i><i class="rg" style="left:90.00%;width:10.00%"></i><i class="dt" style="left:90.00%"></i></span><span class="ch">✓</span></div><div class="lr g-in"><span class="rk">2</span><span class="nk">YeS</span><span class="sg">192</span><span class="bar"><i class="pb" style="left:35.00%;width:11.25%"></i><i class="ax"></i><i class="mx" style="left:76.25%;width:0.00%"></i><i class="rg" style="left:76.25%;width:0.00%"></i><i class="dt" style="left:76.25%"></i></span><span class="ch">✓</span></div><div class="lr g-in"><span class="rk">3</span><span class="nk">Tommy</span><span class="sg">185</span><span class="bar"><i class="pb" style="left:35.00%;width:11.25%"></i><i class="ax"></i><i class="mx" style="left:67.50%;width:0.00%"></i><i class="rg" style="left:67.50%;width:0.00%"></i><i class="dt" style="left:67.50%"></i></span><span class="ch">✓</span></div><div class="lr g-in"><span class="rk">4</span><span class="nk">KEX</span><span class="sg">178</span><span class="bar"><i class="pb" style="left:35.00%;width:11.25%"></i><i class="ax"></i><i class="mx" style="left:58.75%;width:12.50%"></i><i class="rg" style="left:58.75%;width:12.50%"></i><i class="dt" style="left:58.75%"></i></span><span class="ch">✓</span></div><div class="lr g-in"><span class="rk">5</span><span class="nk">Lюц</span><span class="sg">175</span><span class="bar"><i class="pb" style="left:35.00%;width:11.25%"></i><i class="ax"></i><i class="mx" style="left:55.00%;width:0.00%"></i><i class="rg" style="left:55.00%;width:0.00%"></i><i class="dt" style="left:55.00%"></i></span><span class="ch">✓</span></div><div class="lr g-in"><span class="rk">6</span><span class="nk">LogisticPro</span><span class="sg">174</span><span class="bar"><i class="pb" style="left:35.00%;width:11.25%"></i><i class="ax"></i><i class="mx" style="left:53.75%;width:0.00%"></i><i class="rg" style="left:53.75%;width:0.00%"></i><i class="dt" style="left:53.75%"></i></span><span class="ch">✓</span></div><div class="lr g-in"><span class="rk">7</span><span class="nk">Магнат</span><span class="sg">170</span><span class="bar"><i class="pb" style="left:35.00%;width:11.25%"></i><i class="ax"></i><i class="mx" style="left:48.75%;width:0.00%"></i><i class="rg" style="left:48.75%;width:0.00%"></i><i class="dt" style="left:48.75%"></i></span><span class="ch">✓</span></div><div class="lr g-in"><span class="rk">8</span><span class="nk">ParadoXx</span><span class="sg">169</span><span class="bar"><i class="pb" style="left:35.00%;width:11.25%"></i><i class="ax"></i><i class="mx" style="left:47.50%;width:22.50%"></i><i class="rg" style="left:47.50%;width:22.50%"></i><i class="dt" style="left:47.50%"></i></span><span class="ch">✓</span></div><div class="lr g-sure"><span class="rk">9</span><span class="nk">Flame</span><span class="sg">168</span><span class="bar"><i class="pb" style="left:35.00%;width:11.25%"></i><i class="ax"></i><i class="mx" style="left:46.25%;width:15.00%"></i><i class="rg" style="left:46.25%;width:15.00%"></i><i class="dt" style="left:46.25%"></i></span><span class="ch">>99%</span></div><div class="lr g-sure"><span class="rk">10</span><span class="nk">Сью</span><span class="sg">168</span><span class="bar"><i class="pb" style="left:35.00%;width:11.25%"></i><i class="ax"></i><i class="mx" style="left:46.25%;width:28.75%"></i><i class="rg" style="left:46.25%;width:28.75%"></i><i class="dt" style="left:46.25%"></i></span><span class="ch">>99%</span></div><div class="lr g-fight"><span class="rk">11</span><span class="nk">TOPS</span><span class="sg">158</span><span class="bar"><i class="pb" style="left:35.00%;width:11.25%"></i><i class="ax"></i><i class="mx" style="left:33.75%;width:27.50%"></i><i class="rg" style="left:33.75%;width:23.75%"></i><i class="dt" style="left:33.75%"></i></span><span class="ch">59%</span></div><div class="lr g-fight"><span class="rk">12</span><span class="nk">Tripok</span><span class="sg">154</span><span class="bar"><i class="pb" style="left:35.00%;width:11.25%"></i><i class="ax"></i><i class="mx" style="left:28.75%;width:17.50%"></i><i class="rg" style="left:28.75%;width:17.50%"></i><i class="dt" style="left:28.75%"></i></span><span class="ch">50%</span></div><div class="cut">черта · 12 мест</div><div class="lr g-fight"><span class="rk">13</span><span class="nk">Gangster</span><span class="sg">151</span><span class="bar"><i class="pb" style="left:35.00%;width:11.25%"></i><i class="ax"></i><i class="mx" style="left:25.00%;width:30.00%"></i><i class="rg" style="left:25.00%;width:30.00%"></i><i class="dt" style="left:25.00%"></i></span><span class="ch">57%</span></div><div class="lr g-fight"><span class="rk">14</span><span class="nk">RAMZES</span><span class="sg">142</span><span class="bar"><i class="pb" style="left:35.00%;width:11.25%"></i><i class="ax"></i><i class="mx" style="left:13.75%;width:27.50%"></i><i class="rg" style="left:13.75%;width:27.50%"></i><i class="dt" style="left:13.75%"></i></span><span class="ch">20%</span></div><div class="lr g-fight"><span class="rk">15</span><span class="nk">Саботаж</span><span class="sg">142</span><span class="bar"><i class="pb" style="left:35.00%;width:11.25%"></i><i class="ax"></i><i class="mx" style="left:13.75%;width:28.75%"></i><i class="rg" style="left:13.75%;width:28.75%"></i><i class="dt" style="left:13.75%"></i></span><span class="ch">13%</span></div><div class="lr g-hard"><span class="rk">16</span><span class="nk">aptah</span><span class="sg">135</span><span class="bar"><i class="pb" style="left:35.00%;width:11.25%"></i><i class="ax"></i><i class="mx" style="left:5.00%;width:27.50%"></i><i class="rg" style="left:5.00%;width:23.75%"></i><i class="dt" style="left:5.00%"></i></span><span class="ch"><1%</span></div></div></div>
+<p>Зелёные строки - те, кого обогнать уже невозможно. Голубые - те, кто в модели не вылетает. Жёлтые - пятеро, у которых всё решится в субботу. Обратите внимание: у Flame и Сью по 168, ровно на верхней границе проходного. Чтобы кто-то из них вылетел, троим из пятерых нужно выстрелить одновременно, а в модели такого не случилось ни разу.</p>
+
+<h2><span class="n">03</span>Стол первый: Кипр</h2>
+<p>Cyprus Open: Winter, 12-13 декабря, четыре звезды, победителю 27 баллов, десятому 7. Из гонки там играют TOPS, Gangster, Саботаж и aptah, а ещё DOVOD и Сью, которым баллы уже не так нужны, но которые отберут их у остальных.</p>
+<div class="duel"><div class="p"><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1495/242ba9676071458139c03c4fe6781dc6bb820d82.png" width="44" height="44" style="width:44px;height:44px" alt="" loading="lazy" referrerpolicy="no-referrer"><div><b>TOPS</b><s>11-е место · 158</s><div class="pp">59%</div></div></div><div class="vs">VS</div><div class="p r"><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2547/eb53900c47fc03a2b681bbcbe62f994021e9f4d8.png" width="44" height="44" style="width:44px;height:44px" alt="" loading="lazy" referrerpolicy="no-referrer"><div><b>Gangster</b><s>13-е место · 151</s><div class="pp">58%</div></div></div></div>
+<p>Главная дуэль дня. У TOPS на семь баллов больше, но его десятый результат в зачёте - 5 баллов, и любой новый турнир идёт в Σ только сверх этих пяти. У Gangster в зачёте тройка: новый результат даёт ему на два балла больше за то же место. Поэтому шансы равны.</p>
+<p>Вот какой будет Σ после Кипра в зависимости от места (11-е и ниже дают 4-5 баллов и почти ничего не меняют). Цвет - насколько этого хватает:</p>
+<div class="tw"><table class="bpt"><thead><tr><th>место →</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><th>TOPS<small>сейчас 158</small></th><td style="background:hsl(120,62%,36%)">180</td><td style="background:hsl(120,62%,36%)">177</td><td style="background:hsl(120,62%,36%)">175</td><td style="background:hsl(120,62%,36%)">172</td><td style="background:hsl(120,62%,36%)">170</td><td style="background:hsl(120,62%,36%)">168</td><td style="background:hsl(85,62%,34%)">166</td><td style="background:hsl(48,70%,32%)">164</td><td style="background:hsl(48,70%,32%)">162</td><td style="background:hsl(48,70%,32%)">160</td></tr><tr><th>Gangster<small>сейчас 151</small></th><td style="background:hsl(120,62%,36%)">175</td><td style="background:hsl(120,62%,36%)">172</td><td style="background:hsl(120,62%,36%)">170</td><td style="background:hsl(85,62%,34%)">167</td><td style="background:hsl(85,62%,34%)">165</td><td style="background:hsl(48,70%,32%)">163</td><td style="background:hsl(48,70%,32%)">161</td><td style="background:hsl(48,70%,32%)">159</td><td style="background:hsl(0,45%,26%)">157</td><td style="background:hsl(0,45%,26%)">155</td></tr><tr><th>Саботаж<small>сейчас 142</small></th><td style="background:hsl(85,62%,34%)">165</td><td style="background:hsl(48,70%,32%)">162</td><td style="background:hsl(48,70%,32%)">160</td><td style="background:hsl(0,45%,26%)">157</td><td style="background:hsl(0,45%,26%)">155</td><td style="background:hsl(0,45%,26%)">153</td><td style="background:hsl(0,45%,26%)">151</td><td style="background:hsl(0,45%,26%)">149</td><td style="background:hsl(0,45%,26%)">147</td><td style="background:hsl(0,45%,26%)">145</td></tr><tr><th>aptah<small>сейчас 135</small></th><td style="background:hsl(0,45%,26%)">157</td><td style="background:hsl(0,45%,26%)">154</td><td style="background:hsl(0,45%,26%)">152</td><td style="background:hsl(0,45%,26%)">149</td><td style="background:hsl(0,45%,26%)">147</td><td style="background:hsl(0,45%,26%)">145</td><td style="background:hsl(0,45%,26%)">143</td><td style="background:hsl(0,45%,26%)">141</td><td style="background:hsl(0,45%,26%)">139</td><td style="background:hsl(0,45%,26%)">137</td></tr></tbody></table></div><div class="fleg sm"><span><i style="width:12px;height:12px;background:hsl(120,62%,36%)"></i>168 и выше - проходит почти всегда</span><span><i style="width:12px;height:12px;background:hsl(85,62%,34%)"></i>165-167 - выше медианы</span><span><i style="width:12px;height:12px;background:hsl(48,70%,32%)"></i>159-164 - лотерея</span><span><i style="width:12px;height:12px;background:hsl(0,45%,26%)"></i>ниже 159 - не хватает</span></div>
+<p>TOPS выше медианы с седьмым местом и выше, а с шестым проходит почти наверняка. Девятое и десятое для него - лотерея. Gangster нужно пятое место и выше. Саботажу - только победа: второе место даёт 162, это уже лотерея. aptah даже победа даёт 157: этого хватит, только если провалятся все остальные.</p>
+<div class="tw"><table class="heat"><thead><tr><th>Кипр →</th><th>победа</th><th>топ-3</th><th>4-10</th><th>11+</th></tr></thead><tbody><tr><td class="nick">TOPS<small>сейчас 59%</small></td><td class="hm" style="background:hsl(120,62%,38%)"><b>&gt;99%</b></td><td class="hm" style="background:hsl(120,62%,38%)"><b>&gt;99%</b></td><td class="hm" style="background:hsl(92,62%,36%)"><b>76%</b></td><td class="hm" style="background:hsl(19,62%,31%)"><b>16%</b></td></tr><tr><td class="nick">Gangster<small>сейчас 57%</small></td><td class="hm" style="background:hsl(120,62%,38%)"><b>&gt;99%</b></td><td class="hm" style="background:hsl(120,62%,38%)"><b>&gt;99%</b></td><td class="hm" style="background:hsl(57,62%,34%)"><b>48%</b></td><td class="hm" style="background:hsl(0,62%,30%)"><b>&lt;1%</b></td></tr><tr><td class="nick">Саботаж<small>сейчас 13%</small></td><td class="hm" style="background:hsl(87,62%,36%)"><b>72%</b></td><td class="hm" style="background:hsl(51,62%,33%)"><b>43%</b></td><td class="hm" style="background:hsl(0,62%,30%)"><b>&lt;1%</b></td><td class="hm" style="background:hsl(0,62%,30%)"><b>&lt;1%</b></td></tr><tr><td class="nick">aptah<small>сейчас <1%</small></td><td class="hm" style="background:hsl(2,62%,30%)"><b>1%</b></td><td class="hm" style="background:hsl(0,62%,30%)"><b>&lt;1%</b></td><td class="hm" style="background:hsl(0,62%,30%)"><b>&lt;1%</b></td><td class="hm" style="background:hsl(0,62%,30%)"><b>&lt;1%</b></td></tr></tbody></table></div>
+<p class="mut sm">Цифра - шанс закончить год в Дюжине при таком исходе Кипра. Победа и тройка закрывают вопрос и для TOPS, и для Gangster. Разница - вне десятки: TOPS ещё может проскочить за счёт чужих провалов (16%), Gangster - нет.</p>
+
+<h2><span class="n">04</span>Стол второй: финал Benelux</h2>
+<p>В тот же день - финал серии Benelux Plus: десять человек, две звезды, победителю 22 балла, пятому 12. Из гонки там Tripok, RAMZES и ParadoXx, которому баллы уже не нужны. Оба претендента выбрали финал серии вместо Кипра.</p>
+<div class="duel"><div class="p"><img class="av" src="https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_263/4281f453dafa967aa19b4f5e30653e3719a0d317.png" width="44" height="44" style="width:44px;height:44px" alt="" loading="lazy" referrerpolicy="no-referrer"><div><b>Tripok</b><s>12-е место · 154</s><div class="pp">50%</div></div></div><div class="vs">VS</div><div class="p r"><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_499/a4d55d9d5fa815a6c00f4e29d18ab1fba282f6fe.png" width="44" height="44" style="width:44px;height:44px" alt="" loading="lazy" referrerpolicy="no-referrer"><div><b>RAMZES</b><s>14-е место · 142</s><div class="pp">21%</div></div></div></div>
+<div class="tw"><table class="bpt"><thead><tr><th>место →</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><th>Tripok<small>сейчас 154</small></th><td style="background:hsl(120,62%,36%)">168</td><td style="background:hsl(85,62%,34%)">165</td><td style="background:hsl(48,70%,32%)">163</td><td style="background:hsl(48,70%,32%)">160</td><td style="background:hsl(0,45%,26%)">158</td><td style="background:hsl(0,45%,26%)">156</td><td style="background:hsl(0,45%,26%)">154</td><td style="background:hsl(0,45%,26%)">154</td><td style="background:hsl(0,45%,26%)">154</td><td style="background:hsl(0,45%,26%)">154</td></tr><tr><th>RAMZES<small>сейчас 142</small></th><td style="background:hsl(48,70%,32%)">164</td><td style="background:hsl(48,70%,32%)">161</td><td style="background:hsl(48,70%,32%)">159</td><td style="background:hsl(0,45%,26%)">156</td><td style="background:hsl(0,45%,26%)">154</td><td style="background:hsl(0,45%,26%)">152</td><td style="background:hsl(0,45%,26%)">150</td><td style="background:hsl(0,45%,26%)">148</td><td style="background:hsl(0,45%,26%)">146</td><td style="background:hsl(0,45%,26%)">144</td></tr></tbody></table></div><div class="fleg sm"><span><i style="width:12px;height:12px;background:hsl(120,62%,36%)"></i>168 и выше - проходит почти всегда</span><span><i style="width:12px;height:12px;background:hsl(85,62%,34%)"></i>165-167 - выше медианы</span><span><i style="width:12px;height:12px;background:hsl(48,70%,32%)"></i>159-164 - лотерея</span><span><i style="width:12px;height:12px;background:hsl(0,45%,26%)"></i>ниже 159 - не хватает</span></div>
+<p>Tripok нужна тройка: третье место даёт 163, второе - 165. Победа - 168, это уровень Flame и Сью. RAMZES даже победа даёт только 164: её хватит, если на Кипре не выстрелят ни TOPS, ни Gangster.</p>
+<div class="tw"><table class="heat"><thead><tr><th>Финал Benelux →</th><th>топ-3</th><th>топ-5</th><th>6-10</th></tr></thead><tbody><tr><td class="nick">Tripok<small>сейчас 50%</small></td><td class="hm" style="background:hsl(88,62%,36%)"><b>73%</b></td><td class="hm" style="background:hsl(70,62%,35%)"><b>59%</b></td><td class="hm" style="background:hsl(3,62%,30%)"><b>2%</b></td></tr><tr><td class="nick">RAMZES<small>сейчас 20%</small></td><td class="hm" style="background:hsl(43,62%,33%)"><b>36%</b></td><td class="hm" style="background:hsl(30,62%,32%)"><b>25%</b></td><td class="hm" style="background:hsl(0,62%,30%)"><b>&lt;1%</b></td></tr></tbody></table></div>
+<p class="mut sm">Цифра - шанс закончить год в Дюжине при таком исходе финала Benelux. Шестое место и ниже для обоих - почти конец гонки.</p>
+
+<h2><span class="n">05</span>Как это может лечь</h2>
+<p>Восемь мест из двенадцати уже не меняются, Flame и Сью почти наверняка остаются. Вот самые частые пары на два последних места в 6000 сезонах:</p>
+<div class="dz"><div class="dzr"><span class="dzp">26%</span><span><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2547/eb53900c47fc03a2b681bbcbe62f994021e9f4d8.png" width="26" height="26" style="width:26px;height:26px" alt="" loading="lazy" referrerpolicy="no-referrer"> Gangster</span><span>+</span><span><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1495/242ba9676071458139c03c4fe6781dc6bb820d82.png" width="26" height="26" style="width:26px;height:26px" alt="" loading="lazy" referrerpolicy="no-referrer"> TOPS</span></div><div class="dzr"><span class="dzp">21%</span><span><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1495/242ba9676071458139c03c4fe6781dc6bb820d82.png" width="26" height="26" style="width:26px;height:26px" alt="" loading="lazy" referrerpolicy="no-referrer"> TOPS</span><span>+</span><span><img class="av" src="https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_263/4281f453dafa967aa19b4f5e30653e3719a0d317.png" width="26" height="26" style="width:26px;height:26px" alt="" loading="lazy" referrerpolicy="no-referrer"> Tripok</span></div><div class="dzr"><span class="dzp">20%</span><span><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2547/eb53900c47fc03a2b681bbcbe62f994021e9f4d8.png" width="26" height="26" style="width:26px;height:26px" alt="" loading="lazy" referrerpolicy="no-referrer"> Gangster</span><span>+</span><span><img class="av" src="https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_263/4281f453dafa967aa19b4f5e30653e3719a0d317.png" width="26" height="26" style="width:26px;height:26px" alt="" loading="lazy" referrerpolicy="no-referrer"> Tripok</span></div><div class="dzr"><span class="dzp">7%</span><span><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2547/eb53900c47fc03a2b681bbcbe62f994021e9f4d8.png" width="26" height="26" style="width:26px;height:26px" alt="" loading="lazy" referrerpolicy="no-referrer"> Gangster</span><span>+</span><span><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_499/a4d55d9d5fa815a6c00f4e29d18ab1fba282f6fe.png" width="26" height="26" style="width:26px;height:26px" alt="" loading="lazy" referrerpolicy="no-referrer"> RAMZES</span></div><div class="dzr"><span class="dzp">7%</span><span><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_499/a4d55d9d5fa815a6c00f4e29d18ab1fba282f6fe.png" width="26" height="26" style="width:26px;height:26px" alt="" loading="lazy" referrerpolicy="no-referrer"> RAMZES</span><span>+</span><span><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1495/242ba9676071458139c03c4fe6781dc6bb820d82.png" width="26" height="26" style="width:26px;height:26px" alt="" loading="lazy" referrerpolicy="no-referrer"> TOPS</span></div><div class="dzr"><span class="dzp">5%</span><span><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_499/a4d55d9d5fa815a6c00f4e29d18ab1fba282f6fe.png" width="26" height="26" style="width:26px;height:26px" alt="" loading="lazy" referrerpolicy="no-referrer"> RAMZES</span><span>+</span><span><img class="av" src="https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_263/4281f453dafa967aa19b4f5e30653e3719a0d317.png" width="26" height="26" style="width:26px;height:26px" alt="" loading="lazy" referrerpolicy="no-referrer"> Tripok</span></div></div>
+<p>Нынешний состав Дюжины меняется в 79% сезонов. Неделю назад мы писали, что 12 декабря меняет Дюжину в 78% сезонов. Цифра почти та же, но тогда в игре было восемь человек и четыре места, а теперь всё сжалось до пятерых и двух.</p>
+
+<h2><span class="n">06</span>Кипр-зима решает не первый год</h2>
+<p>Cyprus Open: Winter - последний большой турнир сезона. Год назад он поменял в Дюжине одного человека: в неё ворвался игрок из-за черты, а та, кто сидела дома, вылетела.</p>
+<div class="hy one"><div class="hyc"><div class="hyh"><b>2025</b><span>6 декабря 2025 · 44 игрока · дальше ещё Лодзь и финал Benelux</span></div><div class="hrow hup"><span class="av ini" style="width:26px;height:26px;font-size:10px">L</span><div><b>Luca</b><span>выиграл (+29): с 17-го места на 8-е, сразу на девять мест</span></div></div><div class="hrow hdn"><span class="av ini" style="width:26px;height:26px;font-size:10px">Н</span><div><b>Не Злая</b><span>не играла: с 10-го на 13-е, вылетела</span></div></div><div class="hrow "><span class="av ini" style="width:26px;height:26px;font-size:10px">E</span><div><b>Eskimo.</b><span>играл, 30-е место (+4): с 9-го на 12-е, удержался на последнем месте Дюжины, к концу года - 8-е</span></div></div><div class="hrow hup"><span class="av ini" style="width:26px;height:26px;font-size:10px">П</span><div><b>Призрак</b><span>6-е место (+17): с 5-го на 3-е</span></div></div><p class="mut sm">Один турнир сдвинул черту на 5 баллов, со 137 до 142. Итоговая черта - 144.</p></div></div>
+<p>Два урока. Первый: с Кипра можно запрыгнуть далеко. Luca стоял 17-м и стал 8-м, в этом году такая победа на Кипре подняла бы Саботажа до 165. Второй: вылетает тот, кто сидит дома. Не Злая не играла и потеряла три места за один день.</p>
+<p>И черта выросла: в 2025-м 12-му месту хватило 144, сейчас нужно около 165. 144 балла, с которыми год назад закрывали Дюжину, сегодня - только 14-е место. 2024 год не сравниваем: таблицы того сезона на Mafgame сейчас расходятся с итогами года.</p>
+
+<h2><span class="n">07</span>История RAMZES</h2>
+<p>Весь сезон RAMZES был одним из самых опасных в гонке. Сезон он начал только в июле: 3-е, 2-е и 6-е места подряд, потом 2-е на чемпионате мира. К 15 сентября он был 9-м со 99 баллами, а модель видела в нём одного из самых сильных игроков гонки.</p>
+<p>Дальше - полтора месяца без турниров. С 15 сентября по 2 ноября он не сыграл ни одного, остальные набирали, и к середине октября он съехал на 15-е место. Ноябрь вернул его на 13-е, до черты не хватало одного балла. Но Dutch Open (33-е место) и Prague Cup (18-е) принесли по 3-4 балла. Пока он стоял, черта выросла со 136 до 154.</p>
+<p>Сейчас у RAMZES 142 и пустой слот в десятке. 12 декабря он мог выбрать Кипр: победа там дала бы 169, а если бы он поехал туда и сыграл на пике, модель давала бы ему 80%. Он в финале Benelux, где потолок - 164.</p>
+
+<h2><span class="n">08</span>Как мы считали</h2>
+<p>Баллы - официальный рейтинг Mafgame на 9 декабря, вместе с Prague Cup. Модель гонки доигрывает остаток сезона: кто куда записан, кто вероятно доедет, сила игроков и сетки баллов каждого турнира. Как и в прошлой статье - 6000 сезонов, сила участников гонки поднята до реальной с августа. Проходной - без обычной поправки страницы гонки (×1.18 к приросту), чтобы не учитывать рост формы дважды. Σ по местам - точный пересчёт десяти лучших результатов (не больше двух финалов серий) с сетками баллов Кипра и финала Benelux. История 2025 - леджеры игроков Mafgame по датам; 2024-й не берём, его таблицы на Mafgame поломаны. Финал Four Seasons 19-20 декабря баллов в рейтинг не даёт, поэтому гонка заканчивается 12 декабря.</p>
+
+<div id="dv-social" data-a="cyprus-2026"></div>
+<div class="cta"><a class="btn y" href="../race.html#finish">Финишная прямая: конструктор ›</a><a class="btn" href="finish-2026.html">Прошлая статья: Восемь на четыре</a><a class="btn" href="../fourseasons2026.html">Four Seasons 2026</a></div>
+
+<div class="foot">DOVOD - некоммерческий проект о спортивной мафии · данные <a href="https://mafgame.org" target="_blank" rel="noopener">Mafgame</a> на 09.12.2026 · составы Cyprus Open и финала Benelux на 09.12 · 6000 прогонов модели гонки · все статьи - <a href="../articles.html">в разделе «Статьи»</a></div>
+</div>
+<script src="../assets/social.js?v=1" defer></script>
+<script src="/assets/share.js?v=2" defer></script>
+</body>
+</html>
