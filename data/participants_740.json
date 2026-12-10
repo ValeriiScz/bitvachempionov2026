@@ -21,7 +21,7 @@
   },
   "roster_snap": "2026-12-07",
   "elo_snap": "2026-12-08",
-  "ms_snap": "2026-12-07"
+  "ms_snap": "2026-12-10"
  },
  "players": [
   {
@@ -159,14 +159,14 @@
    "series_score": null,
    "ms": {
     "id": 63280,
-    "rating": 1892.7,
-    "rank": 55,
-    "games": 375,
-    "wr": 52.53,
+    "rating": 1913.0,
+    "rank": 50,
+    "games": 383,
+    "wr": 52.74,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1892.7,
-   "r_ms_rank": 55,
+   "r_ms_mmr": 1913.0,
+   "r_ms_rank": 50,
    "r_ms_tier": "S",
    "added": "2026-12-07",
    "r_rank": 117,
