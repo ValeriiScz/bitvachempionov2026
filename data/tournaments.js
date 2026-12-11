@@ -94,7 +94,7 @@ window.TOURNAMENTS_DB = {
         "desc": "30 игроков · MMR и ELO markery"
       }
     ],
-    "strength": {"lvl": "ровный", "rank": 19, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 36.9, "eq": 25.0, "pts": 13, "cplus": 18, "proj": false, "reg": 29, "exp": 30, "places": 5}
+    "strength": {"lvl": "ровный", "rank": 18, "of": 44, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 36.1, "eq": 25.0, "pts": 15, "cplus": 20, "proj": false, "reg": 31, "exp": 30, "places": 10}
   },
   {
     "id": "740",
