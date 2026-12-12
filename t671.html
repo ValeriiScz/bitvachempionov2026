@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- DOVOD · t671.html · v1.2 · 2026-12-12 · судьи столов: 1 Olgierd, 2 Фолдэм, 3 Aragil (ГС); «✉ судье» в разделе «Игры» - готовое сообщение в Telegram (стол, игра, роль, итог, чёрные/шериф, роли по местам, допы) · v1.1 · 2026-12-12 · формат 8+4 игры и финал, судьи столов (Aragil, Фолдэм, Онгрейд), эфиры MAFGAME · v1.0 · 2026-12-07 · Four Seasons: Cyprus Open Winter 2026 - копия канона t725 v2.0 (финал топ-10), дефолтный дизайн DOVOD (без темы турнира и обложки организаторов).
+<!-- DOVOD · t671.html · v1.3 · 2026-12-12 · сообщение судье без списка ролей и допов по местам · v1.2 · 2026-12-12 · судьи столов: 1 Olgierd, 2 Фолдэм, 3 Aragil (ГС); «✉ судье» в разделе «Игры» - готовое сообщение в Telegram (стол, игра, роль, итог, чёрные/шериф, роли по местам, допы) · v1.1 · 2026-12-12 · формат 8+4 игры и финал, судьи столов (Aragil, Фолдэм, Онгрейд), эфиры MAFGAME · v1.0 · 2026-12-07 · Four Seasons: Cyprus Open Winter 2026 - копия канона t725 v2.0 (финал топ-10), дефолтный дизайн DOVOD (без темы турнира и обложки организаторов).
      Данные: data/*_671* (состав - робот mafgame, рассадка и игры - live с mafgame через live.js; эфиры - data/streams_671.json). Смотровая - watch2.html?id=671. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1223,9 +1223,7 @@ function jmText(){const S=window._jm;if(!S)return '';const {g,t}=S.x;const L=[];
   if(st)L.push('Доп - текущий: '+fmt(st.aps||0));
   L.push('Доп желаемый: '+(S.want||''));
   L.push('');L.push('Комментарии:');L.push(S.cm||'');
-  L.push('');L.push('Роли по местам:');
-  t.seats.filter(z=>z&&z.name).forEach(z=>L.push(z.seat+'. '+z.name+' - '+(RFULL[z.role]||z.role||'?')+', доп '+fmt(z.aps||0)));
-  return L.join('\n');}
+  return L.join('\n');}   /* v1.3: без списка ролей и допов всех по местам - слишком длинно (Валерий 12.12) */
 function jmOpen(gnum,tn){const x=jmFind(gnum,tn);if(!x)return;const p=(x.t.seats.some(z=>z.name===myPlayer))?myPlayer:'';
   window._jm={gnum,tn,x,p,want:'',cm:'',j:jmJudge(tn,x.g.stage)};jmDraw();}
 function jmDraw(){const S=window._jm;let el=document.getElementById('jmBox');if(!el){el=document.createElement('div');el.id='jmBox';document.body.appendChild(el);}
