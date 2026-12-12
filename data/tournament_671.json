@@ -28,5 +28,10 @@
   "2": "Фолдэм",
   "3": "Aragil"
  },
- "referees_note": "Судьи по столам - со слов Валерия 12.12 (уточнение): стол 1 Olgierd, стол 2 Фолдэм, стол 3 Aragil (главный судья). Ники и аватары - судейская бригада турнира на mafgame (/tournaments/671/view). Telegram судей - judges[].tg в avatars_671.json (заполнить, когда Валерий пришлёт)."
+ "referees_note": "Судьи по столам - со слов Валерия 12.12 (уточнение): стол 1 Olgierd, стол 2 Фолдэм, стол 3 Aragil (главный судья). Ники и аватары - судейская бригада турнира на mafgame (/tournaments/671/view). Telegram судей - со слов Валерия 12.12: Olgierd @sandrozenit, Фолдэм @markklein, Aragil @aragil69 (judges[].tg в avatars_671.json).",
+ "referees_tg": {
+  "Olgierd": "@sandrozenit",
+  "Фолдэм": "@markklein",
+  "Aragil": "@aragil69"
+ }
 }
