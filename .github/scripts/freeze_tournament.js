@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* DOVOD · .github/scripts/freeze_tournament.js · v1.5 · 2026-11-30 (stage_tables: официальная таблица каждой стадии для вкладок страницы) · v1.4 · 2026-11-30 (три стадии: квал → полуфинал → финал нарастающим итогом по sum_score_with; Ci промежуточных таблиц mafgame) · v1.3 · 2026-11-10 (награды mafgame: awards + MVP на карточку) · v1.2 · 2026-11-09 (точный Ci в протоколах: Ci_sum/k вместо 0.33) · v1.1 · 2026-11-09 (Ci: допуск на округление протоколов mafgame) · v1.0 · 2026-11-09
+/* DOVOD · .github/scripts/freeze_tournament.js · v1.6 · 2026-12-15 (single_stage_final в tournament_{id}.json: единственная стадия - финал с коэффициентом) · v1.5 · 2026-11-30 (stage_tables: официальная таблица каждой стадии для вкладок страницы) · v1.4 · 2026-11-30 (три стадии: квал → полуфинал → финал нарастающим итогом по sum_score_with; Ci промежуточных таблиц mafgame) · v1.3 · 2026-11-10 (награды mafgame: awards + MVP на карточку) · v1.2 · 2026-11-09 (точный Ci в протоколах: Ci_sum/k вместо 0.33) · v1.1 · 2026-11-09 (Ci: допуск на округление протоколов mafgame) · v1.0 · 2026-11-09
    Назначение: закрытие турнира по регламенту README («Как ЗАКРЫВАТЬ турнир») одной командой в GitHub Actions
    (у раннера прямой доступ к mafgame.org; из облачной сессии Claude mafgame закрыт).
 
@@ -77,6 +77,7 @@ function patchCardMvp(tid, mvp) {
   const tjPath = path.join(ROOT, 'data', `tournament_${TID}.json`);
   const TJ = JSON.parse(fs.readFileSync(tjPath, 'utf8'));
   const fc = +TJ.final_coef || 1;
+  if (TJ.single_stage_final) window.__DV_FORCE_FINAL = true;   // v1.6: одна стадия «Финал» целиком с коэффициентом (Benelux 740)
   const conv = window.convertInertia(JSON.parse(JSON.stringify(g2)), TID, fc);
   if (!conv || !conv.games.length) throw new Error('протоколов нет');
   const unknown = conv.games.reduce((n, g) => n + g.tables.filter(t => t.winner === 'unknown').length, 0);

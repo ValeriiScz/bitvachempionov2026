@@ -1,3 +1,5 @@
+// MafgameStat | tournaments.js | v4.24 | 2026-12-15 | +962 Four Seasons 2026: финал (Лимассол 19-20.12, 6★, 12 финалистов, t962 с карточками, watch962)
+// MafgameStat | tournaments.js | v4.23 | 2026-12-15 | 671 Cyprus Open Winter -> finished (Саботаж 13.415, aptah 12.605, Миф 12.27; MVP aptah); 740 Benelux Plus финал -> finished (RAMZES 13.28, Tripok 12.935, Licht 9.685; MVP RAMZES); таблицы 1:1 с mafgame
 // MafgameStat | tournaments.js | v4.22 | 2026-12-07 | +671 Cyprus Open Winter (Лимассол 12-13.12, 4★, страница t671, смотровая watch671, дефолтный дизайн) и +740 Benelux Plus финал (Брюссель 12-13.12, 2★, t740, watch740)
 // MafgameStat | tournaments.js | v4.21 | 2026-12-07 | 670 Васлуйская Битва -> finished (чемпион Динозавр 10.90, Mermaid 10.23, Impact 10.20; MVP Динозавр); 726 Prague Cup -> finished (чемпион DOVOD 15.075, Flame 13.58, Lюц 11.935; MVP Korolevich); таблицы 1:1 с mafgame
 // MafgameStat | tournaments.js | v4.19 | 2026-12-04 | 670: акцент по афише - золото #f2b632 / #ffe08a (было алый)
@@ -52,6 +54,56 @@
 window.TOURNAMENTS_DB = {
   "tournaments": [
   {
+    "id": "962",
+    "theme": "dovod",
+    "page": "t962.html",
+    "watch": "watch962.html",
+    "name": "Four Seasons 2026: финал",
+    "posterTitle": "Four Seasons|финал",
+    "dates": "19-20 декабря 2026",
+    "city": "Лимассол",
+    "country": "Кипр",
+    "players": 12,
+    "days": 2,
+    "stars": 6,
+    "prize": "5000 € + MVP 500 €",
+    "status": "upcoming",
+    "reg": "closed",
+    "phase": 2,
+    "statusLabel": "Скоро · финал Four Seasons · 12 финалистов, 8 из них тир L по MMR",
+    "organizer": "Mafia Club Cyprus",
+    "liveFrom": "2026-12-19",
+    "liveTo": "2026-12-20",
+    "start": "2026-12-19",
+    "format": "12 финалистов, один стол на 10 (двое отдыхают в каждой игре); число игр на mafgame ещё не опубликовано",
+    "mafgame": "https://mafgame.org/tournaments/962/view",
+    "note": "Финал Four Seasons 2026, 6★, Mafia Club Cyprus, Лимассол. 12 финалистов по одному с каждого отборочного: YeS, Tommy, Maverick, Korolevich, Flame, Flash, Tripok, Манон, Буржуй, KEX, Gangster, Миф. Призовой фонд по данным организаторов 5 000 €, на mafgame приз MVP 500 €. Баллов в гонку за Золотую Дюжину финал не даёт.",
+    "accent": "#26e0ff",
+    "accent2": "#8ff3ff",
+    "sections": [
+      {
+        "href": "t962.html",
+        "title": "Страница финала",
+        "desc": "Обзор · Игроки · Таблица · Игры"
+      },
+      {
+        "href": "t962.html#fcards",
+        "title": "🃏 Карточки финалистов",
+        "desc": "MMR, роли, сезон 2026, кто с кем играл"
+      },
+      {
+        "href": "fourseasons2026.html",
+        "title": "Four Seasons · путь в финал",
+        "desc": "12 отборочных, казна сезона, финал 2025"
+      },
+      {
+        "href": "watch962.html",
+        "title": "▶ Смотровая · эфир",
+        "desc": "стол, таблица, мои игроки"
+      }
+    ]
+  },
+  {
     "id": "671",
     "theme": "dovod",
     "page": "t671.html",
@@ -65,16 +117,16 @@ window.TOURNAMENTS_DB = {
     "days": 2,
     "stars": 4,
     "prize": "1095 €",
-    "status": "gathering",
-    "phase": 2,
-    "statusLabel": "Сбор · 24 из 30 подтверждены, ещё 6 заявок · запись открыта",
+    "status": "finished",
+    "phase": 1,
+    "statusLabel": "Завершён · 16 игр (12 + финал 4) · чемпион Саботаж",
     "organizer": "Mafia Club Cyprus · организатор и главный судья Aragil",
     "liveFrom": "2026-12-12",
     "liveTo": "2026-12-13",
     "start": "2026-12-12",
-    "format": "формат на mafgame ещё не опубликован (ожидаем 3 стола и финал топ-10)",
+    "format": "12 игр отбора на 3 столах → финал топ-10 (4 игры, ×1.3)",
     "mafgame": "https://mafgame.org/tournaments/671/view",
-    "note": "Four Seasons, 4★, клуб Mafia Club Cyprus, Лимассол. Ожидается 30 игроков, на 07.12 подтверждены 24 и 6 заявок. Взнос 130 €, призовой фонд по mafgame 1095 € (предварительный пересчёт). Организатор и главный судья - Aragil. Стадии и рассадка на mafgame ещё не опубликованы.",
+    "note": "Завершён 13.12.2026. Чемпион - Саботаж (Σ 13.415), 2-е aptah (12.605), 3-е Миф (12.27). MVP - aptah. Four Seasons, 4★, Mafia Club Cyprus, Лимассол: 30 игроков, 12 игр отбора на трёх столах и финал топ-10 из 4 игр (×1.3). Главный судья Aragil. Последнее место в финале Four Seasons 2026 с этого этапа получил Миф. Таблица 1:1 с официальной mafgame.",
     "accent": "#26e0ff",
     "accent2": "#8ff3ff",
     "sections": [
@@ -94,7 +146,11 @@ window.TOURNAMENTS_DB = {
         "desc": "30 игроков · MMR и ELO markery"
       }
     ],
-    "strength": {"lvl": "сильный", "rank": 17, "of": 45, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 35.3, "eq": 25.0, "pts": 15, "cplus": 20, "proj": false, "reg": 30, "exp": 30, "places": 10}
+    "strength": {"lvl": "сильный", "rank": 17, "of": 45, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 35.3, "eq": 25.0, "pts": 15, "cplus": 20, "proj": false, "reg": 30, "exp": 30, "places": 10},
+    "mvp": "aptah",
+    "reg": "closed",
+    "champion": "Саботаж",
+    "top3": ["Саботаж", "aptah", "Миф"]
   },
   {
     "id": "740",
@@ -110,17 +166,17 @@ window.TOURNAMENTS_DB = {
     "days": 2,
     "stars": 2,
     "prize": "1000 €",
-    "status": "upcoming",
+    "status": "finished",
     "reg": "closed",
-    "phase": 2,
-    "statusLabel": "Скоро · финал серии · 10 по зачёту серий, состав на mafgame ещё не внесён",
+    "phase": 1,
+    "statusLabel": "Завершён · 14 игр за одним столом · чемпион RAMZES",
     "organizer": "AtomNøir · организатор Sova",
     "liveFrom": "2026-12-12",
     "liveTo": "2026-12-13",
     "start": "2026-12-12",
-    "format": "1 стол: 9 игр квалификации → финал 14 игр ×1.3 нарастающим итогом (так на mafgame, уточняется)",
+    "format": "1 стол, 14 игр, все с коэффициентом ×1.3 (стадия «Финал» на mafgame)",
     "mafgame": "https://mafgame.org/tournaments/740/view",
-    "note": "Финал серии Benelux Plus 2026, 2★, клуб AtomNøir, Брюссель. 10 финалистов по сумме двух лучших серий: ParadoXx, Tripok, RAMZES, Licht, Zico, Sancho, Sof1, DreamLord, Day, AquaMarine. Призовой фонд 1000 €: 500/300/200. Организатор - Sova. В регламенте финал на 19-20.12, на mafgame - 12-13.12.",
+    "note": "Завершён 13.12.2026. Чемпион - RAMZES (Σ 13.28), 2-е Tripok (12.935), 3-е Licht (9.685). MVP - RAMZES. Финал серии Benelux Plus 2026, 2★, AtomNøir, Брюссель: 10 игроков за одним столом, 14 игр с коэффициентом ×1.3. Neylissa играла вместо Day. Призовой фонд 1000 €: 500/300/200. Таблица 1:1 с официальной mafgame.",
     "accent": "#26e0ff",
     "accent2": "#8ff3ff",
     "sections": [
@@ -140,7 +196,10 @@ window.TOURNAMENTS_DB = {
         "desc": "10 финалистов · MMR и ELO markery"
       }
     ],
-    "strength": {"lvl": "элитный", "rank": 2, "of": 45, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 25.4, "eq": 25.0, "pts": 9, "cplus": 8, "proj": false, "reg": 10, "exp": 10, "places": 3}
+    "strength": {"lvl": "элитный", "rank": 2, "of": 45, "win": "рейтинговых турниров, июн 2026 – сейчас", "grp": "rated", "goal": "четверть лучших", "ch": 25.4, "eq": 25.0, "pts": 9, "cplus": 8, "proj": false, "reg": 10, "exp": 10, "places": 3},
+    "mvp": "RAMZES",
+    "champion": "RAMZES",
+    "top3": ["RAMZES", "Tripok", "Licht"]
   },
   {
     "id": "664",
