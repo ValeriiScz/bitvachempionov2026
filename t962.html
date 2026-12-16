@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- DOVOD · t962.html · v1.2 · 2026-12-16 · «Финалисты» v2.1: карточки с ролями и оборотом, «Собери стол» (рассадка, карты, первая ночь, шансы красных и чёрных по протоколам DOVOD 2026), прогноз топ-3; тексты по словарю DOVOD · v1.1 · 2026-12-16 · по разбору дизайна: страница открывается на «Финалистах» (состав по MMR списком + компактные карточки, подробности по тапу); шапка без дублей формата/ELO и розовых кнопок; обзор без демо-режима, «моего игрока» и списка разделов до рассадки; интро короче · v1.0 · 2026-12-15 · Four Seasons 2026: финал (mafgame 962, Лимассол 19-20.12, 6★, 12 финалистов) - копия канона t757 (финал на один стол) + раздел «Карточки финалистов» (fc-*, data/fs962_cards.json: MMR, роли markery, сезон 2026, путь в финал, встречи за столом).
+<!-- DOVOD · t962.html · v1.3 · 2026-12-16 · «Финалисты» v3.0: плотные карточки (карты с полосами и средним, сезон по кнопке), стол с аватарами и режимами рассадка / отстрел / проверка, шансы в центре стола, разбор столбиками, прогноз топ-3 с аватарами · v1.2 · 2026-12-16 · «Финалисты» v2.1: карточки с ролями и оборотом, «Собери стол» (рассадка, карты, первая ночь, шансы красных и чёрных по протоколам DOVOD 2026), прогноз топ-3; тексты по словарю DOVOD · v1.1 · 2026-12-16 · по разбору дизайна: страница открывается на «Финалистах» (состав по MMR списком + компактные карточки, подробности по тапу); шапка без дублей формата/ELO и розовых кнопок; обзор без демо-режима, «моего игрока» и списка разделов до рассадки; интро короче · v1.0 · 2026-12-15 · Four Seasons 2026: финал (mafgame 962, Лимассол 19-20.12, 6★, 12 финалистов) - копия канона t757 (финал на один стол) + раздел «Карточки финалистов» (fc-*, data/fs962_cards.json: MMR, роли markery, сезон 2026, путь в финал, встречи за столом).
      Данные: data/*_962* (participants, tournament, avatars; игры - live с mafgame в дни турнира через live.js). Смотровая - watch962.html. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -2162,173 +2162,135 @@ function toast(html,ms){let t=document.getElementById('toast');if(!t){t=document
     var home=NAV[0].items[0].id,cur=(location.hash||'').replace('#','');if(cur&&cur!==home){e.preventDefault();show(home);window.scrollTo(0,0);}},true);
 }catch(e){console.warn('[simplify]',e)}})();
 </script>
-<style>/* DOVOD · t962 · Финалисты v2.1 · 16.12.2026 · карточки с ролями, «Собери стол», прогноз топ-3 */
-#fc2{--bg:#05060a;--ink:#eef3fb;--mut:#a4adbd;--dim:#79808f;--line:rgba(255,255,255,.09);
-  --red:#e0524f;--blk:#b48cff;--up:#7ee08a;--down:#ff8a7a;
-  --winter:#9fd4ff;--spring:#7ee08a;--summer:#ffc94a;--autumn:#ff8a4a;
-  --disp:'Unbounded',system-ui,sans-serif;--txt:'Inter',system-ui,sans-serif}
-#fc2 .wrap{max-width:1200px;margin:0 auto;padding:28px 20px 80px}
-#fc2 a{color:inherit}
-#fc2 button{font:inherit;color:inherit}
-#fc2 :focus-visible{outline:2px solid #fff;outline-offset:2px}
-#fc2 .hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding:18px 0 26px;border-bottom:1px solid var(--line)}
-#fc2 .hero h1{margin:0;font:900 clamp(34px,7vw,76px)/.92 var(--disp);letter-spacing:-.02em}
-#fc2 .hero h1 .n{display:block;font-size:.42em;letter-spacing:0;color:#e3b04b;margin-bottom:10px}
-#fc2 .hero p{margin:14px 0 0;color:var(--mut);max-width:560px}
-#fc2 .facts{display:flex;gap:22px;text-align:right}
-#fc2 .facts b{display:block;font:800 28px/1 var(--disp)}
-#fc2 .facts span{font-size:13px;color:var(--dim)}
-#fc2 .seeds{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 8px}
-#fc2 .seed{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 9px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mut)}
-#fc2 .seed .fl{font-size:18px;line-height:1}
-#fc2 .seed b{color:var(--ink);font-weight:700}
-#fc2 .bar{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:34px 0 14px}
-#fc2 h2{margin:0;font:800 24px/1.15 var(--disp)}
-#fc2 .sub{color:var(--dim);font-size:14px;margin-top:4px}
-#fc2 .chs2{display:flex;gap:6px;flex-wrap:wrap}
-#fc2 .ch2{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;font-weight:600;font-size:13.5px;color:var(--mut)}
-#fc2 .ch2.a2{background:var(--ink);color:#05060a;border-color:var(--ink)}
-#fc2 .wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;perspective:1600px}
-@media(max-width:980px){#fc2 .wall{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(max-width:700px){#fc2 .wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#fc2 .hero{grid-template-columns:1fr}
-#fc2 .facts{text-align:left}
-}
-#fc2 .card{position:relative;aspect-ratio:5/7.4;cursor:pointer;border:0;padding:0;background:none;text-align:left;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
-#fc2 .card.flip{transform:rotateY(180deg)}
-#fc2 .face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;padding:3px;background:var(--foil)}
-#fc2 .face>.in{position:relative;height:100%;border-radius:13px;background:linear-gradient(180deg,#151925 0%,#0a0c12 62%);overflow:hidden;display:flex;flex-direction:column}
-#fc2 .back{transform:rotateY(180deg)}
-#fc2 .t-L{--foil:linear-gradient(135deg,#8a6420,#f3d58a 30%,#b8862e 52%,#fff0c2 70%,#8a6420);--acc:#e3b04b}
-#fc2 .t-S{--foil:linear-gradient(135deg,#6f7784,#e8edf4 32%,#9aa3b1 55%,#f7f9fc 72%,#6f7784);--acc:#d6dde8}
-#fc2 .t-A{--foil:linear-gradient(135deg,#21607a,#9fe6ff 35%,#2b86a8 58%,#c9f2ff 75%,#21607a);--acc:#7fd8ff}
-#fc2 .t-B{--foil:linear-gradient(135deg,#6a3d1c,#e2a46c 35%,#94582b 58%,#f1c497 75%,#6a3d1c);--acc:#d9925a}
-#fc2 .tp2{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 12px 0;position:relative;z-index:2}
-#fc2 .ovr b{display:block;font:900 clamp(22px,2.6vw,30px)/1 var(--disp);color:var(--acc)}
-#fc2 .ovr span{font:700 10.5px/1.2 var(--txt);letter-spacing:.04em;color:var(--mut)}
-#fc2 .tier{font:900 13px/1 var(--disp);color:#05060a;background:var(--acc);border-radius:6px;padding:5px 7px}
-#fc2 .ph{position:relative;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;margin-top:4px}
-#fc2 .ph img,#fc2 .ph .ini{width:min(62%,150px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:2px solid color-mix(in srgb,var(--acc) 60%,transparent);box-shadow:0 0 0 6px rgba(0,0,0,.35)}
-#fc2 .ph .ini{display:grid;place-items:center;background:#1b2130;font:900 34px/1 var(--disp);color:var(--acc)}
-#fc2 .ph::before{content:'';position:absolute;left:10%;right:10%;bottom:8%;height:55%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 30%,transparent),transparent);filter:blur(6px)}
-#fc2 .ph>*{position:relative}
-#fc2 .nk2{padding:10px 12px 0;font:800 clamp(16px,1.8vw,20px)/1.1 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#fc2 .seedl{padding:4px 12px 0;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#fc2 .seedl i{font-style:normal;display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--sc)}
-#fc2 .roles{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:10px 8px 8px;background:rgba(255,255,255,.05);border-radius:10px;padding:6px 2px}
-#fc2 .ro{text-align:center;border-radius:7px;padding:3px 0}
-#fc2 .ro b{display:block;font:800 17px/1.1 var(--disp)}
-#fc2 .ro span{font:700 10px/1.2 var(--txt);color:var(--dim);letter-spacing:.03em}
-#fc2 .ro.u2 b{color:var(--up)}
-#fc2 .ro.d2 b{color:var(--down)}
-#fc2 .ro.hl{background:rgba(255,255,255,.10)}
-#fc2 .sg2{margin:0 8px 10px;padding:6px 8px;border-radius:8px;background:color-mix(in srgb,var(--acc) 14%,transparent);font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#fc2 .sg2 b{color:var(--acc)}
-#fc2 .back .in{padding:14px 13px;gap:10px;font-size:12.5px}
-#fc2 .bk-h{display:flex;justify-content:space-between;align-items:center}
-#fc2 .bk-h b{font:800 16px/1 var(--disp)}
-#fc2 .bk-h span{color:var(--dim);font-size:11px}
-#fc2 .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
-#fc2 .kv div{background:rgba(255,255,255,.05);border-radius:8px;padding:6px 0}
-#fc2 .kv b{display:block;font:800 16px/1.1 var(--disp)}
-#fc2 .kv span{font-size:10px;color:var(--dim)}
-#fc2 .ln2{color:var(--mut);line-height:1.4}
-#fc2 .ln2 b{color:var(--ink)}
-#fc2 .sd2{display:grid;gap:5px}
-#fc2 .sd2 div{display:grid;grid-template-columns:62px 1fr 34px;align-items:center;gap:6px;font-size:11.5px;color:var(--mut)}
-#fc2 .sd2 i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
-#fc2 .sd2 i s{display:block;height:100%;border-radius:4px}
-#fc2 .sd2 b{text-align:right;color:var(--ink)}
-#fc2 .hint{margin-top:auto;font-size:11px;color:var(--dim)}
-#fc2 .deal .card{animation:fc2deal .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*60ms)}
-@keyframes fc2deal{from{opacity:0;transform:translateY(24px) rotate(-3deg) scale(.96)}to{opacity:1;transform:none}}
-@media(max-width:700px){#fc2 .card{aspect-ratio:5/8.6}
-#fc2 .ph{align-items:center;margin-top:8px}
-#fc2 .ph img,#fc2 .ph .ini{width:auto;height:min(100%,96px);max-width:60%}
-#fc2 .tp2{padding:10px 10px 0}
-#fc2 .kv{grid-template-columns:repeat(2,1fr)}
-#fc2 .back .in{padding:10px;gap:7px;font-size:11.5px}
-#fc2 .back .ln2:nth-of-type(n+3){display:none}
-#fc2 .sd2 div{grid-template-columns:50px 1fr 30px}
-#fc2 .sg2{white-space:normal;font-size:11.5px}
-#fc2 .nk2{padding:8px 10px 0}
-#fc2 .seedl{padding:3px 10px 0}
-}
-@media (prefers-reduced-motion:reduce){#fc2 .deal .card{animation:none}
-#fc2 .card{transition:none}
-}
-#fc2 .teams{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
-@media(max-width:900px){#fc2 .teams{grid-template-columns:1fr}
-}
-#fc2 .pnl2{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(255,255,255,.02)}
-#fc2 .pnl2 h3{margin:0 0 4px;font:800 18px/1.2 var(--disp)}
-#fc2 .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:start;margin-top:14px}
-#fc2 .vs .mid{font:900 20px/1 var(--disp);color:var(--dim);padding-top:26px}
-#fc2 .side2 h4{margin:0 0 8px;font:700 13px/1.2 var(--txt);color:var(--mut)}
-#fc2 .faces{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-#fc2 .faces span{font-size:12.5px;font-weight:700;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.06)}
-#fc2 .cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 10px;margin-top:6px;font-size:13px;align-items:center}
-#fc2 .cmp .k{text-align:center;color:var(--dim);font-size:12px}
-#fc2 .cmp .l{text-align:right;font:800 18px/1 var(--disp)}
-#fc2 .cmp .r{font:800 18px/1 var(--disp)}
-#fc2 .cmp .w{color:var(--up)}
-#fc2 .squads{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-#fc2 .sq{border-radius:12px;padding:12px;background:rgba(255,255,255,.04)}
-#fc2 .sq h4{margin:0 0 8px;font:700 13px/1.2 var(--txt)}
-#fc2 .sq ol{margin:0;padding-left:18px;font-size:13px;line-height:1.7}
-#fc2 .sq ol b{font-variant-numeric:tabular-nums}
-#fc2 .sq.red h4{color:var(--red)}
-#fc2 .sq.blk h4{color:var(--blk)}
-#fc2 .build{margin-top:16px}
-#fc2 .pick2{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-#fc2 .pk2{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:700;font-size:13px}
-#fc2 .pk2.don{background:var(--blk);color:#05060a;border-color:var(--blk)}
-#fc2 .pk2.maf{background:#3a2d55;border-color:var(--blk)}
-#fc2 .meter{height:12px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 6px}
-#fc2 .meter s{display:block;height:100%;background:linear-gradient(90deg,#6b4fb3,var(--blk));transition:width .35s}
-#fc2 .verdict{font-size:14px;color:var(--mut);min-height:42px}
-#fc2 .verdict b{color:var(--ink)}
-#fc2 .sim{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-@media(max-width:900px){#fc2 .sim{grid-template-columns:1fr}
-}
-#fc2 .tb2,#fc2 .step{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(255,255,255,.02)}
-#fc2 #oval{width:100%;display:block}
-#fc2 #oval .seat{cursor:pointer}
-#fc2 #oval text{font-family:var(--txt)}
-#fc2 .odds{margin-top:8px}
-#fc2 .ob{height:16px;border-radius:8px;background:var(--blk);overflow:hidden}
-#fc2 .ob s{display:block;height:100%;background:var(--red);transition:width .35s}
-#fc2 .ol{display:flex;justify-content:space-between;margin-top:8px;font-size:14px;color:var(--mut)}
-#fc2 .ol b{font:900 26px/1 var(--disp);color:var(--ink);margin-right:6px}
-#fc2 .ol .r2 b{color:var(--red)}
-#fc2 .ol .k2 b{color:var(--blk)}
-#fc2 .why{margin:14px 0 0;padding-left:20px;font-size:13.5px;color:var(--mut);line-height:1.55}
-#fc2 .why b{color:var(--ink)}
-#fc2 .ctl{display:grid;gap:12px}
-#fc2 .step h4{margin:0 0 4px;font:800 15px/1.2 var(--disp)}
-#fc2 .slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
-#fc2 .sl{min-height:52px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;padding:4px;font-size:12px;line-height:1.2;text-align:center}
-#fc2 .sl b{display:block;font:800 11px/1 var(--disp);color:var(--dim);margin-bottom:3px}
-#fc2 .sl.a2{outline:2px solid var(--ink)}
-#fc2 .sl.r-S{border-color:#e3b04b}
-#fc2 .sl.r-M{border-color:var(--blk);background:rgba(180,140,255,.10)}
-#fc2 .sl.r-D{border-color:var(--blk);background:rgba(180,140,255,.25)}
-#fc2 .ed{margin-top:10px;display:grid;gap:8px}
-#fc2 .ed .row{display:flex;flex-wrap:wrap;gap:5px}
-#fc2 .ed button,#fc2 .nums button{min-height:40px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:700;font-size:13px}
-#fc2 .ed button.a2,#fc2 .nums button.a2{background:var(--ink);color:#05060a;border-color:var(--ink)}
-#fc2 .ed button.used{opacity:.45}
-#fc2 .nums{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-#fc2 .nums button{min-width:40px}
-#fc2 .pe{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-#fc2 .pe button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:700}
-#fc2 .pe button[data-pl]{border-color:#e3b04b;background:rgba(227,176,75,.14)}
-#fc2 .pe button[data-pl]::before{content:attr(data-pl);margin-right:8px;color:#e3b04b;font-family:var(--disp)}
-#fc2 .foot{margin-top:40px;color:var(--dim);font-size:12.5px;line-height:1.6}
-#fc2{color:var(--ink);font:400 15px/1.5 var(--txt)}#fc2 .wrap{padding:6px 0 40px;max-width:none}
+<style>/* DOVOD · t962 · Финалисты v3.0 · 16.12.2026 · плотные карточки с картами, стол с аватарами и режимами, прогноз топ-3 */
+
+#fz{--ink:#eef3fb;--mut:#a7afbd;--dim:#7a8291;--line:rgba(255,255,255,.08);--card:#0e121b;--card2:#121826;
+  --red:#ef5b55;--red2:#ff8c80;--blk:#a98bff;--blk2:#6f55c8;--gold:#e8b54f;--good:#78d98b;--bad:#ff8f80;
+  --disp:'Unbounded',system-ui,sans-serif;color:var(--ink);font:400 15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#fz *{box-sizing:border-box}
+#fz button{font:inherit;color:inherit;cursor:pointer}
+#fz :focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fz-sec{margin:0 0 44px}
+.fz-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 16px}
+.fz-h h2{margin:0;font:800 22px/1.2 var(--disp);letter-spacing:-.01em}
+.fz-h p{margin:6px 0 0;color:var(--mut);font-size:14px;max-width:640px}
+.fz-seg{display:inline-flex;padding:3px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);flex-wrap:wrap}
+.fz-seg button{border:0;background:none;min-height:36px;padding:0 13px;border-radius:9px;font-weight:600;font-size:13px;color:var(--mut)}
+#fz .fz-seg button[aria-pressed="true"]{background:var(--ink);color:#0a0c12}
+/* откуда */
+.fz-from{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 22px;font-size:13.5px;color:var(--mut)}
+.fz-from span b{color:var(--ink);font-weight:600}
+.fz-from .fl{margin-right:6px}
+/* карточки */
+.fz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:12px;align-items:start}
+.fz-card{position:relative;border-radius:16px;background:linear-gradient(165deg,var(--card2),var(--card) 60%);border:1px solid var(--line);padding:14px 14px 12px;overflow:hidden}
+.fz-card::before{content:'';position:absolute;inset:0 auto 0 0;width:3px;background:var(--tc)}
+.fz-card::after{content:'';position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--tc) 22%,transparent),transparent);pointer-events:none}
+.t-L{--tc:#e8b54f}.t-S{--tc:#c9d2df}.t-A{--tc:#6fd3ff}.t-B{--tc:#d48b55}
+.fz-hd{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center}
+.fz-av{width:52px;height:52px;border-radius:14px;object-fit:cover;background:#1b2231;display:grid;place-items:center;font:800 18px/1 var(--disp);color:var(--tc);box-shadow:0 0 0 2px color-mix(in srgb,var(--tc) 55%,transparent)}
+.fz-nm{min-width:0}
+.fz-nm b{display:block;font:700 17px/1.15 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fz-nm span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-top:4px;font-size:12.5px;line-height:1.35;color:var(--mut);overflow:hidden}
+.fz-mmr{text-align:right}
+.fz-mmr b{display:block;font:800 19px/1 var(--disp);font-variant-numeric:tabular-nums}
+.fz-mmr span{font-size:11.5px;color:var(--dim)}
+.fz-tier{display:inline-block;margin-left:6px;padding:1px 5px;border-radius:5px;background:var(--tc);color:#0a0c12;font:800 10px/1.4 var(--disp);vertical-align:2px}
+.fz-roles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 12px}
+.fz-r span{display:block;font-size:11.5px;color:var(--dim)}
+.fz-r b{display:block;font:700 16px/1.25 Inter;font-variant-numeric:tabular-nums}
+.fz-r b small{font-size:11px;color:var(--dim);font-weight:600;margin-left:1px}
+.fz-r.g b{color:var(--good)}.fz-r.w b{color:var(--bad)}.fz-r.f b{color:var(--dim)}
+.fz-bar{position:relative;height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:5px}
+.fz-bar i{position:absolute;inset:0 auto 0 0;border-radius:2px;background:#8b93a3}
+.fz-r.g .fz-bar i{background:var(--good)}.fz-r.w .fz-bar i{background:var(--bad)}
+.fz-bar em{position:absolute;top:-3px;width:2px;height:10px;background:#fff;opacity:.55;border-radius:1px}
+.fz-hl{outline:1px solid rgba(255,255,255,.25);outline-offset:4px;border-radius:6px}
+.fz-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.fz-best b{color:var(--ink)}
+.fz-more{border:0;background:none;padding:6px 0;color:var(--mut);font-size:12.5px;font-weight:600;white-space:nowrap}
+.fz-more:hover{color:var(--ink)}
+.fz-x{display:none;margin-top:10px;font-size:13px;color:var(--mut);line-height:1.5}
+.fz-card.open .fz-x{display:block}
+.fz-kv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px;text-align:center}
+.fz-kv div{background:rgba(255,255,255,.04);border-radius:10px;padding:7px 0}
+.fz-kv b{display:block;font:800 16px/1.1 var(--disp);color:var(--ink)}
+.fz-kv span{font-size:11px;color:var(--dim)}
+.fz-x p{margin:0 0 6px}.fz-x p b{color:var(--ink)}
+.fz-rb{display:grid;grid-template-columns:72px 1fr 38px;gap:8px;align-items:center;margin:4px 0}
+.fz-rb i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.fz-rb i s{display:block;height:100%}
+.fz-rb b{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+/* стол */
+.fz-sim{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:980px){.fz-sim{grid-template-columns:1fr}}
+.fz-box{border-radius:20px;background:linear-gradient(170deg,#0f1420,#0a0d14);border:1px solid var(--line);padding:16px}
+.fz-table{position:relative;aspect-ratio:16/12;margin:4px 0}
+.fz-felt{position:absolute;left:17%;right:17%;top:21%;bottom:21%;border-radius:50%;
+  background:radial-gradient(120% 120% at 50% 35%,#18303a 0%,#0e1c24 55%,#0a131a 100%);
+  box-shadow:inset 0 0 0 6px #1b1712,inset 0 0 0 8px rgba(232,181,79,.18),inset 0 20px 60px rgba(0,0,0,.55),0 30px 60px rgba(0,0,0,.45);
+  display:grid;place-items:center;text-align:center}
+.fz-odds b{font:800 clamp(22px,3.6vw,34px)/1 var(--disp);font-variant-numeric:tabular-nums}
+.fz-odds .r{color:var(--red)}.fz-odds .k{color:var(--blk)}
+.fz-odds .sep{color:rgba(255,255,255,.25);margin:0 8px;font:600 20px/1 var(--disp)}
+.fz-odds small{display:block;margin-top:6px;font-size:11.5px;color:var(--mut)}
+.fz-split{width:min(220px,60%);height:5px;border-radius:3px;margin:10px auto 0;background:var(--blk);overflow:hidden}
+.fz-split i{display:block;height:100%;background:var(--red);transition:width .35s ease}
+.fz-night{margin-top:8px;font-size:11.5px;color:var(--dim)}
+.fz-seat{position:absolute;transform:translate(-50%,-50%);width:86px;text-align:center;border:0;background:none;padding:0}
+.fz-sav{position:relative;width:48px;height:48px;margin:0 auto;border-radius:50%;box-shadow:0 0 0 3px var(--rc),0 6px 16px rgba(0,0,0,.5);background:#1b2231;display:grid;place-items:center;font:800 16px/1 var(--disp);color:var(--ink)}
+.fz-sav img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.fz-num{position:absolute;left:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:#0a0c12;border:1px solid rgba(255,255,255,.25);font:800 10px/18px var(--disp);color:var(--ink)}
+.fz-sn{display:block;margin-top:7px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fz-rt{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:6px;font-size:10.5px;font-weight:700;background:color-mix(in srgb,var(--rc) 18%,transparent);color:var(--rc)}
+.ro-C{--rc:var(--red)}.ro-S{--rc:var(--gold)}.ro-M{--rc:var(--blk2)}.ro-D{--rc:var(--blk)}
+.fz-seat.sel .fz-sav{box-shadow:0 0 0 3px var(--rc),0 0 0 7px rgba(255,255,255,.35)}
+.fz-seat.dead .fz-sav{filter:grayscale(1) brightness(.6)}
+.fz-seat.dead .fz-sav::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--red);background:linear-gradient(45deg,transparent 47%,var(--red) 47%,var(--red) 53%,transparent 53%)}
+.fz-chk{position:absolute;right:-8px;top:-8px;padding:1px 6px;border-radius:7px;font-size:10px;font-weight:800;color:#0a0c12}
+@media(max-width:640px){.fz-box{padding:12px}.fz-seat{width:64px}.fz-sav{width:38px;height:38px;font-size:13px}.fz-sn{font-size:11px;margin-top:5px}.fz-rt{font-size:0;padding:1px 6px}.fz-rt::first-letter{font-size:11px}
+  .fz-table{aspect-ratio:1/1.32}.fz-felt{left:23%;right:23%;top:24%;bottom:24%}.fz-odds b{font-size:24px}.fz-night{display:none}
+  #fz .fz-sim .fz-pl{grid-template-columns:repeat(2,1fr)}.fz-f{grid-template-columns:minmax(0,1fr) 64px 30px;gap:8px}
+  .fz-podi{gap:6px}.fz-slot{flex-direction:column;align-items:flex-start;gap:4px;padding:8px;min-height:84px;font-size:12px}.fz-slot .m{width:30px;height:30px}}
+.fz-modes{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fz-tip{margin:12px 0;font-size:13px;color:var(--mut);min-height:20px}
+.fz-tip b{color:var(--ink)}
+.fz-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fz-rc{border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:10px 4px 8px;text-align:center;min-height:68px}
+.fz-rc i{display:block;font-style:normal;font-size:20px;line-height:1;color:var(--rc)}
+.fz-rc span{display:block;margin-top:6px;font-size:12px;font-weight:700}
+.fz-rc[aria-pressed="true"]{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 16%,transparent)}
+.fz-pl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.fz-pl button{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 8px 4px 4px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.02);font-size:12.5px;font-weight:600;text-align:left;overflow:hidden}
+.fz-pl button .m{width:28px;height:28px;flex:none;border-radius:8px;object-fit:cover;background:#1b2231;display:grid;place-items:center;font:800 11px/1 var(--disp)}
+.fz-pl button .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fz-pl button small{margin-left:auto;color:var(--dim);font-size:11px}
+.fz-pl button[aria-pressed="true"]{border-color:var(--ink);background:rgba(255,255,255,.08)}
+.fz-pl button.seated{opacity:.55}
+.fz-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fz-btn{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13px;font-weight:600;color:var(--mut)}
+.fz-btn:hover{color:var(--ink);border-color:rgba(255,255,255,.2)}
+#fz .fz-btn[aria-pressed="true"]{background:var(--ink);color:#0a0c12;border-color:var(--ink)}
+.fz-why{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.fz-why h4{margin:0 0 8px;font:700 13px/1.2 Inter;color:var(--mut)}
+.fz-f{display:grid;grid-template-columns:minmax(0,1fr) 120px 36px;gap:10px;align-items:center;margin:7px 0;font-size:12.5px;color:var(--mut)}
+.fz-f b{color:var(--ink)}
+.fz-f .v{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.06)}
+.fz-f .v::before{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.25)}
+.fz-f .v i{position:absolute;top:0;bottom:0;border-radius:3px}
+.fz-f .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.fz-f .n.p{color:var(--red2)}.fz-f .n.m{color:var(--blk)}
+.fz-note{margin-top:8px;font-size:11.5px;color:var(--dim)}
+/* прогноз */
+.fz-podi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.fz-slot{border-radius:14px;border:1px dashed rgba(255,255,255,.14);min-height:64px;display:flex;align-items:center;gap:10px;padding:8px 12px;color:var(--dim);font-size:13px}
+.fz-slot b{font:800 18px/1 var(--disp);color:var(--gold)}
+.fz-slot.f{border-style:solid;border-color:rgba(232,181,79,.35);background:rgba(232,181,79,.06);color:var(--ink);font-weight:700}
+.fz-slot .m{width:40px;height:40px;border-radius:12px;object-fit:cover;background:#1b2231;display:grid;place-items:center;font:800 14px/1 var(--disp)}
+.fz-src{font-size:12px;color:var(--dim);line-height:1.6}
+@media (prefers-reduced-motion:reduce){.fz-split i{transition:none}}
 </style>
-<script>/* DOVOD · t962 · Финалисты v2.1 · 16.12.2026 */
+<script>/* DOVOD · t962 · Финалисты v3.0 · 16.12.2026 */
 function fc2Data(j){const GEO={"666": ["CY", "Кипр", "Лимассол"], "707": ["DE", "Германия", "Берлин"], "692": ["CZ", "Чехия", "Прага"], "801": ["NL", "Нидерланды", "Амстердам"], "615": ["BE", "Бельгия", "Брюссель"], "829": ["ES", "Испания", "Торревьеха"], "667": ["CY", "Кипр", "Лимассол"], "671": ["CY", "Кипр", "Лимассол"], "681": ["MD", "Молдова", "Кишинёв"], "669": ["CY", "Кипр", "Лимассол"], "846": ["IL", "Израиль", "Ришон-ле-Цион"], "766": ["PL", "Польша", "Вроцлав"]};const sea=d=>{const m=+d.slice(5,7);return m==12||m<3?'winter':m<6?'spring':m<9?'summer':'autumn'};
   const P=j.players.map(p=>{const l=p.ly,wr=r=>[l[r].g?Math.round(100*l[r].w/l[r].g):null,l[r].g];const rg=l.C.g+l.S.g,bg=l.M.g+l.D.g;const pa=p.path,g=GEO[pa.tid]||['','',''];const s=p.season||{};
     return {nick:p.nick,av:p.av,mmr:Math.round(p.mmr),peak:Math.round(p.peak),tier:p.tier,mrank:p.mrank,C:wr('C'),S:wr('S'),M:wr('M'),D:wr('D'),g:l.all.g,
@@ -2336,129 +2298,114 @@ function fc2Data(j){const GEO={"666": ["CY", "Кипр", "Лимассол"], "7
       path:{stage:pa.stage,via:pa.via,date:pa.date,n:pa.n,cc:g[0],cn:g[1],city:g[2],season:sea(pa.date)},
       s:{n:s.n,wins:s.wins,pods:s.pods,top10:s.top10,avgpct:s.avgpct,best:(s.best||{}).name,bestp:(s.best||{}).place},race:(p.race||{}).rank,fin25:(p.fin25||{}).place};});
   return {players:P,med:j.meta.global_median_wr,base:{"n": 970, "red": 0.4371, "pu": {"Citizen": {"n": 697, "red": 0.4634}, "Sheriff": {"n": 178, "red": 0.2809}, "none": {"n": 92, "red": 0.5217}, "Don": {"n": 3, "red": 1.0}}}};}
-
 function fcPaint(){const root=document.getElementById('fcRoot');if(!root||!FC)return;
-  root.innerHTML='<div id="fc2">'+FC2_HTML+'</div>';
-  try{(function(){
-const DATA=fc2Data(FC);
-const P=DATA.players,MED=DATA.med;
-const RL={C:'Мир',S:'Шер',M:'Маф',D:'Дон'},RN={C:'мирный',S:'шериф',M:'мафия',D:'дон'};
-const flag=cc=>cc.replace(/./g,c=>String.fromCodePoint(127397+c.charCodeAt(0)));
-
-const SC={winter:'var(--winter)',spring:'var(--spring)',summer:'var(--summer)',autumn:'var(--autumn)'};
-const SN={winter:'зима',spring:'весна',summer:'лето',autumn:'осень'};
-function sig(p){let best=null;for(const r of 'CSMD'){const [w,g]=p[r];if(w==null||g<20)continue;const d=w-MED[r];if(!best||d>best.d)best={r,d,w};}
-  return best?`Лучшая роль: <b>${RN[best.r]} ${best.w}%</b> (в среднем ${Math.round(MED[best.r])})`:'мало игр в ролях';}
-function card(p,i,hl){const a=p.av?`<img src="${esc(p.av)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ini',textContent:'${esc(p.nick[0])}'}))">`:`<div class="ini">${esc(p.nick[0])}</div>`;
-  const ro=r=>{const [w,g]=p[r];const c=w==null||g<20?'':(w>=MED[r]+3?'u2':w<=MED[r]-3?'d2':'');return `<div class="ro ${c}${hl===r?' hl':''}" title="${RN[r]}: ${g} игр"><b>${w==null?'-':w}</b><span>${RL[r]}</span></div>`};
-  const s=p.s,pa=p.path;
-  return `<button class="card t-${p.tier}" style="--i:${i};--sc:${SC[pa.season]}" aria-label="${esc(p.nick)}, MMR ${p.mmr}. Нажмите, чтобы перевернуть">
-  <div class="face front"><div class="in">
-    <div class="tp2"><div class="ovr"><b>${p.mmr}</b><span>MMR · №${p.mrank} в мире</span></div><span class="tier">${p.tier}</span></div>
-    <div class="ph">${a}</div>
-    <div class="nk2">${esc(p.nick)}</div>
-    <div class="seedl"><i></i>${flag(pa.cc)} ${esc(pa.via)} · ${esc(pa.stage)}</div>
-    <div class="roles">${'CSMD'.split('').map(ro).join('')}</div>
-    <div class="sg2">${sig(p)}</div>
-  </div></div>
-  <div class="face back"><div class="in">
-    <div class="bk-h"><b>${esc(p.nick)}</b><span>сезон 2026</span></div>
-    <div class="kv"><div><b>${s.n}</b><span>турниров</span></div><div><b>${s.wins}</b><span>побед</span></div><div><b>${s.pods}</b><span>подиумов</span></div><div><b>${s.top10}</b><span>топ-10</span></div></div>
-    <div class="ln2">Лучший результат: <b>${s.bestp?s.bestp+' место':''}</b> ${esc(s.best||'-')}</div>
-    <div class="ln2">В финале после этапа <b>${esc(pa.stage)}</b>: ${esc(pa.via)} (${esc(pa.city)}, ${pa.n} игроков)</div>
-    <div class="sd2"><div>за красных<i><s style="width:${p.red}%;background:var(--red)"></s></i><b>${p.red}%</b></div><div>за чёрных<i><s style="width:${p.blk}%;background:var(--blk)"></s></i><b>${p.blk}%</b></div></div>
-    <div class="ln2">${p.race?`Гонка за дюжину: <b>${p.race} место</b>. `:''}${p.fin25?`Финал 2025: <b>${p.fin25} место</b>. `:''}Пик MMR <b>${p.peak}</b>. Игр за год: <b>${p.g}</b>, допы в среднем <b>${p.dop}</b>.</div>
-    <div class="hint">Нажмите, чтобы вернуть</div>
-  </div></div></button>`;}
-let K='mmr';
-function render(){const key=K;const arr=P.slice().sort((a,b)=>key==='mmr'?b.mmr-a.mmr:key==='form'?(b.s.avgpct-a.s.avgpct):((b[key][1]>=20?b[key][0]:-1)-(a[key][1]>=20?a[key][0]:-1)));
-  const w=document.getElementById('wall');w.innerHTML=arr.map((p,i)=>card(p,i,'CSMD'.includes(key)?key:null)).join('');
-  document.getElementById('sortNote').textContent=key==='mmr'?'По MMR на 15 декабря. Внизу карточки - процент побед за мирного, шерифа, мафию и дона за 12 месяцев.':key==='form'?'По форме 2026: средний процентиль места на турнирах сезона.':`Кто сильнее всех в роли «${RN[key]}» за 12 месяцев (не меньше 20 игр). Среднее по всем игрокам: ${MED[key]}%.`;}
-document.getElementById('wall').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)c.classList.toggle('flip');});
-document.querySelectorAll('#chips .ch2').forEach(b=>b.onclick=()=>{K=b.dataset.k;document.querySelectorAll('#chips .ch2').forEach(x=>x.classList.toggle('a2',x===b));document.getElementById('wall').classList.remove('deal');render();});
-render();
-
-/* путёвки по странам */
-const byC={};P.forEach(p=>{(byC[p.path.cc]=byC[p.path.cc]||{cn:p.path.cn,n:[]}).n.push(p.nick)});
-(document.getElementById('fCnt')||{}).textContent=Object.keys(byC).length;
-document.getElementById('seeds').innerHTML=Object.entries(byC).sort((a,b)=>b[1].n.length-a[1].n.length).map(([cc,v])=>`<span class="seed"><span class="fl">${flag(cc)}</span>${esc(v.cn)}: <b>${v.n.map(esc).join(', ')}</b></span>`).join('');
-
-/* 4 собери стол: модель
-   База - протоколы DOVOD 2026 (BASE): доля побед красных и она же при разных ПУ.
-   Сила игрока - отклонение его процента побед в карте от среднего (logit), с поправкой на число игр.
-   Проверка шерифа: в наших протоколах проверок нет, сдвиг оценочный. */
-const B=DATA.base,Lg=x=>Math.log(x/(1-x)),Sg=x=>1/(1+Math.exp(-x)),KW=0.5;
-const ROLE={C:'мирный',S:'шериф',M:'мафия',D:'дон'};
+  root.innerHTML=FZ_HTML;const DATA=fc2Data(FC);
+  try{
+(function(){
+const P=DATA.players,MED=DATA.med,B=DATA.base;
+const $=id=>document.getElementById(id);
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const flag=cc=>cc?cc.replace(/./g,c=>String.fromCodePoint(127397+c.charCodeAt(0))):'';
+const RN={C:'Мирный',S:'Шериф',M:'Мафия',D:'Дон'},rn={C:'мирный',S:'шериф',M:'мафия',D:'дон'},RI={C:'♥',S:'★',M:'♠',D:'♛'};
+const av=(p,cls)=>p.av?`<img class="${cls}" src="${E(p.av)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;${cls}&quot;>${E(p.nick[0])}</span>'">`:`<span class="${cls}">${E(p.nick[0])}</span>`;
 const byN=n=>P.find(p=>p.nick===n);
+
+/* 1 откуда */
+const byC={};P.forEach(p=>{(byC[p.path.cc]=byC[p.path.cc]||{cn:p.path.cn,n:[]}).n.push(p.nick)});
+$('fzFrom').innerHTML=`<span>${Object.keys(byC).length} стран:</span>`+Object.entries(byC).sort((a,b)=>b[1].n.length-a[1].n.length).map(([cc,v])=>`<span><span class="fl">${flag(cc)}</span>${E(v.cn)} <b>${v.n.map(E).join(', ')}</b></span>`).join('');
+
+/* 2 карточки */
+let K='mmr';const open=new Set();
+function role(p,r){const [w,g]=p[r];const few=!g||g<20;const c=few?'f':w>=MED[r]+3?'g':w<=MED[r]-3?'w':'';
+  return `<div class="fz-r ${c}${K===r?' fz-hl':''}" title="${rn[r]}: ${g} игр"><span>${RN[r]}</span><b>${w==null?'-':w}<small>%</small></b><div class="fz-bar"><i style="width:${w||0}%"></i><em style="left:${MED[r]}%"></em></div></div>`;}
+function best(p){let b=null;for(const r of 'CSMD'){const [w,g]=p[r];if(w==null||g<20)continue;const d=w-MED[r];if(!b||d>b.d)b={r,d,w};}return b;}
+function card(p){const b=best(p),s=p.s,pa=p.path;
+  return `<article class="fz-card t-${p.tier}${open.has(p.nick)?' open':''}" data-n="${E(p.nick)}">
+   <div class="fz-hd">${av(p,'fz-av')}<div class="fz-nm"><b>${E(p.nick)}</b><span>${flag(pa.cc)} ${E(pa.via)} · ${E(pa.stage)}</span></div>
+     <div class="fz-mmr"><b>${p.mmr}</b><span>№${p.mrank} в мире<span class="fz-tier">${p.tier}</span></span></div></div>
+   <div class="fz-roles">${'CSMD'.split('').map(r=>role(p,r)).join('')}</div>
+   <div class="fz-ft"><span class="fz-best">${b?`Лучшая карта: <b>${rn[b.r]} ${b.w}%</b>`:'Мало игр в картах'}</span><button class="fz-more" aria-expanded="${open.has(p.nick)}">${open.has(p.nick)?'Свернуть':'Сезон 2026'}</button></div>
+   <div class="fz-x">
+     <div class="fz-kv"><div><b>${s.n}</b><span>турниров</span></div><div><b>${s.wins}</b><span>побед</span></div><div><b>${s.pods}</b><span>в топ-3</span></div><div><b>${s.top10}</b><span>в топ-10</span></div></div>
+     ${s.best?`<p>Лучший результат: <b>${s.bestp} место</b>, ${E(s.best)}</p>`:''}
+     <div class="fz-rb"><span>за красных</span><i><s style="width:${p.red}%;background:var(--red)"></s></i><b>${p.red}%</b></div>
+     <div class="fz-rb"><span>за чёрных</span><i><s style="width:${p.blk}%;background:var(--blk)"></s></i><b>${p.blk}%</b></div>
+     <p style="margin-top:8px">${p.race?`Гонка за дюжину: <b>${p.race} место</b>. `:''}${p.fin25?`Финал 2025: <b>${p.fin25} место</b>. `:''}Пик MMR <b>${p.peak}</b>, игр за год <b>${p.g}</b>.</p>
+   </div></article>`;}
+function grid(){const a=P.slice().sort((x,y)=>K==='mmr'?y.mmr-x.mmr:K==='form'?y.s.avgpct-x.s.avgpct:((y[K][1]>=20?y[K][0]:-1)-(x[K][1]>=20?x[K][0]:-1)));
+  $('fzGrid').innerHTML=a.map(card).join('');
+  $('fzNote').textContent=K==='mmr'?'По MMR на 15 декабря. Под ником этап, после которого игрок в финале. Ниже проценты побед за каждую карту за 12 месяцев, белая черта - средний процент по всем игрокам.':K==='form'?'По форме 2026: средний процентиль места на турнирах сезона.':`Кто чаще всех выигрывает ${K==='C'?'мирным':K==='S'?'шерифом':K==='M'?'за мафию':'доном'} за 12 месяцев (от 20 игр). Средний процент по всем игрокам: ${Math.round(MED[K])}%.`;}
+$('fzSort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;K=b.dataset.k;[...$('fzSort').children].forEach(x=>x.setAttribute('aria-pressed',x===b));grid();});
+$('fzGrid').addEventListener('click',e=>{const b=e.target.closest('.fz-more');if(!b)return;const n=b.closest('.fz-card').dataset.n;open.has(n)?open.delete(n):open.add(n);grid();});
+grid();
+
+/* 3 собери стол */
+const Lg=x=>Math.log(x/(1-x)),Sg=x=>1/(1+Math.exp(-x)),KW=0.5,MAX={D:1,M:2,S:1,C:6};
 function dl(p,r){const [w,g]=p[r];if(!g||w==null)return 0;const x=Math.min(.95,Math.max(.05,w/100));return (Lg(x)-Lg(MED[r]/100))*g/(g+60);}
-let T=[],sel=0,PU=null,CH=null;
-function deal(nicks,roles){T=nicks.map((n,i)=>({n,r:roles[i]}));PU=null;CH=null;}
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function rnd(){const n=shuffle(P.map(p=>p.nick)).slice(0,10);deal(n,shuffle(['D','M','M','S','C','C','C','C','C','C']));}
-function strongMafia(weak){const n=T.map(t=>t.n);const sc=(nick,r)=>dl(byN(nick),r);
-  const don=n.slice().sort((a,b)=>weak?sc(a,'D')-sc(b,'D'):sc(b,'D')-sc(a,'D'))[0];
-  const ms=n.filter(x=>x!==don).sort((a,b)=>weak?sc(a,'M')-sc(b,'M'):sc(b,'M')-sc(a,'M')).slice(0,2);
-  const sh=n.filter(x=>x!==don&&!ms.includes(x)).sort((a,b)=>sc(b,'S')-sc(a,'S'))[0];
-  T.forEach(t=>t.r=t.n===don?'D':ms.includes(t.n)?'M':t.n===sh?'S':'C');PU=null;CH=null;}
-function calc(){const ok=T.filter(t=>t.r==='D').length===1&&T.filter(t=>t.r==='M').length===2&&T.filter(t=>t.r==='S').length===1;
-  if(!ok)return {err:'Нужно ровно: 1 дон, 2 мафии, 1 шериф и 6 мирных.'};
-  let z=Lg(B.red);const parts=[];
-  T.forEach((t,i)=>{const d=dl(byN(t.n),t.r)*KW;const red='CS'.includes(t.r);z+=red?d:-d;parts.push({i,t,v:red?d:-d});});
-  const zTable=z;let night=null;
-  if(PU==='miss'){const pm=B.pu.none;night={txt:`Промах в первую ночь: в ${pm.n} таких играх DOVOD 2026 красные выиграли ${Math.round(pm.red*100)}%.`,v:Lg(pm.red)-Lg(B.red)};}
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let T=[],sel=0,PU=null,CH=null,MODE='seat';
+const deal=(n,r)=>{T=n.map((x,i)=>({n:x,r:r[i]}));PU=null;CH=null;};
+function strong(){const n=T.map(t=>t.n),sc=(x,r)=>dl(byN(x),r);const don=n.slice().sort((a,b)=>sc(b,'D')-sc(a,'D'))[0];
+  const ms=n.filter(x=>x!==don).sort((a,b)=>sc(b,'M')-sc(a,'M')).slice(0,2);const shf=n.filter(x=>x!==don&&!ms.includes(x)).sort((a,b)=>sc(b,'S')-sc(a,'S'))[0];
+  T.forEach(t=>t.r=t.n===don?'D':ms.includes(t.n)?'M':t.n===shf?'S':'C');PU=null;CH=null;}
+function calc(){let z=Lg(B.red);const parts=[];
+  T.forEach((t,i)=>{const d=dl(byN(t.n),t.r)*KW,red='CS'.includes(t.r);const v=red?d:-d;z+=v;parts.push({lab:`<b>${E(t.n)}</b>, ${rn[t.r]} (${byN(t.n)[t.r][0]}% в ${byN(t.n)[t.r][1]} играх)`,v});});
+  let night=null;
+  if(PU==='miss'){const pm=B.pu.none;night={lab:`Промах в первую ночь (в ${pm.n} таких играх красные выиграли ${Math.round(pm.red*100)}%)`,v:Lg(pm.red)-Lg(B.red)};}
   else if(PU!=null){const t=T[PU],p=byN(t.n);
-    if(t.r==='S'){const ps=B.pu.Sheriff;night={txt:`ПУ - шериф (слот ${PU+1}, ${esc(t.n)}). В ${ps.n} таких играх красные выиграли только ${Math.round(ps.red*100)}%.`,v:Lg(ps.red)-Lg(B.red)-dl(p,"S")*KW*0.7};}
+    if(t.r==='S'){const ps=B.pu.Sheriff;night={lab:`ПУ - шериф ${E(t.n)} (в ${ps.n} таких играх красные выиграли ${Math.round(ps.red*100)}%)`,v:Lg(ps.red)-Lg(B.red)-dl(p,'S')*KW*0.7};}
     else if(t.r==='C'){const pc=B.pu.Citizen;let r=pc.red,src=`в ${pc.n} играх с мирным ПУ красные выиграли ${Math.round(pc.red*100)}%`;
-      if(p.fb>=15){r=(p.fbw+pc.red*30)/(p.fb+30);src=`когда ${esc(t.n)} ПУ (${p.fb} игр), его красные выигрывают ${Math.round(p.fbw/p.fb*100)}%`;}
-      night={txt:`ПУ - мирный ${esc(t.n)} (слот ${PU+1}): ${src}. Шериф остался за столом.`,v:Lg(r)-Lg(B.red)-dl(p,"C")*KW*0.7};}
-    else{night={txt:`Самострел: чёрные убили своего (${esc(t.n)}). В наших протоколах таких игр почти нет, оценка грубая.`,v:0.6};}
-    z+=night.v;}
-  else if(PU===null){}
-  let chk=null;
-  if(CH!=null){const t=T[CH];const blk='MD'.includes(t.r);
-    chk={txt:blk?`Шериф первой проверкой нашёл чёрного (${esc(t.n)}). Сдвиг оценочный: в протоколах нет проверок.`:`Первая проверка - красный (${esc(t.n)}). Почти ничего не меняет.`,v:blk?0.35:0.03};z+=chk.v;}
-  return {p:Sg(z),parts,night,chk,zTable};}
-function seatXY(i){const a=-Math.PI/2+i*2*Math.PI/10;return [230+178*Math.cos(a),165+122*Math.sin(a)];}
-function simRender(){
-  const o=document.getElementById('oval');
-  o.innerHTML=`<ellipse cx="230" cy="165" rx="122" ry="72" fill="#0f1420" stroke="rgba(255,255,255,.12)"/><text x="230" y="161" text-anchor="middle" fill="#79808f" font-size="13">стол</text><text x="230" y="180" text-anchor="middle" fill="#79808f" font-size="11">${PU==='miss'?'ночь 1: промах':PU!=null?'ночь 1: ПУ слот '+(PU+1):'ночь 1: не сыграна'}</text>`+
-    T.map((t,i)=>{const [x,y]=seatXY(i);const col=t.r==='D'?'#b48cff':t.r==='M'?'#6b4fb3':t.r==='S'?'#e3b04b':'#e0524f';const dead=PU===i;
-      return `<g class="seat" data-i="${i}" opacity="${dead?.35:1}"><rect x="${x-42}" y="${y-21}" width="84" height="42" rx="10" fill="#151925" stroke="${col}" stroke-width="${sel===i?4:2}"/><text x="${x}" y="${y-3}" text-anchor="middle" fill="#eef3fb" font-size="12.5" font-weight="700">${esc(t.n.length>10?t.n.slice(0,9)+"…":t.n)}</text><text x="${x}" y="${y+13}" text-anchor="middle" fill="${col}" font-size="10.5" font-weight="700">${i+1} · ${ROLE[t.r]}</text>${CH===i?`<text x="${x+30}" y="${y-14}" font-size="15">🔍</text>`:''}${dead?`<line x1="${x-40}" y1="${y-19}" x2="${x+40}" y2="${y+19}" stroke="#e0524f" stroke-width="3"/>`:''}</g>`}).join('');
-  document.getElementById('slots').innerHTML=T.map((t,i)=>`<button class="sl r-${t.r}${sel===i?' a2':''}" data-i="${i}"><b>${i+1}</b>${esc(t.n)}<br><span style="color:var(--dim)">${ROLE[t.r]}</span></button>`).join('');
-  const cur=T[sel];
-  document.getElementById('ed').innerHTML=`<div class="row">${'CSMD'.split('').map(r=>`<button data-r="${r}" class="${cur.r===r?'a2':''}">${ROLE[r]}</button>`).join('')}</div>
-    <div class="row">${P.map(p=>{const at=T.findIndex(t=>t.n===p.nick);return `<button data-p="${esc(p.nick)}" class="${at===sel?'a2':at>=0?'used':''}" title="${at>=0&&at!==sel?'сидит в слоте '+(at+1)+', поменяются местами':''}">${esc(p.nick)}</button>`}).join('')}</div>`;
-  document.getElementById('nPU').innerHTML=`<button data-pu="none" class="${PU===null?'a2':''}">не выбрано</button><button data-pu="miss" class="${PU==='miss'?'a2':''}">промах</button>`+T.map((t,i)=>`<button data-pu="${i}" class="${PU===i?'a2':''}">${i+1}</button>`).join('');
-  document.getElementById('nCh').innerHTML=`<button data-ch="none" class="${CH===null?'a2':''}">нет</button>`+T.map((t,i)=>t.r==='S'?'':`<button data-ch="${i}" class="${CH===i?'a2':''}">${i+1}</button>`).join('');
-  const R=calc(),why=document.getElementById('why');
-  if(R.err){why.innerHTML=`<li>${R.err}</li>`;document.getElementById('pRed').textContent='-';document.getElementById('pBlk').textContent='-';document.getElementById('oRed').style.width='50%';return;}
-  const pr=Math.round(R.p*100);document.getElementById('pRed').textContent=pr+'%';document.getElementById('pBlk').textContent=(100-pr)+'%';document.getElementById('oRed').style.width=pr+'%';
-  const pp=v=>{const d=Math.round((Sg(Lg(B.red)+v)-B.red)*100);return (d>0?'+':'')+d};
-  const top=R.parts.slice().sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).slice(0,3);
-  why.innerHTML=`<li>Средний стол в протоколах DOVOD 2026 (${B.n} игр): красные выигрывают <b>${Math.round(B.red*100)}%</b>.</li>`+
-    top.map(x=>{const p=byN(x.t.n),[w,g]=p[x.t.r];return `<li><b>${esc(x.t.n)}</b> (${ROLE[x.t.r]}, ${w}% побед в ${g} играх): ${pp(x.v)} к красным.</li>`}).join('')+
-    (R.night?`<li>${R.night.txt} Итого ${pp(R.night.v)} к красным.</li>`:'')+(R.chk?`<li>${R.chk.txt}</li>`:'');}
-document.getElementById('oval').addEventListener('click',e=>{const g=e.target.closest('.seat');if(g){sel=+g.dataset.i;simRender();}});
-document.getElementById('slots').addEventListener('click',e=>{const b=e.target.closest('.sl');if(b){sel=+b.dataset.i;simRender();}});
-document.getElementById('ed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.r){const r=b.dataset.r,old=T[sel].r,MAX={D:1,M:2,S:1,C:6};
-    if(r!==old){const h=T.map((t,i)=>i).filter(i=>i!==sel&&T[i].r===r);if(h.length>=MAX[r])T[h[0]].r=old;T[sel].r=r;}}
-  if(b.dataset.p){const n=b.dataset.p,at=T.findIndex(t=>t.n===n);if(at>=0&&at!==sel){const x=T[sel].n;T[sel].n=n;T[at].n=x;}else if(at<0){T[sel].n=n;}}
-  simRender();});
-document.getElementById('nPU').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.pu;PU=v==='none'?null:v==='miss'?'miss':+v;simRender();});
-document.getElementById('nCh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.ch;CH=v==='none'?null:+v;simRender();});
-document.getElementById('bRnd').onclick=()=>{rnd();simRender();};
-document.getElementById('bStrong').onclick=()=>{strongMafia(false);simRender();};
-document.getElementById('bWeak').onclick=()=>{const r=shuffle(T.map(t=>t.r));T.forEach((t,i)=>t.r=r[i]);PU=null;CH=null;simRender();};
-deal(P.slice().sort((a,b)=>b.mmr-a.mmr).slice(0,10).map(p=>p.nick),['C','C','M','C','S','C','D','C','M','C']);simRender();
-/* прогноз */
+      if(p.fb>=15){r=(p.fbw+pc.red*30)/(p.fb+30);src=`когда ${E(t.n)} ПУ, его красные выигрывают ${Math.round(p.fbw/p.fb*100)}% из ${p.fb}`;}
+      night={lab:`ПУ - мирный ${E(t.n)} (${src})`,v:Lg(r)-Lg(B.red)-dl(p,'C')*KW*0.7};}
+    else night={lab:`Самострел: чёрные убили своего, ${E(t.n)} (оценка грубая)`,v:0.6};
+    z+=night.v;parts.push(night);}
+  if(CH!=null){const t=T[CH],blk='MD'.includes(t.r);const c={lab:blk?`Шериф нашёл чёрного первой проверкой: ${E(t.n)} (оценка)`:`Первая проверка - красный: ${E(t.n)}`,v:blk?0.35:0.03};z+=c.v;parts.push(c);}
+  return {p:Sg(z),parts};}
+const POS=i=>{const a=-Math.PI/2+i*2*Math.PI/10;return [50+41*Math.cos(a),50+40*Math.sin(a)];};
+function table(){const R=calc(),pr=Math.round(R.p*100);
+  const night=PU==='miss'?'Ночь 1: промах':PU!=null?`Ночь 1: ПУ - слот ${PU+1}`:'Ночь 1 ещё не сыграна';
+  $('fzTable').innerHTML=`<div class="fz-felt"><div class="fz-odds"><b class="r">${pr}</b><span class="sep">:</span><b class="k">${100-pr}</b><small>красные · чёрные, %</small><div class="fz-split"><i style="width:${pr}%"></i></div><div class="fz-night">${night}${CH!=null?`, проверка - слот ${CH+1}`:''}</div></div></div>`+
+   T.map((t,i)=>{const [x,y]=POS(i),p=byN(t.n);const ck=CH===i?`<span class="fz-chk" style="background:${'MD'.includes(t.r)?'var(--blk)':'var(--red)'}">${'MD'.includes(t.r)?'чёрный':'красный'}</span>`:'';
+     return `<button class="fz-seat ro-${t.r}${sel===i&&MODE==='seat'?' sel':''}${PU===i?' dead':''}" style="left:${x}%;top:${y}%" data-i="${i}" aria-label="Слот ${i+1}: ${E(t.n)}, ${rn[t.r]}">
+       <div class="fz-sav"><span style="position:absolute">${E(t.n[0])}</span>${p.av?`<img src="${E(p.av)}" alt="" referrerpolicy="no-referrer" style="position:relative" onerror="this.remove()">`:''}<span class="fz-num">${i+1}</span>${ck}</div>
+       <span class="fz-sn">${E(t.n)}</span><span class="fz-rt">${RI[t.r]} ${rn[t.r]}</span></button>`;}).join('');
+  const mx=Math.max(.15,...R.parts.map(x=>Math.abs(x.v)));const pp=v=>{const d=Math.round((Sg(Lg(B.red)+v)-B.red)*100);return d};
+  const top=R.parts.filter(x=>Math.round(pp(x.v))!==0).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).slice(0,6);
+  $('fzWhy').innerHTML=`<div class="fz-f"><span>Средний стол в протоколах DOVOD 2026, ${B.n} игр</span><span></span><span class="n">${Math.round(B.red*100)}%</span></div>`+
+    top.map(x=>{const d=pp(x.v),w=Math.min(50,Math.abs(x.v)/mx*50);return `<div class="fz-f"><span>${x.lab}</span><span class="v"><i style="${x.v>0?`left:50%;width:${w}%;background:var(--red)`:`right:50%;width:${w}%;background:var(--blk)`}"></i></span><span class="n ${d>0?'p':'m'}">${d>0?'+':''}${d}</span></div>`}).join('');
+  $('fzWhyNote').textContent='Плюс - в пользу красных, минус - в пользу чёрных, в процентных пунктах.';
+  editor();}
+function editor(){const tip=$('fzTip'),ed=$('fzEd');
+  if(MODE==='seat'){const t=T[sel];tip.innerHTML=`Слот <b>${sel+1}</b>: выберите карту и игрока. Нажмите на другое место за столом, чтобы перейти к нему.`;
+    ed.innerHTML=`<div class="fz-cards">${'CSMD'.split('').map(r=>`<button class="fz-rc ro-${r}" aria-pressed="${t.r===r}" data-r="${r}"><i>${RI[r]}</i><span>${RN[r]}</span></button>`).join('')}</div>
+     <div class="fz-pl">${P.slice().sort((a,b)=>a.nick.localeCompare(b.nick)).map(p=>{const at=T.findIndex(x=>x.n===p.nick);return `<button data-p="${E(p.nick)}" aria-pressed="${at===sel}" class="${at>=0&&at!==sel?'seated':''}">${av(p,'m')}<span class="t">${E(p.nick)}</span>${at>=0?`<small>${at+1}</small>`:''}</button>`}).join('')}</div>`;}
+  else if(MODE==='shot'){tip.innerHTML=PU==='miss'?'Отмечен <b>промах</b>. Нажмите на игрока, чтобы его убили в первую ночь.':PU!=null?`ПУ - <b>слот ${PU+1}, ${E(T[PU].n)}</b>. Нажмите на него ещё раз, чтобы отменить.`:'Нажмите на игрока за столом: его убьют в первую ночь.';
+    ed.innerHTML=`<div class="fz-acts" style="margin:0"><button class="fz-btn" data-miss="1" aria-pressed="${PU==='miss'}">Промах</button><button class="fz-btn" data-clr="1">Без отстрела</button></div>`;}
+  else{const sh=T.findIndex(t=>t.r==='S');tip.innerHTML=CH!=null?`Шериф (слот ${sh+1}) проверил <b>слот ${CH+1}</b>: ${'MD'.includes(T[CH].r)?'чёрный':'красный'}. Нажмите ещё раз, чтобы отменить.`:`Нажмите на игрока, которого шериф (слот ${sh+1}) проверит первым.`;
+    ed.innerHTML=`<div class="fz-acts" style="margin:0"><button class="fz-btn" data-clr="1">Без проверки</button></div>`;}}
+$('fzTable').addEventListener('click',e=>{const s=e.target.closest('.fz-seat');if(!s)return;const i=+s.dataset.i;
+  if(MODE==='seat')sel=i;else if(MODE==='shot')PU=PU===i?null:i;else{if(T[i].r!=='S')CH=CH===i?null:i;}table();});
+$('fzEd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.r){const r=b.dataset.r,old=T[sel].r;if(r!==old){const h=T.map((t,i)=>i).filter(i=>i!==sel&&T[i].r===r);if(h.length>=MAX[r])T[h[0]].r=old;T[sel].r=r;if(CH!=null&&T[CH].r==='S')CH=null;}}
+  if(b.dataset.p){const n=b.dataset.p,at=T.findIndex(t=>t.n===n);if(at>=0&&at!==sel){const x=T[sel].n;T[sel].n=n;T[at].n=x;}else if(at<0)T[sel].n=n;}
+  if(b.dataset.miss)PU='miss';if(b.dataset.clr){if(MODE==='shot')PU=null;else CH=null;}table();});
+$('fzMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;MODE=b.dataset.m;[...$('fzMode').children].forEach(x=>x.setAttribute('aria-pressed',x===b));table();});
+$('fzRnd').onclick=()=>{deal(sh(P.map(p=>p.nick)).slice(0,10),sh(['D','M','M','S','C','C','C','C','C','C']));table();};
+$('fzStrong').onclick=()=>{strong();table();};
+$('fzMix').onclick=()=>{const r=sh(T.map(t=>t.r));T.forEach((t,i)=>t.r=r[i]);PU=null;CH=null;table();};
+deal(P.slice().sort((a,b)=>b.mmr-a.mmr).slice(0,10).map(p=>p.nick),['C','C','M','C','S','C','D','C','M','C']);table();
+
+/* 4 прогноз */
 let pod=[];try{pod=JSON.parse(localStorage.getItem('fs962_podium')||'[]')}catch(e){}
-function peRender(){document.getElementById('pe').innerHTML=P.slice().sort((a,b)=>a.nick.localeCompare(b.nick)).map(p=>{const i=pod.indexOf(p.nick);return `<button ${i>=0?`data-pl="${['1','2','3'][i]}"`:''} data-n="${esc(p.nick)}">${esc(p.nick)}</button>`}).join('');}
-document.getElementById('pe').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.n;
-  if(pod.includes(n))pod=pod.filter(x=>x!==n);else if(pod.length<3)pod.push(n);try{localStorage.setItem('fs962_podium',JSON.stringify(pod))}catch(e){}peRender();});
-peRender();
-})();}catch(e){console.error('[fc2]',e);root.innerHTML='<div class="note">Не удалось показать финалистов: '+e.message+'</div>';}}
-const FC2_HTML="<div class=\"wrap\">\n\n\n\n<div class=\"seeds\" id=\"seeds\"></div>\n\n<div class=\"bar\">\n  <div><h2>Финалисты</h2><div class=\"sub\" id=\"sortNote\">По MMR на 15 декабря. Внизу карточки - процент побед за мирного, шерифа, мафию и дона за 12 месяцев.</div></div>\n  <div class=\"chs2\" id=\"chips\" role=\"group\" aria-label=\"Сортировка\">\n    <button class=\"ch2 a2\" data-k=\"mmr\">MMR</button>\n    <button class=\"ch2\" data-k=\"C\">Мирный</button>\n    <button class=\"ch2\" data-k=\"S\">Шериф</button>\n    <button class=\"ch2\" data-k=\"M\">Мафия</button>\n    <button class=\"ch2\" data-k=\"D\">Дон</button>\n    <button class=\"ch2\" data-k=\"form\">Форма 2026</button>\n  </div>\n</div>\n<div class=\"wall deal\" id=\"wall\"></div>\n\n<div class=\"bar\"><div><h2>Собери стол</h2><div class=\"sub\">Рассадите десять финалистов, раздайте карты и сыграйте первую ночь. Посчитаем шансы красных и чёрных. Это модель по статистике, а не прогноз на финал.</div></div>\n  <div class=\"chs2\"><button class=\"ch2\" id=\"bRnd\">Случайный стол</button><button class=\"ch2\" id=\"bStrong\">Сильнейшая мафия</button><button class=\"ch2\" id=\"bWeak\">Перемешать карты</button></div></div>\n<div class=\"sim\">\n  <div class=\"tb2\">\n    <svg viewBox=\"0 0 460 330\" id=\"oval\" aria-hidden=\"true\"></svg>\n    <div class=\"odds\"><div class=\"ob\"><s id=\"oRed\"></s></div>\n      <div class=\"ol\"><span class=\"r2\"><b id=\"pRed\">-</b> красные</span><span class=\"k2\"><b id=\"pBlk\">-</b> чёрные</span></div></div>\n    <ol class=\"why\" id=\"why\"></ol>\n  </div>\n  <div class=\"ctl\">\n    <div class=\"step\"><h4>1. Рассадка и карты</h4><div class=\"sub\">Нажмите на слот, затем выберите игрока и карту. На столе всегда 1 дон, 2 мафии, 1 шериф и 6 мирных: если карта уже занята, она поменяется местами с другим слотом.</div>\n      <div class=\"slots\" id=\"slots\"></div>\n      <div class=\"ed\" id=\"ed\"></div></div>\n    <div class=\"step\"><h4>2. Первая ночь: отстрел</h4><div class=\"nums\" id=\"nPU\"></div></div>\n    <div class=\"step\"><h4>3. Первая проверка шерифа</h4><div class=\"nums\" id=\"nCh\"></div><div class=\"sub\" id=\"chNote\"></div></div>\n  </div>\n</div>\n\n<div class=\"bar\"><div><h2>Прогноз на топ-3</h2><div class=\"sub\">Нажмите трёх игроков по порядку: 1, 2 и 3 место. Прогноз сохранится на этом устройстве, после финала сравним.</div></div></div>\n<div class=\"pe\" id=\"pe\"></div>\n<div class=\"foot\">Источники: MMR - mafiastats.com (15.12.2026); проценты побед в ролях - markery.online, 12 месяцев; сезон 2026 - баллы mafgame; место в гонке - модель DOVOD. Зелёное число - выше среднего по всем игрокам в этой роли, красное - ниже. Мало игр в роли (до 20) - число серое.</div>\n</div>\n\n";
+function podR(){$('fzPodi').innerHTML=[0,1,2].map(i=>{const n=pod[i],p=n&&byN(n);return `<div class="fz-slot${p?' f':''}"><b>${i+1}</b>${p?av(p,'m')+E(p.nick):'<span>не выбран</span>'}</div>`}).join('');
+  $('fzPick').innerHTML=P.slice().sort((a,b)=>a.nick.localeCompare(b.nick)).map(p=>{const i=pod.indexOf(p.nick);return `<button data-n="${E(p.nick)}" aria-pressed="${i>=0}">${av(p,'m')}<span class="t">${E(p.nick)}</span>${i>=0?`<small>${i+1}</small>`:''}</button>`}).join('');
+  try{localStorage.setItem('fs962_podium',JSON.stringify(pod))}catch(e){}}
+$('fzPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.n;if(pod.includes(n))pod=pod.filter(x=>x!==n);else if(pod.length<3)pod.push(n);podR();});
+$('fzPodClear').onclick=()=>{pod=[];podR();};
+podR();
+})();
+}catch(e){console.error('[fz]',e);root.innerHTML='<div class="note">Не удалось показать финалистов: '+e.message+'</div>';}}
+const FZ_HTML="\n<div id=\"fz\">\n  <div class=\"fz-sec\">\n    <div class=\"fz-from\" id=\"fzFrom\"></div>\n    <div class=\"fz-h\">\n      <div><h2>Финалисты</h2><p id=\"fzNote\">По MMR на 15 декабря. Под ником этап, после которого игрок в финале. Ниже проценты побед за каждую карту за 12 месяцев, белая черта - средний процент по всем игрокам.</p></div>\n      <div class=\"fz-seg\" id=\"fzSort\" role=\"group\" aria-label=\"Сортировка\">\n        <button aria-pressed=\"true\" data-k=\"mmr\">MMR</button><button aria-pressed=\"false\" data-k=\"C\">Мирный</button><button aria-pressed=\"false\" data-k=\"S\">Шериф</button><button aria-pressed=\"false\" data-k=\"M\">Мафия</button><button aria-pressed=\"false\" data-k=\"D\">Дон</button><button aria-pressed=\"false\" data-k=\"form\">Форма</button>\n      </div>\n    </div>\n    <div class=\"fz-grid\" id=\"fzGrid\"></div>\n  </div>\n\n  <div class=\"fz-sec\">\n    <div class=\"fz-h\"><div><h2>Собери стол</h2><p>Рассадите десять финалистов, раздайте карты и сыграйте первую ночь. В центре стола - шансы красных и чёрных по статистике. Это модель для интереса, а не прогноз на финал.</p></div></div>\n    <div class=\"fz-sim\">\n      <div class=\"fz-box\">\n        <div class=\"fz-table\" id=\"fzTable\"></div>\n      </div>\n      <div class=\"fz-box\">\n        <div class=\"fz-modes\">\n          <div class=\"fz-seg\" id=\"fzMode\" role=\"group\" aria-label=\"Что делаем\">\n            <button aria-pressed=\"true\" data-m=\"seat\">Рассадка</button><button aria-pressed=\"false\" data-m=\"shot\">Отстрел</button><button aria-pressed=\"false\" data-m=\"check\">Проверка</button>\n          </div>\n        </div>\n        <div class=\"fz-tip\" id=\"fzTip\"></div>\n        <div id=\"fzEd\"></div>\n        <div class=\"fz-acts\"><button class=\"fz-btn\" id=\"fzRnd\">Случайный стол</button><button class=\"fz-btn\" id=\"fzStrong\">Сильнейшая мафия</button><button class=\"fz-btn\" id=\"fzMix\">Перемешать карты</button></div>\n        <div class=\"fz-why\"><h4>Из чего складываются шансы</h4><div id=\"fzWhy\"></div><div class=\"fz-note\" id=\"fzWhyNote\"></div></div>\n      </div>\n    </div>\n  </div>\n\n  <div class=\"fz-sec\">\n    <div class=\"fz-h\"><div><h2>Прогноз на топ-3</h2><p>Нажмите трёх игроков по порядку. Прогноз сохранится на этом устройстве, после финала сравним.</p></div><button class=\"fz-btn\" id=\"fzPodClear\">Сбросить</button></div>\n    <div class=\"fz-podi\" id=\"fzPodi\"></div>\n    <div class=\"fz-pl\" id=\"fzPick\" style=\"grid-template-columns:repeat(auto-fill,minmax(150px,1fr))\"></div>\n  </div>\n\n  <div class=\"fz-src\">MMR - mafiastats.com (15.12.2026). Проценты побед по картам и игры в роли ПУ - markery.online за 12 месяцев. Сезон 2026 - баллы mafgame. Шансы стола - протоколы DOVOD 2026 и статистика игроков; влияние первой проверки шерифа оценочное: в протоколах проверок нет.</div>\n</div>\n";
 </script>
 </body>
 </html>
