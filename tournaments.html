@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- DOVOD · tournaments.html · v6.0 · 2026-11-13 · дизайн-ревью: короткая плашка (дата·город·звёзды, сила состава, игроки/MMR/приз, кто едет, одна главная кнопка), без легенды звёзд и крупного блока звёзд, без ELO/A-B-C/организатора на плашке; архив строкой короче; шапка на телефоне компактнее · v5.0 · 2026-11-12 · значок «сила состава» (столбики + слово, assets/strength.js) · v4.9 · 2026-11-12 · подсказка силы: очки L3/S2/A1 и C+ · v4.8 · 2026-11-12 · сила турнира одним словом (strength: мягкий / ниже среднего / средний / выше среднего / экстремальный) · v4.7 · 2026-11-12 · «Кто едет» — 10 маленьких аватаров без ников и цифр (обводка = тир) · v4.6 · 2026-11-12 · топ-5 кружками с никами + «A/B/C и выше» цифрами (mmrTop, mmrTiers) · v4.5 · 2026-11-12 · полоса тиров MMR (убрана) · v4.4 · 2026-11-12 · MMR первым, ELO правее и справочно · v4.3 · 2026-11-06 · фирменная обложка кодом (assets/posters.js, поле poster) — Black Circle · v4.2 · 2026-11-06 · ср. MMR рядом со ср. ELO (анонсы и архив) · v4.1 · 2026-10-26 · звёзды крупно (вес турнира в рейтинге) + легенда без оценок уровней; архив: звёзды, игроки, ср. ELO, топ-3 и MVP · v4.0 · переезд в новый стиль DOVOD (как страницы турниров t692/t645): неон, Unbounded + JetBrains Mono + Inter, хлебные крошки сверху.
+<!-- DOVOD · tournaments.html · v7.0 · 2026-12-16 · архив по месяцам (свежие 2 раскрыты), поиск по турниру/городу/игроку, фильтр по звёздам; строка = дата · турнир · звёзды · победитель; без кнопки «Состав», если есть страница турнира · v6.0 · 2026-11-13 · дизайн-ревью: короткая плашка (дата·город·звёзды, сила состава, игроки/MMR/приз, кто едет, одна главная кнопка), без легенды звёзд и крупного блока звёзд, без ELO/A-B-C/организатора на плашке; архив строкой короче; шапка на телефоне компактнее · v5.0 · 2026-11-12 · значок «сила состава» (столбики + слово, assets/strength.js) · v4.9 · 2026-11-12 · подсказка силы: очки L3/S2/A1 и C+ · v4.8 · 2026-11-12 · сила турнира одним словом (strength: мягкий / ниже среднего / средний / выше среднего / экстремальный) · v4.7 · 2026-11-12 · «Кто едет» — 10 маленьких аватаров без ников и цифр (обводка = тир) · v4.6 · 2026-11-12 · топ-5 кружками с никами + «A/B/C и выше» цифрами (mmrTop, mmrTiers) · v4.5 · 2026-11-12 · полоса тиров MMR (убрана) · v4.4 · 2026-11-12 · MMR первым, ELO правее и справочно · v4.3 · 2026-11-06 · фирменная обложка кодом (assets/posters.js, поле poster) — Black Circle · v4.2 · 2026-11-06 · ср. MMR рядом со ср. ELO (анонсы и архив) · v4.1 · 2026-10-26 · звёзды крупно (вес турнира в рейтинге) + легенда без оценок уровней; архив: звёзды, игроки, ср. ELO, топ-3 и MVP · v4.0 · переезд в новый стиль DOVOD (как страницы турниров t692/t645): неон, Unbounded + JetBrains Mono + Inter, хлебные крошки сверху.
      Все актуальные турниры — одной карточкой DOVOD: постер (картинка турнира, если есть, иначе CSS-постер), акцент — цвет турнира (t.accent), кнопки «страница / смотровая / участники / mafgame».
      Ссылка карточки — на собственную страницу турнира (t.page), иначе — на участников. Архив — строками в том же стиле. Старая версия v3.2 — в _Архив проекта. -->
 <meta charset="utf-8">
@@ -135,6 +135,40 @@
   .ar .ax .aml{font-size:12.5px;color:#aab2c0}
   .foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line2);font-size:12px;color:var(--dim);line-height:1.8}
   .foot a{color:var(--mut)}.foot b{color:var(--mut)}
+  /* архив v7.0 · 16.12.2026: месяцы, поиск, строка = дата · турнир · звёзды · победитель */
+  .afl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+  .afl input{flex:1 1 240px;min-height:44px;padding:0 14px;border:1px solid var(--line2);background:rgba(11,13,20,.8);color:var(--ink);font:500 15px/1 'Inter';border-radius:10px}
+  .afl input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+  .aseg{display:flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+  .aseg button{min-height:44px;padding:0 14px;background:none;border:0;color:#aab2c0;font:700 13px/1 'Inter';cursor:pointer}
+  .aseg button+button{border-left:1px solid var(--line2)}
+  .aseg button.on{background:rgba(255,255,255,.09);color:var(--ink)}
+  .aseg button:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+  .am2{margin:0 0 8px}
+  .am2>summary{list-style:none;display:flex;align-items:baseline;gap:10px;padding:12px 2px 8px;cursor:pointer;border-bottom:1px solid var(--line2)}
+  .am2>summary::-webkit-details-marker{display:none}
+  .am2>summary::before{content:'›';display:inline-block;width:12px;color:var(--dim);font:700 16px/1 'Inter';transition:transform .15s}
+  .am2[open]>summary::before{transform:rotate(90deg)}
+  .am2 .m-n{font:800 16px/1.2 'Inter';color:var(--ink);text-transform:capitalize}
+  .am2 .m-c{font:500 13px/1 'Inter';color:var(--dim)}
+  .m-l{display:flex;flex-direction:column}
+  .ar2{--acc:var(--cyan);display:grid;grid-template-columns:96px minmax(0,1fr) 84px minmax(0,220px) 16px;gap:14px;align-items:center;padding:12px 10px 12px 12px;border-bottom:1px solid rgba(255,255,255,.06);border-left:3px solid color-mix(in srgb,var(--acc) 65%,transparent);text-decoration:none;color:inherit}
+  .ar2:hover{background:rgba(255,255,255,.04)}
+  .ar2:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+  .a-d{font:600 13px/1.3 'Inter';color:#aab2c0;white-space:nowrap}
+  .a-n b{display:block;font:700 15px/1.3 'Inter';color:var(--ink)}
+  .a-n small,.a-w small{display:block;font:500 12.5px/1.4 'Inter';color:#8f98a8;margin-top:2px}
+  .a-s{color:var(--yel);font-size:12px;letter-spacing:1px;white-space:nowrap}
+  .a-w{font:700 14px/1.3 'Inter';color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .a-w .cup{margin-right:6px}
+  .ahit{display:block;margin-top:3px;font:600 12px/1.3 'Inter';color:var(--cyan)}
+  .a-go{font:700 20px/1 'Inter';color:var(--dim)}
+  .aemp{padding:24px 4px;color:#aab2c0;font:500 14px/1.5 'Inter'}
+  @media (max-width:640px){
+    .ar2{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n go" "w go" "d go";gap:3px 10px;padding:12px 6px 12px 12px}
+    .a-n{grid-area:n}.a-w{grid-area:w;font-size:13.5px}.a-go{grid-area:go;align-self:center}
+    .a-d{grid-area:d;font-size:12.5px;color:#8f98a8}.a-s{display:none}.a-n small{display:inline}
+  }
   @media (max-width:820px){.grid{grid-template-columns:1fr}.tc.big{flex-direction:column}.tc.big .vis{flex:none;aspect-ratio:16/9;min-height:0;border-right:0;border-bottom:1px solid var(--line2)}}
   @media (max-width:520px){.ar{grid-template-columns:1fr auto;gap:6px 12px}.ar .ad{grid-column:1/-1}.tc .nm{font-size:17px}.hero{align-items:flex-start;margin-bottom:6px}
     .wrap{padding-top:18px}.sub{display:none}.hlinks{display:none}.kick{display:none}h1{font-size:34px}.secttl{margin:22px 0 12px}}
@@ -208,12 +242,39 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   <div class="secttl">Ближайшие <small id="nact"></small></div>
   <div class="grid" id="actual"></div>
   <div class="secttl">Архив <small id="narc"></small></div>
+  <div class="afl"><input id="aq" type="search" placeholder="Турнир, город или игрок" aria-label="Поиск по архиву" autocomplete="off">
+    <div class="aseg" role="group" aria-label="Звёзды"><button class="on" data-s="0">Все</button><button data-s="4">★ 4-5</button><button data-s="1">★ 1-3</button></div></div>
   <div class="arc" id="archive"></div>
   <div class="foot">
     <b>DOVOD</b> — некоммерческий проект, делается для игроков и по любви к игре · автор — господин DOVOD, <a href="https://t.me/SivValerii" target="_blank" rel="noopener">@SivValerii</a><br>
     рейтинг игроков обновлён <b id="ratedate">—</b> · ELO, места и ранги — <a href="https://markery.online" target="_blank" rel="noopener">markery.online</a> · турниры, составы и протоколы — <a href="https://mafgame.org" target="_blank" rel="noopener">mafgame.org</a>
   </div>
 </div>
+<script>/* архив турниров · v7.0 · 2026-12-16 */
+const MON=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+let aQ='',aS=0;
+function shortDate(t){return esc(String(t.dates||'').replace(/\s*\d{4}\s*$/,'').replace(/\s*[-–—]\s*/g,'-'));}
+function plural(n){return n%10===1&&n%100!==11?'турнир':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'турнира':'турниров';}
+function arcRow(t,q){const [a1]=accOf(t);const top=t.top3||(t.champion?[t.champion]:[]);const st=+t.stars||0;
+  let hit='';if(q){const k=top.findIndex(n=>String(n).toLowerCase().includes(q));if(k>0)hit=`<span class="ahit">${esc(top[k])} - ${k+1} место</span>`;else if(k<0&&t.mvp&&String(t.mvp).toLowerCase().includes(q))hit=`<span class="ahit">${esc(t.mvp)} - MVP</span>`;}
+  return `<a class="ar2" style="--acc:${a1}" href="${t.page||('tournament.html?t='+t.id)}">
+    <span class="a-d">${shortDate(t)}</span>
+    <span class="a-n"><b>${esc(t.name)}</b><small>${esc(t.city||'')} · ${t.players} игроков</small></span>
+    <span class="a-s" aria-label="${st} звёзд">${st?'★'.repeat(st):''}</span>
+    <span class="a-w">${top[0]?`<span class="cup">🥇</span>${esc(top[0])}`:'<small>итоги на mafgame</small>'}${t.mvp&&t.mvp!==top[0]?`<small>MVP ${esc(t.mvp)}</small>`:''}${hit}</span>
+    <span class="a-go" aria-hidden="true">›</span></a>`;}
+function renderArc(){const arc=window.__ARC||[];const q=aQ.trim().toLowerCase();
+  const list=arc.filter(t=>{const st=+t.stars||0;if(aS===4&&st<4)return false;if(aS===1&&st>3)return false;
+    if(!q)return true;return [t.name,t.city,t.champion,t.mvp].concat(t.top3||[]).some(x=>String(x||'').toLowerCase().includes(q));});
+  const by={};list.forEach(t=>{const k=String(t.start||'').slice(0,7);(by[k]=by[k]||[]).push(t);});
+  const keys=Object.keys(by).sort().reverse();const f=q||aS;
+  document.getElementById('narc').textContent=(f?list.length+' из '+arc.length:arc.length)+' '+plural(arc.length);
+  document.getElementById('archive').innerHTML=keys.map((k,i)=>{const [y,m]=k.split('-');const g=by[k];
+    return `<details class="am2"${f||i<2?' open':''}><summary><span class="m-n">${MON[+m-1]} ${y}</span><span class="m-c">${g.length} ${plural(g.length)}</span></summary>
+      <div class="m-l">${g.map(t=>arcRow(t,q)).join('')}</div></details>`;}).join('')||'<div class="aemp">Ничего не нашлось. Попробуйте ник игрока, город или часть названия.</div>';}
+document.getElementById('aq').addEventListener('input',e=>{aQ=e.target.value;renderArc();});
+document.querySelectorAll('.aseg button').forEach(b=>b.addEventListener('click',()=>{aS=+b.dataset.s;document.querySelectorAll('.aseg button').forEach(x=>x.classList.toggle('on',x===b));renderArc();}));
+</script>
 <script src="data/strength.js"></script><!-- 26.11.2026: запасной источник силы состава для карточек -->
 <script src="assets/strength.js?v=6"></script>
 <script src="data/tournaments.js"></script>
@@ -258,7 +319,7 @@ function card(t,big){
     <a class="nm" href="${mainHref(t)}">${esc(t.name)}</a>
     <div class="fx">${strChip(t)}<span class="chip"><b>${t.players}</b> игроков</span>${t.mmrAvg!=null?`<span class="chip" title="средний MMR mafiastats.com по ${t.mmrN} игрокам">ср. MMR <b>${t.mmrAvg}</b></span>`:''}${t.prize?`<span class="chip">приз <b>${esc(t.prize)}</b></span>`:''}</div>
     ${t.status!=='finished'?whoBlock(t):''}
-    <div class="btns"><a class="btn pri" href="${mainHref(t)}">Открыть турнир</a>${watchNow?`<a class="btn w" href="${t.watch}">▶ Смотровая</a>`:''}<a class="btn g" href="participants.html?t=${t.id}">Состав</a><a class="btn mg" href="${esc(t.mafgame||'https://mafgame.org/tournaments/'+t.id+'/view')}" target="_blank" rel="noopener" title="${canReg?'mafgame: записаться, выписаться, проверить заявку':'страница турнира на mafgame'}"><img src="assets/mafgame-logo.svg" alt="" width="15" height="15">${canReg?'Запись':'mafgame'} ↗</a></div>
+    <div class="btns"><a class="btn pri" href="${mainHref(t)}">Открыть турнир</a>${watchNow?`<a class="btn w" href="${t.watch}">▶ Смотровая</a>`:''}${t.page?'':`<a class="btn g" href="participants.html?t=${t.id}">Состав</a>`}<a class="btn mg" href="${esc(t.mafgame||'https://mafgame.org/tournaments/'+t.id+'/view')}" target="_blank" rel="noopener" title="${canReg?'mafgame: записаться, выписаться, проверить заявку':'страница турнира на mafgame'}"><img src="assets/mafgame-logo.svg" alt="" width="15" height="15">${canReg?'Запись':'mafgame'} ↗</a></div>
   </div></div>`;
 }
 (d=>{
@@ -269,17 +330,8 @@ function card(t,big){
   document.getElementById('nact').textContent=act.length?act.length+' '+(act.length===1?'турнир':act.length<5?'турнира':'турниров'):'';
   document.getElementById('narc').textContent=arc.length+' турниров';
   document.getElementById('actual').innerHTML=act.map((t,i)=>card(t,i===0)).join('')||'<div class="stl">Сейчас активных турниров нет.</div>';
-  document.getElementById('archive').innerHTML=arc.map(t=>{const [a1]=accOf(t);const top=t.top3||(t.champion?[t.champion]:[]);
-      const pod=top.length?`<div class="pod">${t.paired?'🏆 <b class="g1">'+esc(top[0])+'</b>':top.map((n,i)=>`${['🥇','🥈','🥉'][i]} <b class="${i?'':'g1'}">${esc(n)}</b>`).join(' · ')}${t.mvp?` <span class="mvp">MVP</span> <b>${esc(t.mvp)}</b>`:''}</div>`:'';
-      const elo=t.eloAvg!=null?`<span class="chip elo" title="средний ELO markery.online на момент турнира">ср. ELO <b>${t.eloAvg}</b></span>`:`<span class="chip" title="снимка ELO на момент турнира нет">ELO <b>—</b></span>`;
-      const mmr=t.mmrAvg!=null?`<span class="chip elo" title="средний MMR mafiastats.com (снимок 03.11.2026)">ср. MMR <b>${t.mmrAvg}</b></span>`:'';
-      const fmt=String(t.statusLabel||'').replace(/^Завершён\s*·\s*/,'').replace(/\s*·\s*чемпион.*$/,'').replace(/^\d+\s*игроков\s*·\s*/,'');
-      return `<a class="ar st${t.stars||0}" style="--acc:${a1}" href="${t.page||('tournament.html?t='+t.id)}">
-      <div class="ad">${esc(t.dates)}<br>${esc(t.city)}</div>
-      <div><div class="an">${esc(t.name)}</div>
-        <div class="ax">${t.stars?`<span class="ms">${'★'.repeat(t.stars)}</span>`:''}${window.DVS&&(t.strength||DVS.byId(t.id))?DVS.html(t.strength||DVS.byId(t.id),true):''}<span class="aml">${t.players} игроков${t.mmrAvg!=null?' · MMR '+t.mmrAvg:''}</span></div>
-        ${pod}${fmt?`<div class="am">${esc(fmt)}</div>`:''}</div>
-      <span class="ago">→</span></a>`;}).join('');
+  /* архив v7.0: месяцы, свёрнутые старые, поиск и фильтр по звёздам */
+  window.__ARC=arc;renderArc();
 })(window.TOURNAMENTS_DB);
 </script>
 <script src="data/meta.js"></script>

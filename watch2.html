@@ -8,6 +8,7 @@
   Оглавление: 1) стили  2) расчёты (core)  3) общие блоки (ui)  4) логика страницы
   Режимы: «Эфир», «Все столы» (большой + остальные / сетка; телефон боком - на весь экран), «Турнир».
   Вкладки: Таблица · Столы · Дальше · Мои. Сила стола - метод и названия сайта (спокойный · мягкий · ровный · сильный · элитный).
+  v1.8 (16.12): «←» ведёт на страницу турнира (из Live-центра - обратно в Live-центр); убрана ссылка «Прежняя смотровая» из подвала.
   v1.7 (15.11): в таблице колонка «игр» - сколько игр пошло в зачёт; у кого меньше, чем у лидеров по числу игр, - оранжевым.
   v1.6 (15.11): компьютер - «◧ скрыть таблицы» (эфиры на всю ширину), эфиры вписываются в высоту окна; номера игр переносятся в строки (раньше 11+ были недоступны); места за столом подряд - 1-5 слева, 6-10 справа.
   v1.5 (14.11): «Мои» с телефона - поиск с подсказками-кнопками (вместо datalist), ✕ у каждого игрока.
@@ -548,7 +549,9 @@ document.addEventListener('change',e=>{if(S&&e.target.id==='auto'){S.auto=e.targ
   document.documentElement.style.setProperty('--acc',t.accent||'#ffce00');document.title=t.short+' · смотровая · DOVOD';
   if(!qs.get('tb'))followMain();
   const old=(DB.find(x=>String(x.id)===ID)||{}).watch;
-  $('foot').innerHTML=`${esc(t.name)} · протоколы mafgame.org, обновляются сами раз в 20 секунд · MMR - mafiastats.com · эфиры - YouTube организаторов.${t.page?` <a href="${esc(t.page)}" style="color:var(--ac)">Страница турнира</a>.`:''}${old?` <a href="${esc(old)}?old=1" style="color:var(--mu);text-decoration:underline">Прежняя смотровая</a>.`:''}`;
+  $('foot').innerHTML=`${esc(t.name)} · протоколы mafgame.org, обновляются сами раз в 20 секунд · MMR - mafiastats.com · эфиры - YouTube организаторов.${t.page?` <a href="${esc(t.page)}" style="color:var(--ac)">Страница турнира</a>.`:''}`;
+  /* 16.12: «←» ведёт туда, откуда пришли: из Live-центра - в Live-центр, иначе на страницу турнира */
+  {const bk=document.querySelector('.bar .bk');if(bk&&t.page&&!/live\.html/.test(document.referrer||'')){bk.href=t.page;bk.title='Страница турнира';bk.setAttribute('aria-label','Страница турнира');}}
   renderAll();
   if(t._cached)refreshT(ID).then(ch=>{stamp();if(ch){const c2=curGame(t);S.vg=c2;S.g=c2;followMain();renderAll();}});
   poll([ID],ch=>{if(ch){const c2=curGame(t);if(S.vg<c2&&S.g===S.vg){S.vg=c2;S.g=c2;}followMain();renderAll();}else renderBar();});

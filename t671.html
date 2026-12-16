@@ -869,22 +869,9 @@ function plW(n,a,b,c){const m=Math.abs(n)%100,m1=m%10;if(m>10&&m<20)return c;if(
 function players_w(n){return n+' '+plW(n,'игрок','игрока','игроков');}
 
 const NAV=[
-  {group:'Обзор',ic:'◈',items:[{id:'overview',ic:'◆',lab:'Информация'},{id:'streams',ic:'▶',lab:'Трансляции'},{id:'schedule',ic:'◷',lab:'Расписание'},{id:'forecast',ic:'%',lab:'Прогноз · шансы',perm:1}]},
-  {group:'Игроки',ic:'♟',items:[
-    {id:'my',ic:'♟',lab:'Страница игрока'},
-    {id:'roster',ic:'≡',lab:'Состав · MMR / ELO'},
-    {id:'together',ic:'⇄',lab:'Пересечения'}]},
-  {group:'Рассадка',ic:'▦',items:[
-    {id:'seating',ic:'▦',lab:'По играм'},
-    {id:'strength',ic:'◍',lab:'По силе столов'},
-    {id:'luck',ic:'⚄',lab:'По силе соперников'}]},
-  {group:'Результаты',ic:'⚑',items:[
-    {id:'stages',ic:'⚑',lab:'Сводная таблица'},
-    {id:'games',ic:'▶',lab:'Игры с результатами'}]},
-  {group:'Ещё',ic:'✦',items:[
-    {id:'roles',ic:'✦',lab:'Статистика по ролям'},
-    {id:'appeals',ic:'⚐',lab:'Апелляции',locked:1,perm:1,lockTag:'скоро'},
-    {id:'judges',ic:'🔒',lab:'Судейский раздел'}]},
+  {group:"Обзор",ic:"◈",items:[{id:"overview",ic:"◆",lab:"Информация"},{id:"streams",ic:"▶",lab:"Трансляции"},{id:"schedule",ic:"◷",lab:"Расписание"},{id:"forecast",ic:"%",lab:"Прогноз · шансы",perm:1}]},
+  {group:"Игроки",ic:"♟",items:[{id:"my",ic:"♟",lab:"Страница игрока"},{id:"roster",ic:"≡",lab:"Состав · MMR / ELO"},{id:"together",ic:"⇄",lab:"Пересечения"}]},
+  {group:"Игры",ic:"⚑",items:[{id:"seating",ic:"▦",lab:"Рассадка"},{id:"stages",ic:"⚑",lab:"Турнирная таблица"},{id:"games",ic:"▶",lab:"Протоколы игр"},{id:"roles",ic:"✦",lab:"Статистика по ролям"},{id:"judges",ic:"🔒",lab:"Судейский раздел"}]}
 ];
 const SECTIONS=[]; NAV.forEach(g=>g.items.forEach(it=>SECTIONS.push(it)));
 
@@ -982,8 +969,8 @@ function renderTop(){
     <div class="info"><div class="kick"><i></i>${CFG.kick}</div><h1>${CFG.h1}</h1>
       <div class="meta">${CFG.dates} · ${CFG.place} · ${D.players.length} игроков · ${CFG.tables} стола</div>
       <div class="chips">
-        ${window.DVS?DVS.html(DVS.byId(CFG.id)):''}<span class="chip">Формат <b>${CFG.fmt}</b></span>
-        ${mmrAvg!=null?`<span class="chip">Ср. MMR <b>${mmrAvg}</b> · mafiastats</span>`:''}<span class="chip" style="opacity:.75">Ср. ELO <b>${eloAvg!=null?eloAvg:'—'}</b> · markery</span>
+        ${window.DVS?DVS.html(DVS.byId(CFG.id)):''}
+        
         <span class="chip ${started&&!t.closed?'live':''}">${t.closed?'завершён · '+t.games_total+' игр':started?'● идёт · игра '+(D.gp||t.games_played)+'/'+t.games_total:CFG.startLab}</span>
       </div>${started?'':'<div class="cdown" id="cdown"></div>'}</div>`;
   if(!started)tick();
@@ -1028,7 +1015,7 @@ const RENDER={
       <div class="stat"><div class="k">Формат</div><div class="v">${CFG.fmt}<small> игр</small></div></div>
       <div class="stat"><div class="k">Игроков</div><div class="v">${D.players.length}<small> · все играют</small></div></div>
       <div class="stat"><div class="k">Столов</div><div class="v">${CFG.tables}<small> · ${CFG.tables*10} мест</small></div></div>
-      <div class="stat"><div class="k">Ср. ELO</div><div class="v">${eloAvg!=null?eloAvg:'—'}<small> markery</small></div></div>${mmrAvg!=null?`<div class="stat"><div class="k">Ср. MMR</div><div class="v">${mmrAvg}<small> mafiastats</small></div></div>`:''}
+      ${mmrAvg!=null?`<div class="stat"><div class="k">Ср. MMR</div><div class="v">${mmrAvg}<small> mafiastats</small></div></div>`:''}
       <div class="stat"><div class="k">Звёзд</div><div class="v">${CFG.stars||4}<small> ★ mafgame</small></div></div></div>`;
     const jcard=(j,lab)=>`<div class="judge">${j.avatar?`<img src="${esc(j.avatar)}" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:`<span class="jmono">${esc(mono(j.name))}</span>`}<div><div class="jn">${lab} · <b>${esc(j.name)}</b>${j.role?` <span class="jrole">${esc(j.role)}</span>`:''}</div>${j.tg?`<div class="jt"><a class="lnk" style="margin:0" href="https://t.me/${esc(j.tg.replace('@',''))}" target="_blank" rel="noopener">${esc(j.tg)}</a></div>`:''}</div></div>`;
     const jud=(!Object.keys(D.judges).length&&D.refs&&D.refs.length)?`<div class="panel"><h3>Судейская бригада</h3><div class="judges">`+D.refs.map(j=>jcard({name:j.name,avatar:j.avatar,role:j.main?'Главный судья':''},j.main?'ГС':'Судья')).join('')+`</div><div class="note" style="margin-top:8px">Кто судит какой стол — появится в протоколах mafgame в день турнира.</div></div>`:Object.keys(D.judges).length?`<div class="panel"><h3>Судейская бригада</h3><div class="judges">`+
@@ -1867,7 +1854,7 @@ function luckPanel(name){const L=D.LUCK&&D.LUCK[name];if(!L)return '';const v=lu
     <div class="luckhead"><span class="kb big ${v.k}">${v.t}</span><span class="jbig">${L.comp}<small> сильных соперников за ${L.n} игр · #${L.rank} из ${D.luckOrder.length} по тяжести пути</small></span></div>
     <div class="note" style="margin:6px 0 10px">${v.s}. Считаем всех соперников по тирам MMR: L — 3,5 очка, S — 3, A — 2, B — 1,5, C — 0,5. Квадратики — ваши игры: чем краснее, тем больше сильных за столом. Тап — кто за столом.</div>
     ${luckSquares(L,true)}
-    <div class="note" style="margin-top:8px"><span class="lnk" style="cursor:pointer" onclick="show('luck')">У кого самый тяжёлый путь →</span></div></div>`;}
+    </div>`;}
 function chooserPanel(){return `<div class="chooser"><div class="chs on"><span class="chk">вы здесь</span><b>Страница турнира</b><small>рассадка и сила столов · live-результаты · судьи</small></div><a class="chs" href="${CFG.watch}"><span class="chk">эфиры</span><b>Смотровая →</b><small>три стола в одном окне, «следить за игроком»</small></a></div>`;}
 function strengthTeaser(){if(!D.TS||!D.tblN)return '';
   const el=Object.values(D.TS).filter(x=>x.cat===1).sort((a,b)=>a.g-b.g);const hot=(el.length?el:Object.values(D.TS).sort((a,b)=>b.pts-a.pts||b.avg-a.avg)).slice(0,4);const cnt=[0,0,0,0,0,0];Object.values(D.TS).forEach(x=>cnt[x.cat]++);
@@ -2033,5 +2020,18 @@ let _toastT=null;
 function toast(html,ms){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}t.innerHTML=html;t.classList.add('on');clearTimeout(_toastT);_toastT=setTimeout(()=>t.classList.remove('on'),ms||2600);}
 </script>
 <script src="/assets/share.js?v=4" defer></script>
+<script>/* DOVOD · упрощение страницы турнира · v1.0 · 16.12.2026 (обзор без дублей и служебных блоков; демо - только ?demo) */
+(function(){try{
+  if(typeof secListPanel==='function')secListPanel=function(){return ''};
+  if(typeof strengthTeaser==='function')strengthTeaser=function(){return ''};
+  if(typeof pcNomPanel==='function'){var _pn=pcNomPanel;pcNomPanel=function(){return (typeof D!=='undefined'&&D.tour&&D.tour.closed)?'':_pn()};}
+  if(typeof luckPanel==='function')luckPanel=function(){return ''};
+  if(typeof myPanel==='function'){var _mp=myPanel;myPanel=function(){return (typeof D!=='undefined'&&D.tour&&D.tour.closed)?'':_mp()};}
+  if(typeof demoPanel==='function'){var _dp=demoPanel;demoPanel=function(){return /[?&]demo\b/.test(location.search)?_dp():''};}
+  /* «←» в шапке на телефоне: из раздела - на обзор турнира, с обзора - ко всем турнирам */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.mback');if(!a||typeof NAV==='undefined'||typeof show!=='function')return;
+    var home=NAV[0].items[0].id,cur=(location.hash||'').replace('#','');if(cur&&cur!==home){e.preventDefault();show(home);window.scrollTo(0,0);}},true);
+}catch(e){console.warn('[simplify]',e)}})();
+</script>
 </body>
 </html>

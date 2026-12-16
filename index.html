@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<!-- DOVOD · index.html · v10.13 · 2026-12-16 · плитки без номеров 01-06, «Гонка» обычной плиткой (сетка 2×3 без дыр), до старта главная кнопка карточки - «Открыть турнир», смотровая вторая -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DOVOD — доводы спортивной мафии</title>
@@ -270,7 +271,7 @@ body{
   </header>
 
   <section class="gridsec">
-    <div class="ghead"><span>Разделы</span><s></s><span>05</span></div>
+    <div class="ghead"><span>Разделы</span><s></s></div>
 
     <div class="tiles">
 
@@ -280,20 +281,18 @@ body{
 
 
       <a class="tile" href="tournaments.html" style="--c:var(--cy)">
-        <span class="tnum">01</span>
         <div>
           <div class="tkick"><i></i>DOVOD</div>
           <h2 class="ttl">Турниры</h2>
-          <p class="tdesc">Прошедшие с полными результатами и предстоящие со сбором: составы, рассадка, роли, лучший ход, дополнительные баллы — по каждой игре.</p>
+          <p class="tdesc">Ближайшие и прошедшие турниры: состав, рассадка, эфиры, таблица и итоги по каждой игре.</p>
         </div>
         <div class="tfoot">
-          <div class="tstat"><b>Актуальные</b> · архив сезона · карточки игроков</div>
+          <div class="tstat"><b>Ближайшие</b> · архив по месяцам</div>
           <span class="tgo">Открыть <svg viewBox="0 0 16 10" fill="none"><path d="M0 5h13M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span>
         </div>
       </a>
 
       <a class="tile" href="season.html" style="--c:var(--ye)">
-        <span class="tnum">02</span>
         <div>
           <div class="tkick"><i></i>Сезон mafgame</div>
           <h2 class="ttl">Календарь</h2>
@@ -305,8 +304,21 @@ body{
         </div>
       </a>
 
+      <a class="tile" href="race.html" style="--c:var(--ye)">
+        <div>
+          <div class="tkick"><i></i>Рейтинг-2026 · финишная прямая</div>
+          <h2 class="ttl">Гонка за дюжину
+            <span class="lk" style="--rd:var(--ye);background:rgba(245,255,53,.08)">Модель</span>
+          </h2>
+          <p class="tdesc">Какой будет проходной балл в топ-12, кому сколько раз взять топ-5 и топ-10, генератор остатка сезона и калькулятор по своему профилю mafgame. Цифры модельные, не официальный рейтинг.</p>
+        </div>
+        <div class="tfoot">
+          <div class="tstat"><b>Планка</b> · топ-30: что нужно · генератор · калькулятор</div>
+          <span class="tgo">Открыть <svg viewBox="0 0 16 10" fill="none"><path d="M0 5h13M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        </div>
+      </a>
+
       <a class="tile" href="series.html" style="--c:var(--li)">
-        <span class="tnum">03</span>
         <div>
           <div class="tkick"><i></i>Лиги сезона</div>
           <h2 class="ttl">Серийники</h2>
@@ -319,7 +331,6 @@ body{
       </a>
 
       <a class="tile" href="articles.html" style="--c:var(--ye)">
-        <span class="tnum">04</span>
         <div>
           <div class="tkick"><i></i>Открытый доступ</div>
           <h2 class="ttl">Статьи</h2>
@@ -332,7 +343,6 @@ body{
       </a>
 
       <a class="tile lock" href="lab.html">
-        <span class="tnum">05</span>
         <div>
           <div class="tkick"><i></i>Закрытый доступ</div>
           <h2 class="ttl">Лаборатория
@@ -348,20 +358,7 @@ body{
 
 
 
-      <a class="tile race lock" href="race.html" style="--c:var(--ye)">
-        <span class="tnum">06</span>
-        <div>
-          <div class="tkick"><i></i>Рейтинг-2026 · финишная прямая</div>
-          <h2 class="ttl">Гонка за дюжину
-            <span class="lk" style="--rd:var(--ye);background:rgba(245,255,53,.08)">Модель</span>
-          </h2>
-          <p class="tdesc">Какой будет проходной балл в топ-12, кому сколько раз взять топ-5 и топ-10, генератор остатка сезона и калькулятор по своему профилю mafgame. Цифры модельные, не официальный рейтинг.</p>
-        </div>
-        <div class="tfoot">
-          <div class="tstat"><b>Планка</b> · топ-30: что нужно · генератор · калькулятор</div>
-          <span class="tgo">Войти <svg viewBox="0 0 16 10" fill="none"><path d="M0 5h13M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span>
-        </div>
-      </a>
+
 
     </div>
   </section>
@@ -516,7 +513,7 @@ if(tc) tc.innerHTML='<b>'+fT+'</b> '+pl(fT,'турнир','турнира','ту
   var nm=esc(t.name).replace(/: (.*)$/,': <b>$1</b>');
   var info='<div>'+st+'<h3>'+nm+'</h3><div class="mt">'+esc(t.dates)+' · '+esc(t.city)+' · '+t.players+' '+(t.players%10>=2&&t.players%10<=4&&(t.players%100<12||t.players%100>14)?'игрока':(t.players%10===1&&t.players%100!==11?'игрок':'игроков'))+(t.prize?' · приз '+esc(t.prize):'')+(t.mmrAvg?' · Ø MMR '+t.mmrAvg:'')+(window.DVS&&(t.strength||DVS.byId(t.id))?' '+DVS.html(t.strength||DVS.byId(t.id)):'')+(t.eloAvg?' · Ø ELO '+t.eloAvg:'')+'</div>'+
     (live?'':'<div class="cd" id="ltcd"></div>')+'<div class="pv" id="ltpv"></div>'+
-    '<div class="bt">'+(t.watch?'<a class="w" href="'+t.watch+'">▶ Смотровая — все эфиры</a>':'')+'<a class="p" href="'+t.page+'">Страница турнира →</a>'+'<a class="m" href="'+esc(t.mafgame||('https://mafgame.org/tournaments/'+t.id+'/view'))+'" target="_blank" rel="noopener" title="mafgame: запись, выписка, протоколы"><img src="assets/mafgame-logo.svg" alt="" width="15" height="15">'+(live||t.reg==='closed'?'mafgame':'Запись на mafgame')+' ↗</a>'+(t.studio&&t.watch?'<a class="s" href="'+t.watch+'#studio">🎙 Студия аналитики</a>':'')+'</div></div>';
+    '<div class="bt">'+(live?(t.watch?'<a class="w" href="'+t.watch+'">▶ Смотровая — все эфиры</a>':'')+'<a class="p" href="'+t.page+'">Страница турнира</a>':'<a class="w" href="'+t.page+'">Открыть турнир</a>'+(t.watch?'<a class="p" href="'+t.watch+'">▶ Смотровая</a>':''))+'<a class="m" href="'+esc(t.mafgame||('https://mafgame.org/tournaments/'+t.id+'/view'))+'" target="_blank" rel="noopener" title="mafgame: запись, выписка, протоколы"><img src="assets/mafgame-logo.svg" alt="" width="15" height="15">'+(live||t.reg==='closed'?'mafgame':'Запись на mafgame')+' ↗</a>'+(t.studio&&t.watch?'<a class="s" href="'+t.watch+'#studio">🎙 Студия аналитики</a>':'')+'</div></div>';
   el.innerHTML=head+'<div class="ltb">'+poster+info+'</div>'+nx; el.hidden=false;
   /* обратный отсчёт до старта (время — из tournament_{id}.json start_iso) */
   fetch('data/tournament_'+t.id+'.json').then(function(r){return r.ok?r.json():null;}).then(function(tj){

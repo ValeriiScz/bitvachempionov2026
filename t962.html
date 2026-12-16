@@ -913,15 +913,10 @@ function tblW(n){return n+' '+plW(n,'стол','стола','столов');}
 function gpp(){return Math.round(CFG.quals*10*CFG.tables/Math.max(1,(D.players||[]).length||12));}
 function players_w(n){return n+' '+plW(n,'игрок','игрока','игроков');}
 
-const NAV=[ /* t757 (10.11, решение Валерия): финал на 10 человек за одним столом — без «Пересечений», рассадки по силе, судейского раздела */
-  {group:'Финал',ic:'◈',items:[{id:'fcards',ic:'◆',lab:'Финалисты'},{id:'overview',ic:'ℹ',lab:'О финале'},{id:'streams',ic:'▶',lab:'Трансляции'}]},
-  {group:'Игроки',ic:'♟',items:[
-    {id:'roster',ic:'≡',lab:'Состав · MMR'},
-    {id:'my',ic:'♟',lab:'Страница игрока'}]},
-  {group:'Результаты',ic:'⚑',items:[
-    {id:'stages',ic:'⚑',lab:'Таблица'},
-    {id:'games',ic:'▶',lab:'Игры'},
-    {id:'roles',ic:'✦',lab:'По ролям'}]},
+const NAV=[
+  {group:"Финал",ic:"◈",items:[{id:"fcards",ic:"◆",lab:"Финалисты"},{id:"overview",ic:"ℹ",lab:"О финале"},{id:"streams",ic:"▶",lab:"Трансляции"}]},
+  {group:"Игроки",ic:"♟",items:[{id:"roster",ic:"≡",lab:"Состав · MMR"},{id:"my",ic:"♟",lab:"Страница игрока"}]},
+  {group:"Игры",ic:"⚑",items:[{id:"stages",ic:"⚑",lab:"Турнирная таблица"},{id:"games",ic:"▶",lab:"Протоколы игр"},{id:"roles",ic:"✦",lab:"По ролям"}]}
 ];
 const SECTIONS=[]; NAV.forEach(g=>g.items.forEach(it=>SECTIONS.push(it)));
 
@@ -2154,5 +2149,18 @@ let _toastT=null;
 function toast(html,ms){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}t.innerHTML=html;t.classList.add('on');clearTimeout(_toastT);_toastT=setTimeout(()=>t.classList.remove('on'),ms||2600);}
 </script>
 <script src="/assets/share.js?v=4" defer></script>
+<script>/* DOVOD · упрощение страницы турнира · v1.0 · 16.12.2026 (обзор без дублей и служебных блоков; демо - только ?demo) */
+(function(){try{
+  if(typeof secListPanel==='function')secListPanel=function(){return ''};
+  if(typeof strengthTeaser==='function')strengthTeaser=function(){return ''};
+  if(typeof pcNomPanel==='function'){var _pn=pcNomPanel;pcNomPanel=function(){return (typeof D!=='undefined'&&D.tour&&D.tour.closed)?'':_pn()};}
+  if(typeof luckPanel==='function')luckPanel=function(){return ''};
+  if(typeof myPanel==='function'){var _mp=myPanel;myPanel=function(){return (typeof D!=='undefined'&&D.tour&&D.tour.closed)?'':_mp()};}
+  if(typeof demoPanel==='function'){var _dp=demoPanel;demoPanel=function(){return /[?&]demo\b/.test(location.search)?_dp():''};}
+  /* «←» в шапке на телефоне: из раздела - на обзор турнира, с обзора - ко всем турнирам */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.mback');if(!a||typeof NAV==='undefined'||typeof show!=='function')return;
+    var home=NAV[0].items[0].id,cur=(location.hash||'').replace('#','');if(cur&&cur!==home){e.preventDefault();show(home);window.scrollTo(0,0);}},true);
+}catch(e){console.warn('[simplify]',e)}})();
+</script>
 </body>
 </html>
