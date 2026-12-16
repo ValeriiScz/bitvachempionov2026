@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- DOVOD · t962.html · v1.0 · 2026-12-15 · Four Seasons 2026: финал (mafgame 962, Лимассол 19-20.12, 6★, 12 финалистов) - копия канона t757 (финал на один стол) + раздел «Карточки финалистов» (fc-*, data/fs962_cards.json: MMR, роли markery, сезон 2026, путь в финал, встречи за столом).
+<!-- DOVOD · t962.html · v1.1 · 2026-12-16 · по разбору дизайна: страница открывается на «Финалистах» (состав по MMR списком + компактные карточки, подробности по тапу); шапка без дублей формата/ELO и розовых кнопок; обзор без демо-режима, «моего игрока» и списка разделов до рассадки; интро короче · v1.0 · 2026-12-15 · Four Seasons 2026: финал (mafgame 962, Лимассол 19-20.12, 6★, 12 финалистов) - копия канона t757 (финал на один стол) + раздел «Карточки финалистов» (fc-*, data/fs962_cards.json: MMR, роли markery, сезон 2026, путь в финал, встречи за столом).
      Данные: data/*_962* (participants, tournament, avatars; игры - live с mafgame в дни турнира через live.js). Смотровая - watch962.html. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -494,7 +494,7 @@
   .pkr .tpill{font-size:8.5px;padding:0 4px;min-width:0;flex:none;}
   .pke{font:400 10.5px var(--mono);color:var(--mut);flex:none;}
   .pkgo{width:100%;margin-top:10px;font-size:12px;}
-  @media(min-width:1025px){.peek{bottom:auto;top:50%;transform:translate(-50%,-40%) scale(.98);opacity:0;border-bottom:1px solid var(--line);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:transform .15s,opacity .15s;} .peek.open{transform:translate(-50%,-50%) scale(1);opacity:1;}}
+  @media(min-width:1025px){.peek{bottom:auto;top:50%;transform:translate(-50%,-40%) scale(.98);opacity:0;border-bottom:1px solid var(--line);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:transform .15s,opacity .15s;} .peek.open{transform:translate(-50%,-50%) scale(1);opacity:1;} .peek:not(.open){visibility:hidden;pointer-events:none;} /* 16.12: закрытая всплывашка не перехватывает клики по центру экрана */}
   @media(max-width:520px){.pkl{grid-template-columns:1fr;} .pkr{padding:3px 4px;} .pkn{font-size:13px;}}
   /* категории силы */
   .kb{display:inline-flex;align-items:center;gap:5px;font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border:1px solid;background:rgba(0,0,0,.35);white-space:nowrap;
@@ -643,6 +643,7 @@
   .wbig{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:13px 18px;border-radius:12px;text-decoration:none;
     font:800 14.5px/1.1 'Inter',sans-serif;color:#05060a;background:linear-gradient(135deg,#f5ff35,#d8e62a);box-shadow:0 0 0 1px rgba(245,255,53,.5),0 8px 26px rgba(245,255,53,.18);max-width:440px}
   .wbig .wi{font-size:17px}.wbig small{font-weight:700;opacity:.75;font-size:11.5px}
+  .fc-fs{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font:600 13.5px Inter,sans-serif;color:#26e0ff;text-decoration:underline;text-underline-offset:3px}
   .wstu{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 13px;border-radius:999px;border:1px solid rgba(193,75,189,.55);color:#e7a6e3;background:rgba(193,75,189,.08);font:700 12.5px/1.2 'Inter',sans-serif;text-decoration:none}
   .wfab{position:fixed;right:16px;bottom:18px;z-index:80;display:flex;align-items:center;gap:7px;padding:12px 17px;border-radius:26px;text-decoration:none;
     font:800 13.5px/1 'Inter',sans-serif;color:#05060a;background:#f5ff35;box-shadow:0 6px 22px rgba(0,0,0,.55),0 0 0 1px rgba(245,255,53,.6)}
@@ -680,57 +681,49 @@
   .dvy{position:absolute;right:14px;bottom:8px;font:900 64px/1 Unbounded,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(38,224,255,.55);}
   .dvs{margin-top:10px;font:700 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:#79808f;text-transform:uppercase;}
   /* ── t962: дефолтный дизайн DOVOD; ниже - общие классы панелей отбора ── */
-  /* ── t962 · карточки финалистов (fc-*) · v1.0 · 15.12.2026 ── */
-  .fc-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
-  .fc-facts>div{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;background:rgba(5,6,10,.45)}
-  .fc-facts b{display:block;font:900 22px/1.1 Unbounded,sans-serif;color:#f5ff35}.fc-facts span{font-size:12px;color:var(--mut)}
-  .fc-ladder{position:relative;height:134px;margin:6px 6px 4px}
-  .fc-axis{position:absolute;left:0;right:0;top:58px;height:2px;background:linear-gradient(90deg,rgba(38,224,255,.15),rgba(38,224,255,.7))}
-  .fc-band{position:absolute;top:30px;height:60px;border-left:1px dashed rgba(255,255,255,.22)}.fc-band span{position:absolute;top:-14px;left:3px;font:700 9.5px/1 'JetBrains Mono',monospace;color:var(--mut);white-space:nowrap}
-  .fc-dot{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:0}
-  .fc-dot i{position:absolute;top:53px;width:12px;height:12px;border-radius:50%;background:#f5ff35;box-shadow:0 0 10px rgba(245,255,53,.6)}
-  .fc-dot span{position:absolute;top:30px;font:700 10.5px/1 Inter,sans-serif;white-space:nowrap;color:#eef3fb;transform:rotate(-28deg);transform-origin:left bottom;left:2px}
-  .fc-dot.lo span{top:76px;transform:rotate(28deg);transform-origin:left top}
-  @media (max-width:560px){.fc-band span{display:none}.fc-dot span{font-size:9.5px}.fc-tiers{display:block!important}}
-  .fc-tiers{display:none;font:700 10px 'JetBrains Mono',monospace;color:var(--mut);margin:2px 0 8px}
-  .fc-sort{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 12px}.fc-sort span{font-size:12px;color:var(--mut);margin-right:4px}
-  .fc-sort button{border:1px solid var(--line2);background:rgba(5,6,10,.5);color:#c9cfdb;border-radius:9px;padding:8px 12px;font:600 12.5px Inter,sans-serif;cursor:pointer;min-height:36px}
-  .fc-sort button.on{background:#26e0ff;color:#05060a;border-color:#26e0ff}
-  .fc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px;margin-bottom:14px}
-  .fc-card{--sc:#9fd4ff;position:relative;border:1px solid var(--line2);border-radius:16px;padding:14px;background:linear-gradient(180deg,rgba(20,24,34,.95),rgba(8,10,15,.95));overflow:hidden}
-  .fc-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--sc)}
+  /* ── t962 · раздел «Финалисты» (fc-*) · v1.1 · 16.12.2026 ── */
+  .fc-head h2{font:900 clamp(20px,5vw,26px)/1.15 Unbounded,sans-serif;margin:0 0 6px;color:#eef3fb}
+  .fc-head .fc-when{color:#26e0ff;font-weight:700;font-size:13.5px;margin:0 0 6px}
+  .fc-head>p{margin:0 0 14px;color:#c9cfdb;font-size:14px;line-height:1.5;max-width:70ch}
+  .fc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));column-gap:22px}
+  .fc-list a{display:grid;grid-template-columns:22px 32px minmax(70px,auto) 1fr 44px 24px;gap:8px;align-items:center;min-height:44px;padding:4px 6px;border-radius:10px;text-decoration:none;color:#eef3fb}
+  .fc-list a:hover,.fc-list a:focus-visible{background:rgba(38,224,255,.08);outline:none}.fc-list a:focus-visible{box-shadow:0 0 0 2px #26e0ff}
+  .fc-n{font:700 12px Inter,sans-serif;color:#8f97a6;text-align:right}
+  .fc-lav{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#1a1d27}
+  .fc-ln{font:700 14px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fc-lbar{height:8px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden}.fc-lbar i{display:block;height:100%;border-radius:4px;background:#26e0ff}
+  .fc-lv{font:800 14px Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+  .fc-lt{font:800 11px Inter,sans-serif;text-align:center;border-radius:6px;padding:3px 0;border:1px solid rgba(255,255,255,.18);color:#c9cfdb}.fc-lt.tL{border-color:#f5ff35;color:#f5ff35}
+  .fc-ini{display:inline-flex;align-items:center;justify-content:center;font:800 12px Inter,sans-serif;color:#9fd4ff}
+  .fc-sort{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 12px}.fc-sort span{font-size:13px;color:#a3aab8;margin-right:2px}
+  .fc-sort button{border:1px solid rgba(255,255,255,.16);background:transparent;color:#dde2ea;border-radius:10px;padding:10px 14px;font:600 13.5px Inter,sans-serif;cursor:pointer;min-height:44px}
+  .fc-sort button.on{background:#26e0ff;color:#05060a;border-color:#26e0ff}.fc-sort button:focus-visible{outline:2px solid #f5ff35;outline-offset:2px}
+  .fc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px;margin-bottom:16px}
+  .fc-card{--sc:#9fd4ff;position:relative;border:1px solid rgba(255,255,255,.1);border-top:3px solid var(--sc);border-radius:14px;padding:16px;background:#0e1118;scroll-margin-top:80px}
+  .fc-card.fc-hit{animation:fcHit 1.4s ease}@keyframes fcHit{0%{box-shadow:0 0 0 3px #26e0ff}100%{box-shadow:0 0 0 0 transparent}}
+  @media (prefers-reduced-motion:reduce){.fc-card.fc-hit{animation:none;box-shadow:0 0 0 2px #26e0ff}}
   .fc-w{--sc:#9fd4ff}.fc-sp{--sc:#7ee08a}.fc-su{--sc:#ffc94a}.fc-au{--sc:#ff8a4a}
-  .fc-top{display:flex;gap:10px;align-items:center}
-  .fc-av img,.fc-ini{width:54px;height:54px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#1a1d27;border:2px solid var(--sc);font:900 16px Unbounded,sans-serif;color:var(--sc)}
-  .fc-id{flex:1;min-width:0}.fc-nick{font:900 19px/1.1 Unbounded,sans-serif;color:#eef3fb;overflow-wrap:anywhere}.fc-path{font-size:12px;color:var(--sc);margin-top:3px}
-  .fc-mmr{text-align:right}.fc-mmr b{display:block;font:900 24px/1 Unbounded,sans-serif;color:#f5ff35}.fc-mmr span{font:700 10px 'JetBrains Mono',monospace;color:var(--mut);letter-spacing:.06em}
-  .fc-arch{margin:12px 0 8px;padding:9px 11px;border-radius:11px;background:rgba(38,224,255,.07);border:1px solid rgba(38,224,255,.25)}
-  .fc-arch b{display:block;font:800 13px Unbounded,sans-serif;color:#26e0ff;text-transform:uppercase;letter-spacing:.03em}.fc-arch span{font-size:12.5px;color:#c9cfdb}
-  .fc-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}.fc-chips span{font-size:11.5px;padding:4px 8px;border-radius:7px;border:1px solid var(--line2);color:#c9cfdb}.fc-chips .hl{border-color:rgba(245,255,53,.4);color:#f5ff35}
-  .fc-h{font:700 10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}.fc-h small{text-transform:none;letter-spacing:0;font:400 11px Inter,sans-serif;margin-left:4px}
-  .fc-rb{display:grid;grid-template-columns:58px 1fr 62px;gap:8px;align-items:center;margin:4px 0}.fc-rb.few{opacity:.55}
-  .fc-rl{font-size:12px;color:#c9cfdb}.fc-bar{position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.07)}
-  .fc-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.fc-bar i.up{background:linear-gradient(90deg,#26e0ff,#7ff0ff)}.fc-bar i.dn{background:#5b6477}
-  .fc-bar em{position:absolute;top:-3px;bottom:-3px;width:2px;background:#f5ff35;opacity:.8}
-  .fc-rt{font:700 12.5px Inter,sans-serif;color:#eef3fb;text-align:right}.fc-rt small{display:block;font:400 10px Inter;color:var(--mut)}
-  .fc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 8px}.fc-grid div{text-align:center;padding:7px 2px;border-radius:9px;background:rgba(255,255,255,.035)}
-  .fc-grid b{display:block;font:900 16px Unbounded,sans-serif;color:#eef3fb}.fc-grid span{font-size:10.5px;color:var(--mut)}
-  .fc-line{font-size:12.5px;color:#c9cfdb;margin:5px 0}.fc-line b{color:#eef3fb}.fc-line.mut{color:var(--mut)}
-  .fc-foot{margin-top:9px;padding-top:8px;border-top:1px solid var(--line2);font-size:11px;color:var(--mut)}
-  .fc-mx{overflow-x:auto}.fc-mx table{border-collapse:collapse;font-size:11.5px;margin:auto}
-  .fc-mx th{font-weight:600;color:#c9cfdb;padding:3px 5px;white-space:nowrap;text-align:right}.fc-mx thead th,.fc-mx tr:first-child th{height:84px;vertical-align:bottom}
+  .fc-top{display:flex;gap:12px;align-items:center}
+  .fc-av{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#1a1d27;flex:none}
+  .fc-id{flex:1;min-width:0}.fc-nick{font:900 19px/1.15 Unbounded,sans-serif;color:#eef3fb;margin:0;overflow-wrap:anywhere}.fc-path{font-size:12.5px;color:#a3aab8;margin-top:3px}
+  .fc-mmr{text-align:right}.fc-mmr b{display:block;font:900 24px/1 Unbounded,sans-serif;color:#f5ff35;font-variant-numeric:tabular-nums}.fc-mmr span{font-size:11.5px;color:#a3aab8}
+  .fc-arch{margin:12px 0;font-size:14px;line-height:1.45;color:#c9cfdb}.fc-arch b{color:#26e0ff;font-weight:800}
+  .fc-rb{display:grid;grid-template-columns:62px 1fr 58px;gap:10px;align-items:center;margin:6px 0}.fc-rb.few{opacity:.6}
+  .fc-rl{font-size:13px;color:#c9cfdb}.fc-bar{position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.07)}
+  .fc-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.fc-bar i.up{background:#26e0ff}.fc-bar i.dn{background:#6b7486}
+  .fc-bar em{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:#f5ff35}
+  .fc-rt{font:700 13px Inter,sans-serif;color:#eef3fb;text-align:right;font-variant-numeric:tabular-nums}.fc-rt small{display:block;font:400 11px Inter;color:#a3aab8}.fc-rt.mut{color:#a3aab8;font-weight:400}
+  .fc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px}.fc-grid div{padding:8px 6px;border-radius:10px;background:rgba(255,255,255,.04);text-align:center}
+  .fc-grid b{display:block;font:900 18px Unbounded,sans-serif;color:#eef3fb}.fc-grid span{font-size:11.5px;color:#a3aab8;line-height:1.25;display:block;margin-top:2px}
+  .fc-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 13.5px Inter,sans-serif;color:#26e0ff;list-style:none}.fc-more summary::-webkit-details-marker{display:none}
+  .fc-more summary::after{content:"▾";margin-left:6px}.fc-more[open] summary::after{content:"▴"}.fc-more summary:focus-visible{outline:2px solid #f5ff35;outline-offset:2px;border-radius:6px}
+  .fc-more ul{margin:2px 0 0;padding-left:18px;color:#c9cfdb;font-size:13.5px;line-height:1.5}.fc-more li{margin:4px 0}
+  .fc-mxp>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 14px Inter,sans-serif;color:#eef3fb}
+  .fc-mx{overflow-x:auto;margin-top:10px}.fc-mx table{border-collapse:collapse;font-size:12px;margin:auto}
+  .fc-mx th{font-weight:600;color:#c9cfdb;padding:3px 6px;white-space:nowrap;text-align:right}.fc-mx tr:first-child th{height:86px;vertical-align:bottom}
   .fc-mx tr:first-child th span{display:inline-block;transform:rotate(-55deg);transform-origin:left bottom;width:16px;white-space:nowrap;text-align:left}
-  .fc-mx td{width:30px;height:28px;text-align:center;border:1px solid rgba(255,255,255,.05);color:#eef3fb;background:rgba(38,224,255,var(--a,0))}.fc-mx td.me{background:rgba(255,255,255,.08)}
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
+  .fc-mx td{width:32px;height:30px;text-align:center;border:1px solid rgba(255,255,255,.06);color:#eef3fb;background:rgba(38,224,255,var(--a,0))}.fc-mx td.me{background:rgba(255,255,255,.08)}
+  .fc-src{margin-top:4px}
   .qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
   .qf{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line2);border-radius:10px;background:rgba(5,6,10,.45)}
   .qf .qs{font:900 12px/1 Unbounded,sans-serif;color:#26e0ff;width:22px;text-align:center}
@@ -907,7 +900,7 @@ const TIER_ORD={L:-1,S:0,A:1,B:2,C:3,D:4,E:5,F:6};
 const CFG={id:'962',ls:'t962_',name:'Four Seasons 2026: финал',short:'FS финал',kick:'Four Seasons · финал · 6★ · Лимассол',h1:'Four Seasons <b>Final</b> 2026',
   dates:'19-20 декабря 2026',place:'Лимассол',startLab:'старт 19 декабря',startShort:'19.12',
   quals:12,tables:1,semiN:0,semis:0,finalN:0,finals:0,fmt:'уточняется',single:true,day1:6,prizeN:3,
-  intro:'Финал Four Seasons 2026 - единственного шестизвёздочного серийника MafGame - пройдёт в Лимассоле 19-20 декабря. Двенадцать финалистов, по одному с каждого отборочного: YeS, Tommy, Maverick, Korolevich, Flame, Flash, Tripok, Манон, Буржуй, KEX, Gangster и Миф. Восемь из двенадцати - тир L по MMR (от 1950), пятеро - в топ-12 рейтинга 2026. Призовой фонд финала по данным организаторов - 5 000 €, на mafgame отдельно указан приз MVP 500 €. Организатор - Mafia Club Cyprus. Формат и расписание на mafgame пока не опубликованы: за одним столом 10 мест, значит в каждой игре двое из двенадцати отдыхают. Финал не даёт баллов в гонку за Золотую Дюжину, играют за титул.',
+  intro:'Финал Four Seasons 2026 пройдёт в Лимассоле 19-20 декабря. Двенадцать финалистов, по одному с каждого отборочного, играют за один стол на 10 мест: в каждой игре двое отдыхают. Формат и расписание организатор Mafia Club Cyprus ещё не опубликовал. Баллов в гонку за Золотую Дюжину финал не даёт, играют за титул и 5 000 €.',
   watch:'watch962.html',mafgame:'https://mafgame.org/tournaments/962/view'};
 const START='2026-12-19T10:00:00+02:00'; /* ГИПОТЕЗА: время старта на mafgame не указано - 10:00 по Лимассолу (9:00 по Праге) */
 const DEF_AV='https://mafgame.org/build/assets/avatar-default2-33e44bae.png';
@@ -921,9 +914,8 @@ function gpp(){return Math.round(CFG.quals*10*CFG.tables/Math.max(1,(D.players||
 function players_w(n){return n+' '+plW(n,'игрок','игрока','игроков');}
 
 const NAV=[ /* t757 (10.11, решение Валерия): финал на 10 человек за одним столом — без «Пересечений», рассадки по силе, судейского раздела */
-  {group:'Обзор',ic:'◈',items:[{id:'overview',ic:'◆',lab:'Информация'},{id:'streams',ic:'▶',lab:'Трансляции'}]},
+  {group:'Финал',ic:'◈',items:[{id:'fcards',ic:'◆',lab:'Финалисты'},{id:'overview',ic:'ℹ',lab:'О финале'},{id:'streams',ic:'▶',lab:'Трансляции'}]},
   {group:'Игроки',ic:'♟',items:[
-    {id:'fcards',ic:'🃏',lab:'Карточки финалистов'},
     {id:'roster',ic:'≡',lab:'Состав · MMR'},
     {id:'my',ic:'♟',lab:'Страница игрока'}]},
   {group:'Результаты',ic:'⚑',items:[
@@ -958,7 +950,7 @@ Promise.all([
   /* v3 (26.10): тихий live — результаты каждые 15 с без перезагрузки страницы */
   if(window.liveWatch)liveWatch(CFG.id,g=>{D.realGames=g.games||[];if(!D.demo)D.games=D.realGames;D.realPlayed=g.games_played||D.realPlayed;
     computeSeating();computeStats();applyLocks();buildNav();buildTabbar();renderTop();softRender();},15000,{games:D.realGames});
-  show((location.hash||'').replace('#','')||'overview');
+  show((location.hash||'').replace('#','')||'fcards');
   const _sb=document.getElementById('shareBtnTop');if(_sb)_sb.onclick=sharePage;
 }).catch(()=>{document.getElementById('view').innerHTML='<div class="stub"><div class="si">&#9888;</div><h3>Нет данных</h3><p>Не удалось загрузить данные турнира.</p></div>';});
 
@@ -1027,12 +1019,11 @@ function renderTop(){
   document.getElementById('topband').innerHTML=`
     <div class="poster dvposter"><div class="dvp"><div class="dvk">DOVOD · Four Seasons</div><div class="dvt">Four Seasons<br><b>Final</b></div><div class="dvs">Лимассол · 19-20.12 · 6★</div></div><div class="dvy">2026</div></div>
     <div class="info"><div class="kick"><i></i>${CFG.kick}</div><h1>${CFG.h1}</h1>
-      <div class="meta">${CFG.dates} · ${CFG.place} · ${D.players.length} игроков · ${tblW(CFG.tables)}${CFG.single?' · формат уточняется':''}</div>
+      <div class="meta">${CFG.dates} · ${CFG.place} · ${D.players.length} финалистов за одним столом</div>
       <div class="chips">
-        ${window.DVS?DVS.html(DVS.byId(CFG.id)):''}<span class="chip">Формат <b>${CFG.fmt}</b></span>
-        ${mmrAvg!=null?`<span class="chip">Ср. MMR <b>${mmrAvg}</b> · mafiastats</span>`:''}<span class="chip" style="opacity:.75">Ср. ELO <b>${eloAvg!=null?eloAvg:'—'}</b> · markery</span>
+        ${mmrAvg!=null?`<span class="chip">средний MMR <b>${mmrAvg}</b></span>`:''}<span class="chip">призовой <b>5 000 €</b></span>
         <span class="chip ${started&&!t.closed?'live':''}">${t.closed?'завершён · '+t.games_total+' игр':started?'● идёт · игра '+(D.gp||t.games_played)+'/'+t.games_total:CFG.startLab}</span>
-      </div><a class="wbig" href="${CFG.watch}"><span class="wi">▶</span><span>Смотровая — эфир финала<br><small>один стол крупно · live-таблица рядом · следить за игроком</small></span></a><a class="wstu" href="fourseasons2026.html" style="margin-right:6px">⚐ Four Seasons · как отобрались →</a><a class="wstu" href="#fcards" onclick="show('fcards');return false" style="margin-right:6px">🃏 Карточки финалистов →</a>${started?'':'<div class="cdown" id="cdown"></div>'}</div>`;
+      </div><a class="wbig" href="${CFG.watch}"><span class="wi">▶</span><span>Смотровая — эфир финала<br><small>один стол крупно · live-таблица рядом · следить за игроком</small></span></a><a class="fc-fs" href="fourseasons2026.html">Как отбирались: весь сезон Four Seasons</a>${started?'':'<div class="cdown" id="cdown"></div>'}</div>`;
   if(!started)tick();
 }
 function tick(){const el=document.getElementById('cdown');if(!el)return;
@@ -1041,7 +1032,7 @@ function tick(){const el=document.getElementById('cdown');if(!el)return;
   el.innerHTML=[[d,'дней'],[h,'часов'],[mi,'минут']].map(x=>`<div class="cu"><div class="n">${x[0]}</div><div class="l">${x[1]}</div></div>`).join('');setTimeout(tick,30000);}
 
 let __navInit=false;
-window.addEventListener('popstate',()=>{show((location.hash||'').replace('#','')||'overview',true);});
+window.addEventListener('popstate',()=>{show((location.hash||'').replace('#','')||'fcards',true);});
 function show(id,fromPop){
   if(id==='player')id='my'; /* v13: старые хэши; 'cards' теперь — собственный раздел */
   const s=SECTIONS.find(x=>x.id===id&&!x.locked);if(!s)id='overview';cur=id;
@@ -1084,23 +1075,20 @@ const RENDER={
     const eloVals=D.players.map(p=>num(p.r_elo_cur)).filter(v=>v!=null);
     const eloAvg=eloVals.length?Math.round(eloVals.reduce((a,b)=>a+b,0)/eloVals.length):null;const mmrVals=D.players.map(p=>num(p.r_ms_mmr)).filter(v=>v!=null);const mmrAvg=mmrVals.length?Math.round(mmrVals.reduce((a,b)=>a+b,0)/mmrVals.length):null;
     const stats=`<div class="stats">
-      <div class="stat"><div class="k">Формат</div><div class="v">${CFG.fmt}<small> игр</small></div></div>
-      <div class="stat"><div class="k">Игроков</div><div class="v">${D.players.length}<small> · 10 за столом</small></div></div>
-      <div class="stat"><div class="k">Столов</div><div class="v">${CFG.tables}<small> · ${CFG.tables*10} мест</small></div></div>
-      <div class="stat"><div class="k">Ср. ELO</div><div class="v">${eloAvg!=null?eloAvg:'—'}<small> markery</small></div></div>${mmrAvg!=null?`<div class="stat"><div class="k">Ср. MMR</div><div class="v">${mmrAvg}<small> mafiastats</small></div></div>`:''}
-      <div class="stat"><div class="k">Звёзд</div><div class="v">${t.stars||2}<small> ★ mafgame</small></div></div></div>`;
+      <div class="stat"><div class="k">Финалистов</div><div class="v">${D.players.length}<small> на 10 мест за столом</small></div></div>
+      <div class="stat"><div class="k">Призовой</div><div class="v">5 000 €<small> + MVP 500 €</small></div></div>
+      ${mmrAvg!=null?`<div class="stat"><div class="k">Средний MMR</div><div class="v">${mmrAvg}<small> mafiastats</small></div></div>`:''}
+      <div class="stat"><div class="k">Категория</div><div class="v">${t.stars||6}★<small> mafgame</small></div></div></div>`;
     const jcard=(j,lab)=>`<div class="judge">${j.avatar?`<img src="${esc(j.avatar)}" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:`<span class="jmono">${esc(mono(j.name))}</span>`}<div><div class="jn">${lab} · <b>${esc(j.name)}</b>${j.role?` <span class="jrole">${esc(j.role)}</span>`:''}</div>${j.tg?`<div class="jt"><a class="lnk" style="margin:0" href="https://t.me/${esc(j.tg.replace('@',''))}" target="_blank" rel="noopener">${esc(j.tg)}</a></div>`:''}</div></div>`;
     const jud=(!Object.keys(D.judges).length&&D.refs&&D.refs.length)?`<div class="panel"><h3>Судейская бригада</h3><div class="judges">`+D.refs.map(j=>jcard({name:j.name,avatar:j.avatar,role:j.main?'Главный судья':''},j.main?'ГС':'Судья')).join('')+`</div><div class="note" style="margin-top:8px">Кто судит какой стол — появится в протоколах mafgame в день турнира.</div></div>`:Object.keys(D.judges).length?`<div class="panel"><h3>Судейская бригада</h3><div class="judges">`+
       Object.keys(D.judges).sort().map(k=>jcard(D.judges[k],'Стол '+(ROMAN[k]||k))).join('')+(D.duty?jcard(D.duty,'Дежурный СК'):'')+(D.commentator?jcard(D.commentator,'Эфир'):'')+`</div><div class="note" style="margin-top:8px">Стол I — главный судья. Тап по @ — телеграм.</div></div>`:'';
     return `<div class="view"><div class="secttl">&#9670; Обзор турнира</div>
       ${resultsPanel()}
-      ${demoPanel()}
-      ${myPanel()}
+      ${D.games.length?demoPanel():''}
+      ${D.games.length?myPanel():''}
       ${myPlayer?nextGamePanel(myPlayer,true):''}
       <div class="panel">${stats}<div class="note">${CFG.intro}</div></div>
-      ${secListPanel()}
       ${stagesPanel()}
-      <div class="panel"><h3>Как попали в финал</h3><div class="note" style="margin:0">Двенадцать отборочных Four Seasons по всей Европе и в Израиле, с каждого - одно место: победитель, если он уже прошёл или не едет - MVP этапа, затем 2-е и 3-е место. Кто с какого этапа, казна сезона и финал 2025 - <a class="lnk" href="fourseasons2026.html">на странице Four Seasons →</a> · сильные стороны каждого финалиста - <a class="lnk" href="#fcards" onclick="show('fcards');return false">в карточках →</a></div></div>
       ${jud}
       <div class="panel"><h3>Что ещё</h3><div class="seclist"><a class="seci" href="${CFG.watch}"><span class="sicon">▶</span><div><b>Смотровая · все трансляции</b><div class="sid">эфир финала крупно, рядом live-таблица; «следить за игроком» — подсветка, когда он за столом</div></div><span class="go">›</span></a>
       <a class="seci" href="${CFG.mafgame}" target="_blank" rel="noopener"><span class="sicon">↗</span><div><b>Турнир на mafgame.org</b><div class="sid">официальные протоколы, регламент, таблица</div></div><span class="go">›</span></a></div></div></div>`;
@@ -1936,11 +1924,11 @@ function strengthTeaser(){if(!D.TS||!D.tblN)return '';
 /* ── Сила столов: карта ── */
 RENDER.strength=function(){return `<div class="view"><div class="secttl">&#9741; Сила игр</div><div id="strArea"></div></div>`;};
 RENDER.luck=function(){return `<div class="view"><div class="secttl">&#9860; Рассадка · сила соперников</div><div id="luckArea"></div></div>`;};
-/* ── t962 · раздел «Карточки финалистов» (fc-*) · v1.0 · 15.12.2026 ──
+/* ── t962 · раздел «Финалисты» (fc-*) · v1.1 · 16.12.2026 ── (v1.0 15.12 → v1.1: раздел открывается первым; состав по MMR - отсортированный список с полосками вместо лестницы-россыпи; карточки компактные, подробности по тапу; матрица встреч свёрнута; шрифты от 11px, кнопки от 44px)
    Данные: data/fs962_cards.json (build_stats.py): MMR mafiastats, роли markery за 12 мес и всё время, сезон 2026 mafgame,
    рейтинг 2026 (гонка за дюжину), путь в финал Four Seasons, встречи за одним столом по протоколам dovod-mafia.com 2026.
-   Архетип - лучшая из 11 характеристик игрока относительно остальных 11 финалистов (z-оценка), каждый архетип у одного игрока. */
-RENDER.fcards=function(){return `<div class="view"><div class="secttl">&#9646; Карточки финалистов</div><div id="fcRoot"><div class="note">Загружаем карточки…</div></div></div>`;};
+   Архетип - лучшая из 12 характеристик игрока относительно остальных 11 финалистов (z-оценка), у каждого свой. */
+RENDER.fcards=function(){return `<div class="view"><div id="fcRoot"><div class="note">Загружаем финалистов…</div></div></div>`;};
 let FC=null,FCsort='mmr';
 function fcPct(w,g){return g?w/g*100:null;}
 function fcCalc(P){
@@ -1948,68 +1936,67 @@ function fcCalc(P){
     return {mmr:p.mmr,wrRed:fcPct((C.w||0)+(S.w||0),(C.g||0)+(S.g||0)),wrBlack:fcPct((M.w||0)+(Dn.w||0),(M.g||0)+(Dn.g||0)),wrS:S.g>=15?fcPct(S.w,S.g):null,wrD:Dn.g>=15?fcPct(Dn.w,Dn.g):null,
       avgb:a.avgb,hi:fcPct(a.hi,a.g),fb:fcPct(a.fb,a.red),shk:fcPct(a.shk,a.black),exp:(p.at&&p.at.all||{}).g,form:p.season&&p.season.n>=5?p.season.avgpct:null,lx:a.fb?a.lx/a.fb:null};};
   P.forEach(p=>p.S=st(p));
-  const K={mmr:['Фаворит по MMR',p=>`MMR ${Math.round(p.mmr)} - самый высокий в составе финала`],
-    wrRed:['Красный якорь',p=>`за красных ${p.S.wrRed.toFixed(0)}% побед за 12 месяцев - лучший в финале`],
-    wrBlack:['Чёрный стратег',p=>`за чёрных ${p.S.wrBlack.toFixed(0)}% побед за 12 месяцев`],
-    wrS:['Шериф-детектив',p=>`шерифом ${p.S.wrS.toFixed(0)}% побед (медиана базы 42.5%)`],
-    wrD:['Дон-кукловод',p=>`доном ${p.S.wrD.toFixed(0)}% побед (медиана базы 57.9%)`],
+  const K={mmr:['Фаворит по MMR',p=>`MMR ${Math.round(p.mmr)} - самый высокий в составе`],
+    wrRed:['Красный якорь',p=>`за красных ${p.S.wrRed.toFixed(0)}% побед за год - лучший в финале`],
+    wrBlack:['Чёрный стратег',p=>`за чёрных ${p.S.wrBlack.toFixed(0)}% побед за год`],
+    wrS:['Шериф-детектив',p=>`шерифом ${p.S.wrS.toFixed(0)}% побед, по базе в среднем 42.5%`],
+    wrD:['Дон-кукловод',p=>`доном ${p.S.wrD.toFixed(0)}% побед, по базе в среднем 57.9%`],
     avgb:['Магнит допов',p=>`в среднем ${p.S.avgb.toFixed(2)} допа за игру`],
     hi:['Мастер крупных допов',p=>`крупный доп в ${p.S.hi.toFixed(0)}% игр`],
-    fb:['Мишень №1',p=>`за красных его стреляют первым в ${p.S.fb.toFixed(0)}% игр - его боятся`],
+    fb:['Мишень №1',p=>`за красных его убирают первым в ${p.S.fb.toFixed(0)}% игр`],
     shk:['Охотник на шерифа',p=>`за чёрных убирает шерифа в ${p.S.shk.toFixed(0)}% игр`],
     exp:['Ветеран',p=>`${p.S.exp} игр в базе markery`],
-    form:['Форма сезона',p=>`в 2026-м в среднем выше ${p.S.form}% соперников`],
-    lx:['Точный ЛХ',p=>`первым убитым в лучшем ходу угадывает в среднем ${p.S.lx.toFixed(1)} чёрных из трёх`]};
+    form:['Форма сезона',p=>`в 2026-м обходит в среднем ${p.S.form}% соперников`],
+    lx:['Точный лучший ход',p=>`первым убитым угадывает в среднем ${p.S.lx.toFixed(1)} чёрных из трёх`]};
   const keys=Object.keys(K),z={};
   keys.forEach(k=>{const v=P.map(p=>p.S[k]).filter(x=>x!=null);const m=v.reduce((a,b)=>a+b,0)/v.length,sd=Math.sqrt(v.reduce((a,b)=>a+(b-m)*(b-m),0)/v.length)||1;
-    P.forEach(p=>{z[p.uid+'|'+k]=p.S[k]==null?-9:(p.S[k]-m)/sd;});
-    const srt=P.filter(p=>p.S[k]!=null).slice().sort((a,b)=>b.S[k]-a.S[k]);P.forEach(p=>{p.R=p.R||{};p.R[k]=p.S[k]==null?null:srt.indexOf(p)+1;});});
+    P.forEach(p=>{z[p.uid+'|'+k]=p.S[k]==null?-9:(p.S[k]-m)/sd;});});
   const pairs=[];P.forEach(p=>keys.forEach(k=>pairs.push([z[p.uid+'|'+k],p,k])));pairs.sort((a,b)=>b[0]-a[0]);
   const usedK=new Set(),usedP=new Set();pairs.forEach(([v,p,k])=>{if(usedK.has(k)||usedP.has(p.uid)||v<-5)return;usedK.add(k);usedP.add(p.uid);p.arch=[K[k][0],K[k][1](p)];});
-  P.forEach(p=>{if(!p.arch)p.arch=['Тёмная лошадка','мало данных на markery - тем интереснее'];});
+  P.forEach(p=>{if(!p.arch)p.arch=['Тёмная лошадка','мало данных на markery'];});
   const byM=P.slice().sort((a,b)=>b.mmr-a.mmr);P.forEach(p=>p.mrankF=byM.indexOf(p)+1);
 }
-function fcRoleBar(lab,r,med){if(!r||!r.g)return `<div class="fc-rb"><span class="fc-rl">${lab}</span><span class="fc-rt mut">нет игр</span></div>`;
+function fcAv(p,cls){return p.av?`<img class="${cls}" src="${esc(p.av)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;${cls} fc-ini&quot;>${esc(mono(p.nick))}</span>'">`:`<span class="${cls} fc-ini">${esc(mono(p.nick))}</span>`;}
+function fcRoleBar(lab,r,med){if(!r||!r.g)return `<div class="fc-rb"><span class="fc-rl">${lab}</span><span class="fc-bar"></span><span class="fc-rt mut">нет игр</span></div>`;
   const w=r.w/r.g*100,few=r.g<15;
-  return `<div class="fc-rb${few?' few':''}" title="${lab}: ${r.w} побед из ${r.g} за 12 месяцев · медиана базы markery ${med}%"><span class="fc-rl">${lab}</span><span class="fc-bar"><i style="width:${Math.min(100,w).toFixed(1)}%" class="${w>=med?'up':'dn'}"></i><em style="left:${med}%"></em></span><span class="fc-rt">${w.toFixed(0)}%<small>${r.g} игр</small></span></div>`;}
+  return `<div class="fc-rb${few?' few':''}"><span class="fc-rl">${lab}</span><span class="fc-bar" role="img" aria-label="${lab}: ${w.toFixed(0)}% побед, в среднем по базе ${med}%"><i style="width:${Math.min(100,w).toFixed(1)}%" class="${w>=med?'up':'dn'}"></i><em style="left:${med}%"></em></span><span class="fc-rt">${w.toFixed(0)}%<small>${r.g} игр</small></span></div>`;}
 function fcCard(p){const s=p.season||{},b=s.best,ra=p.race,pa=p.path,du=(p.duels||[])[0],ly=p.ly||{},at=p.at||{};
   const sea=pa&&pa.date?(['w','w','sp','sp','sp','su','su','su','au','au','au','w'][+pa.date.slice(5,7)-1]):'w';
-  const av=p.av?`<img src="${esc(p.av)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'fc-ini',textContent:'${esc(mono(p.nick))}'}))">`:`<span class="fc-ini">${esc(mono(p.nick))}</span>`;
   const med=FC.meta.global_median_wr;
-  return `<div class="fc-card fc-${sea}" data-uid="${p.uid}">
-    <div class="fc-top"><div class="fc-av">${av}</div><div class="fc-id"><div class="fc-nick">${esc(p.nick)}</div><div class="fc-path">${pa?`${esc(pa.stage)} · ${esc(pa.via)}`:''}</div></div>
-      <div class="fc-mmr"><b>${Math.round(p.mmr)}</b><span>MMR · тир ${p.tier}</span></div></div>
-    <div class="fc-arch"><b>${esc(p.arch[0])}</b><span>${esc(p.arch[1])}</span></div>
-    <div class="fc-chips"><span>№${p.mrankF} в финале по MMR</span>${p.mrank?`<span>#${p.mrank} в мире · mafiastats</span>`:''}${p.peak?`<span>пик ${Math.round(p.peak)}</span>`:''}${ra?`<span class="hl">рейтинг 2026: ${ra.rank}-е · ${ra.sigma}</span>`:'<span>вне топ-40 рейтинга 2026</span>'}${p.fin25?`<span class="hl">финал FS 2025: ${p.fin25.place}-е</span>`:''}</div>
-    <div class="fc-roles"><div class="fc-h">Роли · 12 месяцев <small>черта - медиана базы markery</small></div>
-      ${fcRoleBar('Мирный',ly.C,med.C)}${fcRoleBar('Шериф',ly.S,med.S)}${fcRoleBar('Мафия',ly.M,med.M)}${fcRoleBar('Дон',ly.D,med.D)}</div>
-    <div class="fc-grid">
-      <div><b>${s.n||0}</b><span>турниров 2026</span></div><div><b>${s.wins||0}</b><span>побед</span></div><div><b>${s.pods||0}</b><span>подиумов</span></div><div><b>${s.avgpct!=null?s.avgpct+'%':'-'}</b><span>обходит соперников</span></div></div>
-    ${b?`<div class="fc-line">Лучший результат сезона: <b>${b.place}-е</b> · ${esc(b.name)}${b.stars?' · '+b.stars+'★':''}</div>`:''}
-    ${du?`<div class="fc-line">Чаще всех за одним столом: <b>${esc(du.nick)}</b> - ${du.games} ${plW(du.games,'игра','игры','игр')}${du.n?`, по разные стороны ${du.w} ${plW(du.w,'победа','победы','побед')} из ${du.n}`:''}</div>`:'<div class="fc-line mut">С другими финалистами в протоколах сайта 2026 за одним столом не встречался</div>'}
-    <div class="fc-foot">markery: ${(ly.all||{}).g||0} игр за 12 мес · ${(at.all||{}).g||0} за всё время · доп в ${(ly.all&&ly.all.g)?Math.round(ly.all.add/ly.all.g*100):0}% игр</div>
-  </div>`;}
-function fcLineup(P){const lo=1500,hi=2300,byM=P.slice().sort((a,b)=>a.mmr-b.mmr);
-  const avg=Math.round(P.reduce((a,p)=>a+p.mmr,0)/P.length),nL=P.filter(p=>p.tier==='L').length,top12=P.filter(p=>p.race&&p.race.rank<=12).length,f25=P.filter(p=>p.fin25).map(p=>p.nick);
-  const dots=byM.map((p,i)=>{const x=Math.max(0,Math.min(100,(p.mmr-lo)/(hi-lo)*100));return `<div class="fc-dot${i%2?' lo':''}" style="left:${x.toFixed(1)}%" title="${esc(p.nick)} · MMR ${Math.round(p.mmr)}"><i></i><span>${esc(p.nick)}</span></div>`;}).join('');
-  const bands=[['A',1650],['S',1800],['L',1950]].map(([t,v])=>`<div class="fc-band" style="left:${((v-lo)/(hi-lo)*100).toFixed(1)}%"><span>${t} ${v}</span></div>`).join('');
-  return `<div class="panel"><h3>Состав финала через MMR</h3>
-    <div class="fc-facts"><div><b>${avg}</b><span>средний MMR двенадцати</span></div><div><b>${nL} из 12</b><span>тир L (MMR от 1950)</span></div><div><b>${top12}</b><span>из топ-12 рейтинга 2026</span></div><div><b>${f25.length}</b><span>играли финал FS 2025: ${esc(f25.join(', '))}</span></div></div>
-    <div class="fc-ladder"><div class="fc-axis"></div>${bands}${dots}</div><div class="fc-tiers">пунктир - границы тиров MMR: A 1650 · S 1800 · L 1950</div>
-    <div class="note">Для сравнения: двенадцать сильнейших финала FS 2025 по нынешнему MMR - в среднем 1983, Золотая Дюжина 2025 - 1842 (страница Four Seasons). MMR - mafiastats на ${FC.meta.mmr_snap.split('-').reverse().join('.')}.</div></div>`;}
-function fcMatrix(P){const ids=P.map(p=>p.uid),m={};P.forEach(p=>(p.duels||[]).forEach(d=>{m[p.uid+'|'+d.uid]=d;}));let mx=1;Object.values(m).forEach(d=>{if(d.games>mx)mx=d.games;});
-  const head=`<tr><th></th>${P.map(p=>`<th><span>${esc(p.nick)}</span></th>`).join('')}</tr>`;
-  const rows=P.map(p=>`<tr><th>${esc(p.nick)}</th>${P.map(q=>{if(p.uid===q.uid)return '<td class="me"></td>';const d=m[p.uid+'|'+q.uid];if(!d)return '<td></td>';return `<td style="--a:${(0.12+0.88*d.games/mx).toFixed(2)}" title="${esc(p.nick)} и ${esc(q.nick)}: ${d.games} игр за одним столом${d.n?`, по разные стороны ${esc(p.nick)} выиграл ${d.w} из ${d.n}`:''}">${d.games}</td>`;}).join('')}</tr>`).join('');
+  return `<article class="fc-card fc-${sea}" id="fc-${p.uid}">
+    <div class="fc-top">${fcAv(p,'fc-av')}<div class="fc-id"><h3 class="fc-nick">${esc(p.nick)}</h3><div class="fc-path">${pa?`${esc(pa.stage)}, ${esc(pa.via)}`:''}</div></div>
+      <div class="fc-mmr"><b>${Math.round(p.mmr)}</b><span>MMR, тир ${p.tier}</span></div></div>
+    <p class="fc-arch"><b>${esc(p.arch[0])}:</b> ${esc(p.arch[1])}</p>
+    <div class="fc-roles">${fcRoleBar('Мирный',ly.C,med.C)}${fcRoleBar('Шериф',ly.S,med.S)}${fcRoleBar('Мафия',ly.M,med.M)}${fcRoleBar('Дон',ly.D,med.D)}</div>
+    <div class="fc-grid"><div><b>${ra?ra.rank:'-'}</b><span>место в рейтинге 2026</span></div><div><b>${s.wins||0}</b><span>${plW(s.wins||0,'победа','победы','побед')} за сезон</span></div><div><b>${s.pods||0}</b><span>${plW(s.pods||0,'подиум','подиума','подиумов')}</span></div></div>
+    <details class="fc-more"><summary>Подробнее</summary>
+      <ul>
+        <li>№${p.mrankF} в финале по MMR${p.mrank?`, #${p.mrank} в мире по mafiastats`:''}${p.peak?`, пик ${Math.round(p.peak)}`:''}</li>
+        ${ra?`<li>Рейтинг mafgame 2026: ${ra.rank}-е место, ${ra.sigma} баллов</li>`:'<li>Вне топ-40 рейтинга mafgame 2026</li>'}
+        <li>Сезон 2026: ${s.n||0} ${plW(s.n||0,'турнир','турнира','турниров')}${s.avgpct!=null?`, в среднем обходит ${s.avgpct}% соперников`:''}</li>
+        ${b?`<li>Лучший результат: ${b.place}-е место, ${esc(b.name)}${b.stars?', '+b.stars+'★':''}</li>`:''}
+        ${p.fin25?`<li>Финал Four Seasons 2025: ${p.fin25.place}-е место</li>`:''}
+        ${du?`<li>Чаще всех сидел за одним столом с ${esc(du.nick)}: ${du.games} ${plW(du.games,'игра','игры','игр')}${du.n?`, когда играли друг против друга, ${esc(p.nick)} выиграл ${du.w} из ${du.n}`:''}</li>`:'<li>С другими финалистами за одним столом на наших турнирах 2026 не встречался</li>'}
+        <li>markery: ${(ly.all||{}).g||0} игр за год, ${(at.all||{}).g||0} за всё время, доп в ${(ly.all&&ly.all.g)?Math.round(ly.all.add/ly.all.g*100):0}% игр</li>
+      </ul></details>
+  </article>`;}
+function fcList(P){const lo=1450,hi=2300,L=P.slice().sort((a,b)=>b.mmr-a.mmr);
+  return `<ol class="fc-list">${L.map((p,i)=>`<li><a href="#fc-${p.uid}" onclick="fcGo(${p.uid});return false"><span class="fc-n">${i+1}</span>${fcAv(p,'fc-lav')}<span class="fc-ln">${esc(p.nick)}</span><span class="fc-lbar"><i style="width:${Math.max(4,(p.mmr-lo)/(hi-lo)*100).toFixed(1)}%"></i></span><span class="fc-lv">${Math.round(p.mmr)}</span><span class="fc-lt t${p.tier}">${p.tier}</span></a></li>`).join('')}</ol>`;}
+function fcGo(uid){const el=document.getElementById('fc-'+uid);if(!el)return;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});el.classList.remove('fc-hit');void el.offsetWidth;el.classList.add('fc-hit');}
+function fcMatrix(P){const m={};P.forEach(p=>(p.duels||[]).forEach(d=>{m[p.uid+'|'+d.uid]=d;}));let mx=1;Object.values(m).forEach(d=>{if(d.games>mx)mx=d.games;});
+  const head=`<tr><th></th>${P.map(p=>`<th scope="col"><span>${esc(p.nick)}</span></th>`).join('')}</tr>`;
+  const rows=P.map(p=>`<tr><th scope="row">${esc(p.nick)}</th>${P.map(q=>{if(p.uid===q.uid)return '<td class="me"></td>';const d=m[p.uid+'|'+q.uid];if(!d)return '<td></td>';return `<td style="--a:${(0.12+0.88*d.games/mx).toFixed(2)}" title="${esc(p.nick)} и ${esc(q.nick)}: ${d.games} игр за одним столом${d.n?`, друг против друга ${esc(p.nick)} выиграл ${d.w} из ${d.n}`:''}">${d.games}</td>`;}).join('')}</tr>`).join('');
   let best=null;P.forEach(p=>(p.duels||[]).forEach(d=>{if(p.uid<d.uid&&(!best||d.games>best[2]))best=[p.nick,d.nick,d.games];}));
-  return `<div class="panel"><h3>Кто с кем уже сидел за столом</h3><div class="note" style="margin-top:0">Игры 2026 года за одним столом по протоколам турниров на этом сайте.${best?` Чаще всех встречались <b>${esc(best[0])}</b> и <b>${esc(best[1])}</b>: ${best[2]} игр.`:''} Наведите на клетку, чтобы увидеть счёт по разные стороны.</div><div class="fc-mx"><table>${head}${rows}</table></div></div>`;}
+  return `<details class="panel fc-mxp"><summary>Кто с кем уже играл за одним столом в 2026-м${best?`: чаще всех ${esc(best[0])} и ${esc(best[1])}, ${best[2]} игр`:''}</summary><div class="fc-mx"><table>${head}${rows}</table></div><p class="note">По протоколам турниров на этом сайте. Наведите на клетку, чтобы увидеть счёт друг против друга.</p></details>`;}
 function fcPaint(){const root=document.getElementById('fcRoot');if(!root||!FC)return;const P=FC.players;
-  const S={mmr:(a,b)=>b.mmr-a.mmr,race:(a,b)=>((a.race||{rank:99}).rank)-((b.race||{rank:99}).rank),form:(a,b)=>(b.season.avgpct||0)-(a.season.avgpct||0),exp:(a,b)=>((b.at.all||{}).g||0)-((a.at.all||{}).g||0)};
-  const L=P.slice().sort(S[FCsort]);
-  root.innerHTML=fcLineup(P)+`<div class="fc-sort"><span>Порядок:</span>${[['mmr','по MMR'],['race','рейтинг 2026'],['form','форма сезона'],['exp','опыт']].map(([k,l])=>`<button type="button" class="${FCsort===k?'on':''}" data-k="${k}">${l}</button>`).join('')}</div>
-    <div class="fc-cards">${L.map(fcCard).join('')}</div>${fcMatrix(P.slice().sort(S.mmr))}
-    <div class="note">${esc(FC.meta.src)} Архетип - сильнейшая сторона игрока в сравнении с остальными одиннадцатью финалистами, у каждого свой. Роли шерифа и дона при меньше 15 игр за год отмечены бледным: выборка мала.</div>`;
+  const S={mmr:(a,b)=>b.mmr-a.mmr,race:(a,b)=>((a.race||{rank:99}).rank)-((b.race||{rank:99}).rank),form:(a,b)=>(b.season.avgpct||0)-(a.season.avgpct||0)};
+  const avg=Math.round(P.reduce((a,p)=>a+p.mmr,0)/P.length),nL=P.filter(p=>p.tier==='L').length,top12=P.filter(p=>p.race&&p.race.rank<=12).length;
+  root.innerHTML=`<section class="panel fc-head"><h2>12 финалистов</h2><p class="fc-when">19-20 декабря, Лимассол · финал Four Seasons 2026</p><p>Средний MMR ${avg}: у финала Four Seasons 2025 было 1983. ${nL} из 12 - тир L (MMR от 1950), ${top12} - в топ-12 рейтинга mafgame 2026. Нажмите на игрока, чтобы открыть его карточку.</p>${fcList(P)}</section>
+    <div class="fc-sort" role="group" aria-label="Порядок карточек"><span>Карточки по:</span>${[['mmr','MMR'],['race','рейтингу 2026'],['form','форме сезона']].map(([k,l])=>`<button type="button" class="${FCsort===k?'on':''}" aria-pressed="${FCsort===k}" data-k="${k}">${l}</button>`).join('')}</div>
+    <div class="fc-cards">${P.slice().sort(S[FCsort]).map(fcCard).join('')}</div>${fcMatrix(P.slice().sort(S.mmr))}
+    <p class="note fc-src">Откуда цифры: MMR - mafiastats на ${FC.meta.mmr_snap.split('-').reverse().join('.')}; роли - markery.online за год (15.12.2025-15.12.2026); сезон и рейтинг - официальные баллы mafgame (без турниров 12-13.12, они ещё не внесены); путь в финал - страница <a class="lnk" style="margin:0" href="fourseasons2026.html">Four Seasons</a>. Жёлтая черта в полосках ролей - средний процент побед по всей базе markery. Бледные строки - меньше 15 игр в роли за год.</p>`;
   root.querySelectorAll('.fc-sort button').forEach(b=>b.onclick=()=>{FCsort=b.dataset.k;fcPaint();});}
-function initFC(){if(FC){fcPaint();return;}fetch('data/fs962_cards.json?v=1').then(r=>r.json()).then(j=>{FC=j;fcCalc(FC.players);fcPaint();}).catch(e=>{const r=document.getElementById('fcRoot');if(r)r.innerHTML='<div class="note">Карточки не загрузились: '+esc(e.message)+'</div>';});}
+function initFC(){if(FC){fcPaint();return;}fetch('data/fs962_cards.json?v=2').then(r=>r.json()).then(j=>{FC=j;fcCalc(FC.players);fcPaint();}).catch(e=>{const r=document.getElementById('fcRoot');if(r)r.innerHTML='<div class="note">Карточки не загрузились: '+esc(e.message)+'. Обновите страницу.</div>';});}
 
 RENDER.cards=function(){return `<div class="view"><div class="secttl">&#9646; Карточки игроков</div><div id="cardTop"></div><div id="cardArea"></div></div>`;};
 function paintStrength(){const area=document.getElementById('strArea');if(!area)return;

@@ -513,7 +513,7 @@
   .pkr .tpill{font-size:8.5px;padding:0 4px;min-width:0;flex:none;}
   .pke{font:400 10.5px var(--mono);color:var(--mut);flex:none;}
   .pkgo{width:100%;margin-top:10px;font-size:12px;}
-  @media(min-width:1025px){.peek{bottom:auto;top:50%;transform:translate(-50%,-40%) scale(.98);opacity:0;border-bottom:1px solid var(--line);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:transform .15s,opacity .15s;} .peek.open{transform:translate(-50%,-50%) scale(1);opacity:1;}}
+  @media(min-width:1025px){.peek{bottom:auto;top:50%;transform:translate(-50%,-40%) scale(.98);opacity:0;border-bottom:1px solid var(--line);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:transform .15s,opacity .15s;} .peek.open{transform:translate(-50%,-50%) scale(1);opacity:1;} .peek:not(.open){visibility:hidden;pointer-events:none;} /* 16.12: закрытая всплывашка не перехватывает клики по центру экрана */}
   @media(max-width:520px){.pkl{grid-template-columns:1fr;} .pkr{padding:3px 4px;} .pkn{font-size:13px;}}
   /* категории силы */
   .kb{display:inline-flex;align-items:center;gap:5px;font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border:1px solid;background:rgba(0,0,0,.35);white-space:nowrap;
