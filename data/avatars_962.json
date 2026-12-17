@@ -1,4 +1,17 @@
 {
- "avatars": {},
+ "avatars": {
+  "YeS": "assets/fs962/p101.png",
+  "Tommy": "assets/fs962/p650.png",
+  "Maverick": "assets/fs962/p1657.png",
+  "Korolevich": "assets/fs962/p461.png",
+  "Flame": "assets/fs962/p2589.png",
+  "Flash": "assets/fs962/p569.png",
+  "Tripok": "assets/fs962/p263.png",
+  "Манон": "assets/fs962/p383.png",
+  "Буржуй": "assets/fs962/p287.png",
+  "KEX": "assets/fs962/p44.png",
+  "Gangster": "assets/fs962/p2547.png",
+  "Миф": "assets/fs962/p3.png"
+ },
  "judges": {}
 }

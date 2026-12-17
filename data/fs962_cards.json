@@ -15,7 +15,7 @@
   {
    "uid": 101,
    "nick": "YeS",
-   "av": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_101/07fc4320b90a9dde889cabc002d1cec60c7a5583.png",
+   "av": "assets/fs962/p101.png",
    "mmr": 2233.7,
    "peak": 2292.9,
    "mrank": 5,
@@ -327,7 +327,7 @@
   {
    "uid": 1657,
    "nick": "Maverick",
-   "av": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1657/113c46e18eb1f0829d8677456a66a8e412e76de6.png",
+   "av": "assets/fs962/p1657.png",
    "mmr": 1567.9,
    "peak": 1646.5,
    "mrank": 235,
@@ -618,7 +618,7 @@
   {
    "uid": 461,
    "nick": "Korolevich",
-   "av": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_461/58bb4e89d26946125a2acc449c729d44547c1485.png",
+   "av": "assets/fs962/p461.png",
    "mmr": 1892.4,
    "peak": 1927.7,
    "mrank": 59,
@@ -918,7 +918,7 @@
   {
    "uid": 44,
    "nick": "KEX",
-   "av": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_44/a6bfae05ca17bcfaa2961020a9b44f5860c2f4fe.png",
+   "av": "assets/fs962/p44.png",
    "mmr": 2187.5,
    "peak": 2187.5,
    "mrank": 9,
@@ -1228,7 +1228,7 @@
   {
    "uid": 569,
    "nick": "Flash",
-   "av": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_569/6fedf1822018a41654ad8b7afe5154c21331b53d.png",
+   "av": "assets/fs962/p569.png",
    "mmr": 2213.7,
    "peak": 2254.0,
    "mrank": 7,
@@ -1533,7 +1533,7 @@
   {
    "uid": 2589,
    "nick": "Flame",
-   "av": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2589/0371b90e7ab581f2eb51a0d438b6b7d23cc20566.png",
+   "av": "assets/fs962/p2589.png",
    "mmr": 2133.7,
    "peak": 2142.5,
    "mrank": 18,
@@ -1846,7 +1846,7 @@
   {
    "uid": 650,
    "nick": "Tommy",
-   "av": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_650/a71d5bc0efb9d54508be8de08ad3a4e3d362bf1c.png",
+   "av": "assets/fs962/p650.png",
    "mmr": 2156.7,
    "peak": 2156.7,
    "mrank": 14,
@@ -2156,7 +2156,7 @@
   {
    "uid": 3,
    "nick": "Миф",
-   "av": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_3/1493fad8fde203a4cb33d771a92ac1ca3d4cea97.png",
+   "av": "assets/fs962/p3.png",
    "mmr": 1716.9,
    "peak": 1847.8,
    "mrank": 113,
@@ -2419,7 +2419,7 @@
   {
    "uid": 263,
    "nick": "Tripok",
-   "av": "https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_263/4281f453dafa967aa19b4f5e30653e3719a0d317.png",
+   "av": "assets/fs962/p263.png",
    "mmr": 2031.9,
    "peak": 2031.9,
    "mrank": 29,
@@ -2726,7 +2726,7 @@
   {
    "uid": 2547,
    "nick": "Gangster",
-   "av": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2547/eb53900c47fc03a2b681bbcbe62f994021e9f4d8.png",
+   "av": "assets/fs962/p2547.png",
    "mmr": 2062.4,
    "peak": 2068.4,
    "mrank": 26,
@@ -3031,7 +3031,7 @@
   {
    "uid": 383,
    "nick": "Манон",
-   "av": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_383/62346454bf079466339f6b634c45b8dd745c0acf.png",
+   "av": "assets/fs962/p383.png",
    "mmr": 1693.5,
    "peak": 1693.5,
    "mrank": 124,
@@ -3251,7 +3251,7 @@
   {
    "uid": 287,
    "nick": "Буржуй",
-   "av": "https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_287/3ddee352574f767cc2ee00cb7690d518c58915a2.png",
+   "av": "assets/fs962/p287.png",
    "mmr": 1969.7,
    "peak": 1969.7,
    "mrank": 37,
