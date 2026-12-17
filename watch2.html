@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  DOVOD · watch2.html · новая смотровая турнира · v1.7 · 2026-11-15
+  DOVOD · watch2.html · новая смотровая турнира · v1.8 · 2026-12-17 · тема Four Seasons для id=962 · v1.7 · 2026-11-15
   Назначение: эфир и вся информация о турнире на одной странице. Один файл на все турниры: watch2.html?id=664.
   Прежние смотровые watch{id}.html переадресуют сюда; открыть прежнюю - watch{id}.html?old=1.
   Данные: те же источники, что у live.html - data/tournaments.js, participants/tournament/avatars/streams_{id}.json,
@@ -208,7 +208,15 @@ input.q:focus{border-color:var(--acc)}
   .app[data-mode=info] .secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;overflow:visible;align-items:start}
   .app[data-mode=info] .sec{display:block;border:1px solid var(--ln);border-radius:14px;background:var(--p);padding:12px}
 }
-</style></head><body>
+</style><style>/* watch2 · тема Four Seasons для id=962 (17.12.2026) */
+html.fs962{--ac:#f9d627;--acc:#e8c46a}
+html.fs962 body{background:radial-gradient(70% 40% at 50% -5%,rgba(232,196,106,.10),transparent 70%),#06070b}
+html.fs962 .bar .ti{position:relative;padding-left:46px}
+html.fs962 .bar .ti::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:url(assets/fourseasons_logo.png) center/cover;box-shadow:0 0 0 2px #07080d,0 0 0 3.5px #e8c46a,0 0 14px rgba(232,196,106,.35)}
+html.fs962 .bar{border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#5ec8ff 0 25%,#7fd77a 25% 50%,#ffc83d 50% 75%,#ff7a3d 75%) 1}
+</style>
+<script>try{if(new URLSearchParams(location.search).get('id')==='962')document.documentElement.classList.add('fs962')}catch(e){}</script>
+</head><body>
 <header class="bar">
   <a class="bk" href="live.html" title="Live-центр">←</a>
   <div class="ti"><b id="ttl"></b><span id="meta"></span></div>

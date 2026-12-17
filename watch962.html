@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <script>/* DOVOD v2-redirect · 2026-11-14 · основная смотровая теперь watch2.html; прежняя - ?old=1 */(function(){var q=new URLSearchParams(location.search);if(q.get('old')!=='1'){var tb=q.get('tb');location.replace('watch2.html?id=962'+(tb?'&tb='+encodeURIComponent(tb):''));}})();</script>
-<!-- DOVOD · watch962.html · v1.0 · 2026-12-15 · смотровая финала Four Seasons 2026 (один стол, 12 финалистов) - копия watch962 v1.x;
+<!-- DOVOD · watch962.html · v1.1 · 2026-12-17 · тема Four Seasons (лого, золото, Cinzel, полоса сезонов), 18 игр как на mafgame · v1.0 · 2026-12-15 · смотровая финала Four Seasons 2026 (один стол, 12 финалистов) - копия watch962 v1.x;
 <!-- DOVOD · watch673.html (канон) · v1.0 · 2026-10-09 · «Смотровая» Чемпионата Молдовы 2026 (mafgame 673): все трансляции столов в одном окне.
      Назначение: зрителю с телефона — один эфир + переключатель столов + «кто за столом сейчас»; режим «Все столы» (на телефоне стопкой,
      повёрнутый телефон и комп — в ряд / «большой + два»); «Следить за игроком» — эфир сам переходит на его стол в каждой новой игре.
@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-title" content="DOVOD">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Unbounded:wght@700;900&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#05060a;--panel:#0b0d14;--panel2:#11141d;--ink:#eef3fb;--mut:#79808f;--dim:#4c5260;--line:rgba(255,255,255,.10);
   --cyan:#26e0ff;--yel:#f5ff35;--lil:#c14bbd;--red:#db514e;--grn:#5ee08a;
@@ -154,8 +154,13 @@ button{font:inherit;color:inherit}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#11141d;border:1px solid var(--cyan);color:var(--ink);padding:10px 14px;border-radius:10px;font-size:13px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none;max-width:92vw}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.status .live::before{animation:none}}
-  /* t962: акценты White Mafia поверх базы DOVOD */
-  :root{--gold:#c65ab4;--gold-hi:#f0c4ee;--cyan:#c65ab4}
+  /* t962 v1.1: тема Four Seasons (как fourseasons2026.html и t962) */
+  :root{--gold:#e8c46a;--gold-hi:#fff6d6;--cyan:#e8c46a;--yel:#f9d627;--serif:'Cinzel',Georgia,serif}
+  body{background:radial-gradient(70% 40% at 50% -5%,rgba(232,196,106,.10),transparent 70%),#06070b}
+  .hd{position:relative}
+  .hd .fsico{width:38px;height:38px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #07080d,0 0 0 3.5px #e8c46a,0 0 14px rgba(232,196,106,.35)}
+  .hd h1{font:900 18px/1.15 var(--serif);text-transform:none;letter-spacing:.02em}
+  .hd h1 b{background:linear-gradient(180deg,#fff6d6,#e8c46a 55%,#a77d2b);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
 <style id="dvcrumbcss">
 .dv-crumb{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:11px 14px;margin:0;
@@ -177,7 +182,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){addEvent
 <nav class="dv-crumb"><a class="dv-home" href="/">DOVOD</a><i>/</i><a href="tournaments.html">Турниры</a><i>/</i><a href="t962.html">Four Seasons 2026 · финал</a><i>/</i><span>Смотровая</span></nav>
 <div class="wrap">
   <div class="hd"><a class="back" href="t962.html" aria-label="К странице турнира">&#8592;</a>
-    <div class="tt"><div class="k">Смотровая · эфир финала</div><h1>Four Seasons <b>Final</b> 2026</h1></div>
+    <img class="fsico" src="assets/fourseasons_logo.png" alt="" width="38" height="38"><div class="tt"><div class="k">Смотровая · эфир финала</div><h1>Финал Всемирной Лиги <b>Four Seasons</b></h1></div>
     <button class="share" type="button" onclick="share()" aria-label="Поделиться">⤴</button></div>
   <div class="status" id="status">Загрузка…</div>
   <div id="testbar"></div>
@@ -209,7 +214,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){addEvent
 <script src="data/live.js"></script>
 <script>
 /* ── 3. CFG ── */
-const CFG={id:'962',ls:'t962_',tables:1,quals:12,semiN:0,finalN:3,name:'Four Seasons 2026: финал',page:'t962.html',yt:'https://www.youtube.com/@mafgameorg'};
+const CFG={id:'962',ls:'t962_',tables:1,quals:18,semiN:0,finalN:3,name:'Four Seasons 2026: финал',page:'t962.html',yt:'https://www.youtube.com/@mafgameorg'};
 window._autoref=1; /* live.js сам перезагружает страницу раз в 2 мин — здесь это порвало бы видео; опрашиваем тихо */
 const ROMAN=['','I','II','III','IV','V','VI'];
 const DEF_AV='https://mafgame.org/build/assets/avatar-default2-33e44bae.png';
@@ -379,7 +384,7 @@ function renderStatus(){
   const started=D.games.some(g=>g.tables.some(x=>x.winner!=='unknown'));
   const pre=t.start_iso&&Date.now()<new Date(t.start_iso).getTime(); /* v1.3: в день старта до 10:15 — не LIVE */
   const live=D.live&&!t.closed&&!pre;
-  document.getElementById('status').innerHTML=`${live?'<span class="live">live</span>':started?'':(pre&&new Date().toDateString()===new Date(t.start_iso).toDateString()?'<span>сегодня · старт '+new Date(t.start_iso).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Warsaw'})+'</span>':'<span>скоро · старт 7.11</span>')}<span><b>${esc(gLabel(gi))}</b></span><span>${D.games[gi]&&D.games[gi].stage==='Финал'?'финал':D.games[gi]&&D.games[gi].stage==='Полуфинал'?'полуфинал':'финал серийника'}</span><span>обновлено ${D.updated?D.updated.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'—'}</span>`;
+  document.getElementById('status').innerHTML=`${live?'<span class="live">live</span>':started?'':(pre&&new Date().toDateString()===new Date(t.start_iso).toDateString()?'<span>сегодня · старт '+new Date(t.start_iso).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Warsaw'})+'</span>':'<span>скоро · старт '+new Date(t.start_iso).toLocaleDateString('ru-RU',{day:'numeric',month:'long',timeZone:'Asia/Nicosia'})+', '+new Date(t.start_iso).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Nicosia'})+' по Кипру</span>')}<span><b>${esc(gLabel(gi))}</b></span><span>${D.games[gi]&&D.games[gi].stage==='Финал'?'финал':D.games[gi]&&D.games[gi].stage==='Полуфинал'?'полуфинал':'финал лиги'}</span><span>обновлено ${D.updated?D.updated.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'—'}</span>`;
   document.getElementById('testbar').innerHTML=st&&st.test?`<div class="testbar">Тест: сейчас в окнах записи прошлого турнира — проверьте, как это выглядит. Настоящий эфир финала встанет сюда перед стартом.</div>`:'';
   document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
   document.querySelectorAll('#layout button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.layout));

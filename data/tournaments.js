@@ -75,7 +75,7 @@ window.TOURNAMENTS_DB = {
     "liveFrom": "2026-12-19",
     "liveTo": "2026-12-20",
     "start": "2026-12-19",
-    "format": "12 финалистов, один стол на 10 (двое отдыхают в каждой игре); число игр на mafgame ещё не опубликовано",
+    "format": "12 финалистов, один стол, 18 игр: в каждой за столом десять, двое отдыхают, у каждого по 15 игр",
     "mafgame": "https://mafgame.org/tournaments/962/view",
     "note": "Финал Four Seasons 2026, 6★, Mafia Club Cyprus, Лимассол. 12 финалистов по одному с каждого отборочного: YeS, Tommy, Maverick, Korolevich, Flame, Flash, Tripok, Манон, Буржуй, KEX, Gangster, Миф. Призовой фонд по данным организаторов 5 000 €, на mafgame приз MVP 500 €. Баллов в гонку за Золотую Дюжину финал не даёт.",
     "accent": "#26e0ff",
