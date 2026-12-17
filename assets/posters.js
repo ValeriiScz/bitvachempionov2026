@@ -19,7 +19,7 @@
    ".fsx .fst{position:relative;font-size:13px;letter-spacing:.2em;color:#f9d627;text-shadow:0 0 10px rgba(249,214,39,.5)}"+
    ".fsx .fd{position:relative;font:600 9.5px/1 Cinzel,Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:#b2ab9c}"+
    ".lt .fsx{gap:3px;padding:8px 6px 10px}.lt .fsx .ft{font-size:14px}.lt .fsx .fk{font-size:7.5px;letter-spacing:.2em}.lt .fsx .fst{font-size:9px}.lt .fsx .fd{display:none}";
-  function fsp(o){return '<div class="fsx"><div class="fl"><img src="assets/fourseasons_logo.png" alt="Four Seasons" loading="lazy"></div><div class="ft">Four Seasons</div><div class="fk">Финал · Всемирная лига</div><div class="fst">★★★★★★</div>'+(o.sub?'<div class="fd">'+o.sub+'</div>':'')+'</div>';}
+  function fsp(o){return '<div class="fsx"><div class="fl"><img src="assets/fourseasons_logo.png" alt="Four Seasons" loading="lazy"></div><div class="ft">Four Seasons</div><div class="fk">Финал · Всемирная Лига</div><div class="fst">★★★★★★</div>'+(o.sub?'<div class="fd">'+o.sub+'</div>':'')+'</div>';}
 var P={bc:bc,fs:fsp};
   window.DV_POSTER={has:function(k){return !!(k&&P[k]);},inner:function(k,o){inject();return P[k](o||{});}};
 })();

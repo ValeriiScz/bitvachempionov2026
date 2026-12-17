@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- DOVOD · articles/fs-final-2026.html · v1.3 · 2026-12-17 · v1.3: ссылки на разделы t962, тема Four Seasons · v1.2: название «Финал Всемирной Лиги Four Seasons» · v1.1: таблица «Двенадцать в цифрах» и досье финалистов (роли, допы, ПУ, пары) · анонс финала Four Seasons 2026 «Двенадцать за одним столом»: что за турнир с нуля, почему смотреть, финалисты, сюжеты, как следить.
-     Генерирует gen_fs962_article_v1.3.py (папка article_fs962). Данные: mafgame.org на 17.12 (формат, призовые, кубки, игры и допы 2026), mafiastats на 15.12 (MMR), markery. Лексика - «Словарь и стиль текстов DOVOD v1.0». -->
+<!-- DOVOD · articles/fs-final-2026.html · v1.4 · 2026-12-17 · v1.4: Лига с большой, масштаб Лиги, Fan Battle · v1.3: ссылки на разделы t962, тема Four Seasons · v1.2: название «Финал Всемирной Лиги Four Seasons» · v1.1: таблица «Двенадцать в цифрах» и досье финалистов (роли, допы, ПУ, пары) · анонс финала Four Seasons 2026 «Двенадцать за одним столом»: что за турнир с нуля, почему смотреть, финалисты, сюжеты, как следить.
+     Генерирует gen_fs962_article_v1.4.py (папка article_fs962). Данные: mafgame.org на 17.12 (формат, призовые, кубки, игры и допы 2026), mafiastats на 15.12 (MMR), markery. Лексика - «Словарь и стиль текстов DOVOD v1.0». -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Финал Всемирной Лиги Four Seasons 2026 · DOVOD</title>
@@ -159,6 +159,18 @@ h2::after{content:"";flex:0 0 100%;height:3px;margin-top:4px;background:linear-g
 .dx{font-size:13px;color:#c9d1de;margin-bottom:8px}.dx b{color:#fff}
 .ds p{margin:0;font-size:15px;color:#d4dae4}
 .go{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}@media (max-width:600px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bg{position:relative;overflow:hidden;border-radius:16px;padding:16px 14px;border:1px solid rgba(232,196,106,.28);background:radial-gradient(80% 60% at 50% 0%,rgba(232,196,106,.12),transparent 70%),var(--panel)}
+.bg b{display:block;font:900 clamp(28px,6vw,40px)/1 var(--serif);background:linear-gradient(180deg,#fff6d6,#e8c46a 55%,#a77d2b);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.bg span{font-size:13.5px;color:#d4dae4;line-height:1.4}
+.flags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;font-size:28px;margin:18px 0 6px}
+.flc{text-align:center;font-size:12.5px;color:var(--mut)}
+.fan{position:relative;overflow:hidden;margin:16px 0;border-radius:20px;padding:24px 20px;text-align:center;border:1px solid rgba(232,196,106,.4);background:radial-gradient(60% 60% at 50% 0%,rgba(232,196,106,.18),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(94,200,255,.12),transparent 70%),radial-gradient(40% 50% at 100% 100%,rgba(255,122,61,.12),transparent 70%),#07080d}
+.fan h3{margin:0 0 8px;font:900 clamp(22px,5vw,30px)/1.1 var(--serif);color:#f3efe6}
+.fan p{margin:0 auto 14px;max-width:560px;color:#d4dae4}
+.fan a.fb{display:inline-flex;flex-direction:column;gap:2px;padding:14px 26px;border-radius:14px;background:linear-gradient(180deg,#f9d627,#e8c46a);color:#07080d;font:800 17px/1.2 Inter;text-decoration:none;box-shadow:0 8px 30px rgba(232,196,106,.3)}
+.fan a.fb small{font:600 11.5px/1 Inter;color:#3b3220}
+.fan a.fb:focus-visible{outline:2px solid #fff6d6;outline-offset:3px}
 .gol{margin:18px 0 0;font-size:13px;color:var(--mut)}
 .go{margin-top:8px}
 .go a{display:flex;flex-direction:column;gap:3px;padding:10px 14px;border-radius:12px;border:1px solid rgba(232,196,106,.45);background:rgba(232,196,106,.08);color:#ffe7a3;font-weight:700;font-size:14px;line-height:1.3;text-decoration:none}
@@ -181,7 +193,7 @@ h2::after{content:"";flex:0 0 100%;height:3px;margin-top:4px;background:linear-g
  <div class="k">Анонс · Лимассол · 19-20 декабря 2026</div>
  <h1>Финал Всемирной Лиги<br><b>Four Seasons</b></h1>
  <div class="stars" aria-label="6 звёзд">★★★★★★</div>
- <div class="sub">В эти выходные в Лимассоле финал Four Seasons. Двенадцать человек, и каждый прошёл через свой отборочный. Один стол, 18 игр, 5&nbsp;000&nbsp;€ и титул лучшего игрока лиги за сезон.</div>
+ <div class="sub">В эти выходные в Лимассоле финал Four Seasons. Двенадцать человек, и каждый прошёл через свой отборочный турнир на 4★. Один стол, 18 игр, 5&nbsp;000&nbsp;€ и титул лучшего игрока Лиги за сезон.</div>
  <div class="chips"><span class="chip">6★ - высшая категория Mafgame</span><span class="chip">средний MMR 1988</span><span class="chip">5 000 € призовых</span></div>
  <div class="avs" aria-hidden="true"><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_101/07fc4320b90a9dde889cabc002d1cec60c7a5583.png" width="34" height="34" style="width:34px;height:34px" alt="" loading="lazy" referrerpolicy="no-referrer"><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_569/6fedf1822018a41654ad8b7afe5154c21331b53d.png" width="34" height="34" style="width:34px;height:34px" alt="" loading="lazy" referrerpolicy="no-referrer"><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_44/a6bfae05ca17bcfaa2961020a9b44f5860c2f4fe.png" width="34" height="34" style="width:34px;height:34px" alt="" loading="lazy" referrerpolicy="no-referrer"><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_650/a71d5bc0efb9d54508be8de08ad3a4e3d362bf1c.png" width="34" height="34" style="width:34px;height:34px" alt="" loading="lazy" referrerpolicy="no-referrer"><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2589/0371b90e7ab581f2eb51a0d438b6b7d23cc20566.png" width="34" height="34" style="width:34px;height:34px" alt="" loading="lazy" referrerpolicy="no-referrer"><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_2547/eb53900c47fc03a2b681bbcbe62f994021e9f4d8.png" width="34" height="34" style="width:34px;height:34px" alt="" loading="lazy" referrerpolicy="no-referrer"><img class="av" src="https://web-prod.s3.nl-ams.scw.cloud/files/uploads/avatars/user_263/4281f453dafa967aa19b4f5e30653e3719a0d317.png" width="34" height="34" style="width:34px;height:34px" alt="" loading="lazy" referrerpolicy="no-referrer"><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_287/3ddee352574f767cc2ee00cb7690d518c58915a2.png" width="34" height="34" style="width:34px;height:34px" alt="" loading="lazy" referrerpolicy="no-referrer"><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_461/58bb4e89d26946125a2acc449c729d44547c1485.png" width="34" height="34" style="width:34px;height:34px" alt="" loading="lazy" referrerpolicy="no-referrer"><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_3/1493fad8fde203a4cb33d771a92ac1ca3d4cea97.png" width="34" height="34" style="width:34px;height:34px" alt="" loading="lazy" referrerpolicy="no-referrer"><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_383/62346454bf079466339f6b634c45b8dd745c0acf.png" width="34" height="34" style="width:34px;height:34px" alt="" loading="lazy" referrerpolicy="no-referrer"><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_1657/113c46e18eb1f0829d8677456a66a8e412e76de6.png" width="34" height="34" style="width:34px;height:34px" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
  <div class="seas" aria-hidden="true"><i style="background:#5ec8ff"></i><i style="background:#7fd77a"></i><i style="background:#ffc83d"></i><i style="background:#ff7a3d"></i></div>
@@ -199,12 +211,26 @@ h2::after{content:"";flex:0 0 100%;height:3px;margin-top:4px;background:linear-g
 </div>
 
 <h2><span class="n">01</span>Что такое Four Seasons</h2>
-<p class="lead">Four Seasons - всемирная лига Mafgame. Её придумали в 2025 году: весь сезон идут отборочные, а в декабре лучшие садятся за один стол.</p>
+<p class="lead">Four Seasons - всемирная Лига Mafgame. Её придумали в 2025 году: весь сезон идут отборочные, а в декабре лучшие садятся за один стол.</p>
 <p>В 2026 году отборочных было двенадцать, от Берлина в феврале до Кипра в декабре: Лимассол четыре раза, Вроцлав, Торревьеха, Кишинёв, Ришон-ле-Цион, Прага, Брюссель и Амстердам. Каждый отборочный - отдельный турнир на 4★ со своими призовыми и баллами в рейтинг Mafgame.</p>
 <p>В финал нельзя пройти по рейтингу или купить место. Его даёт только отборочный: победитель, а если он уже прошёл или не едет - MVP этапа, потом второе и третье место. Ниже третьего организаторы не опускаются.</p>
-<div class="pull">Семеро выиграли свой этап, трое были в тройке призёров, Flash стал MVP этапа, а Буржуй прошёл по рейтингу вторых мест лиги. Случайных людей за этим столом нет.</div>
+<div class="pull">Семеро выиграли свой этап, трое были в тройке призёров, Flash стал MVP этапа, а Буржуй прошёл по рейтингу вторых мест Лиги. Случайных людей за этим столом нет.</div>
 
-<h2><span class="n">02</span>Почему это стоит смотреть</h2>
+<h2><span class="n">02</span>Лига на три континента</h2>
+<p class="lead">Four Seasons с самого начала строили как Лигу на несколько континентов: Европа, Израиль, Азия и Америка. Финал - это один стол, ради которого весь год играют отборочные в разных странах.</p>
+<div class="big">
+ <div class="bg"><b>32</b><span>отборочных турнира за два сезона: 20 в 2025 и 12 в 2026</span></div>
+ <div class="bg"><b>480+</b><span>разных игроков сыграли хотя бы один отборочный</span></div>
+ <div class="bg"><b>12</b><span>стран принимали этапы, от Нью-Йорка до Ташкента</span></div>
+ <div class="bg"><b>34 437 €</b><span>призовых за два сезона, этапы и финалы, по регламентам турниров</span></div>
+ <div class="bg"><b>6★</b><span>единственный шестизвёздочный серийник Mafgame</span></div>
+ <div class="bg"><b>4★</b><span>категория каждого отборочного, и у каждого свои призовые</span></div>
+</div>
+<div class="flags" aria-label="Страны этапов">🇨🇾 🇮🇱 🇰🇿 🇺🇿 🇺🇸 🇲🇩 🇪🇸 🇨🇿 🇧🇪 🇵🇱 🇳🇱 🇩🇪</div>
+<div class="flc">страны, где проходили этапы Лиги в 2025-2026</div>
+<p style="margin-top:18px">Один из отборочных 2025 года прошёл в Нью-Йорке. Финал Лиги 2025 года стал самым сильным по составу турниром Mafgame за год, а в 2026 за столом восемь игроков высшего тира по MMR.</p>
+
+<h2><span class="n">03</span>Почему это стоит смотреть</h2>
 <div class="watch">
  <div class="w"><b>Самый сильный стол сезона.</b> Средний MMR финалистов - 1988. 8 из двенадцати - высший тир L. Трое в мировом топ-10 по MMR: YeS - 5-й, Flash - 7-й, KEX - 9-й. Для сравнения: у всех двадцати финалистов 2025 года средний MMR сейчас 1698.</div>
  <div class="w"><b>Реванш финала 2025.</b> Год назад Буржуй обошёл Flash на 0,07 балла за 16 игр, у обоих было по десять побед. Оба снова за столом. Вернулись и Flame (5-й в 2025) и Korolevich (7-й).</div>
@@ -214,11 +240,11 @@ h2::after{content:"";flex:0 0 100%;height:3px;margin-top:4px;background:linear-g
  <div class="w"><b>Допы.</b> Больше всех допов за сезон у Tripok: 68 за 337 игр. Лучший средний доп у Tommy - 0,21 за игру, и доп у него в 73% игр.</div>
 </div>
 
-<h2><span class="n">03</span>Двенадцать в цифрах</h2>
+<h2><span class="n">04</span>Двенадцать в цифрах</h2>
 <p>Все игры финалистов на турнирах Mafgame в 2026 году: 94 турнира, 1641 игра. Процент - доля побед его команды. Золотым - лучший в колонке. Где игр мало (доном меньше 10, за чёрных меньше 20), цифра серая и в сравнении не участвует.</p>
 <div class="tw"><table class="nt"><thead><tr><th>Игрок</th><th>Игр</th><th>Побед</th><th>За красных</th><th>За чёрных</th><th>Доном</th><th>Доп за игру</th><th>Игр с допом</th></tr></thead><tbody><tr><th>Tommy</th><td>153</td><td class="mx">56%</td><td>50%</td><td class="mx">68%</td><td>69%</td><td class="mx">0,21</td><td class="mx">73%</td></tr><tr><th>Gangster</th><td>163</td><td class="mx">56%</td><td class="mx">53%</td><td>62%</td><td>72%</td><td>0,19</td><td>69%</td></tr><tr><th>Flame</th><td>165</td><td>55%</td><td>49%</td><td>67%</td><td>73%</td><td>0,20</td><td>67%</td></tr><tr><th>Буржуй</th><td>261</td><td>53%</td><td>48%</td><td>64%</td><td>70%</td><td>0,19</td><td>64%</td></tr><tr><th>Манон</th><td>54</td><td>52%</td><td>43%</td><td class="sm">71%</td><td class="sm">50%</td><td>0,17</td><td>61%</td></tr><tr><th>KEX</th><td>236</td><td>51%</td><td>44%</td><td>66%</td><td>73%</td><td>0,19</td><td>69%</td></tr><tr><th>Maverick</th><td class="mx">358</td><td>50%</td><td>44%</td><td>63%</td><td class="mx">79%</td><td>0,12</td><td>52%</td></tr><tr><th>Tripok</th><td>337</td><td>50%</td><td>43%</td><td>66%</td><td>71%</td><td>0,20</td><td>68%</td></tr><tr><th>YeS</th><td>329</td><td>49%</td><td>43%</td><td>66%</td><td class="mx">79%</td><td>0,17</td><td>60%</td></tr><tr><th>Flash</th><td>124</td><td>49%</td><td>49%</td><td>49%</td><td>55%</td><td>0,18</td><td>69%</td></tr><tr><th>Миф</th><td>69</td><td>48%</td><td>47%</td><td>50%</td><td class="sm">33%</td><td>0,18</td><td>61%</td></tr><tr><th>Korolevich</th><td>223</td><td>47%</td><td>37%</td><td>67%</td><td>71%</td><td>0,17</td><td>63%</td></tr></tbody></table></div>
 <p class="gol">Подробнее на странице финала:</p><div class="go"><a href="../t962.html#dopy">Допы по ролям у каждого<small>открывается страница финала ↗</small></a><a href="../t962.html#h2h">Кто с кем играл: любая пара<small>открывается страница финала ↗</small></a></div>
-<h2><span class="n">04</span>Досье финалистов</h2>
+<h2><span class="n">05</span>Досье финалистов</h2>
 <p>По MMR на 15 декабря. Сезон - турниры Mafgame 2026. Полоски - процент побед в каждой роли, рядом сколько побед из скольких игр. Серая полоска - меньше десяти игр в роли, на такую выборку лучше не опираться.</p>
 <div class="dss"><article class="ds"><header><img class="av" src="https://storage.googleapis.com/mafgame-prod/files/uploads/avatars/user_101/07fc4320b90a9dde889cabc002d1cec60c7a5583.png" width="64" height="64" style="width:64px;height:64px" alt="" loading="lazy" referrerpolicy="no-referrer"><div><h3>YeS 🇨🇿</h3><div class="dm">MMR 2234 · 5-й в мире · тир L</div><div class="dm">в финале: победа, Cyprus Open · Spring</div></div></header>
 <div class="sn"><span><b>16</b>турниров</span><span><b>4</b>побед</span><span><b>4</b>призовых</span><span><b>9</b>в топ-10</span></div>
@@ -270,14 +296,21 @@ h2::after{content:"";flex:0 0 100%;height:3px;margin-top:4px;background:linear-g
 <div class="dx">Доп в среднем <b>0.12</b> за игру, доп в <b>52%</b> игр · в ПУ в <b>19%</b> игр за красных</div>
 <p>Больше всех игр в финале, 358 за сезон. Доном 31 побед из 39, столько же процентов, сколько у YeS. С YeS они сыграли 93 общие игры, в разных командах 25:26, и 7 раз Maverick отправлял YeS в ПУ.</p></article></div>
 <p class="gol">Подробнее на странице финала:</p><div class="go"><a href="../t962.html#fcards">Карточки финалистов<small>открывается страница финала ↗</small></a><a href="../t962.html#stol">Собери стол<small>открывается страница финала ↗</small></a><a href="../t962.html#top3">Прогноз на топ-3<small>открывается страница финала ↗</small></a></div>
-<h2><span class="n">05</span>На что смотреть за столом</h2>
+<h2><span class="n">06</span>На что смотреть за столом</h2>
 <div class="sz">
  <div class="sj"><h3>Кто остановит YeS</h3><p>Пятый в мире по MMR, второй в рейтинге Mafgame 2026, четыре победы за сезон. И при этом в финале Four Seasons он играет впервые: в 2025 году его за этим столом не было.</p></div>
  <div class="sj"><h3>Чёрные карты</h3><p>Доном в 2026 у YeS и Maverick по 79% побед (28 и 39 игр). Если дон достанется кому-то из них, красным придётся тяжело. Кто из двенадцати сильнее за мафию, а кто за город - в карточках на странице турнира.</p></div>
  <div class="sj"><h3>Новые лица</h3><p>Миф и Манон в 2026 сыграли на турнирах Mafgame 69 и 54 игры, меньше всех в финале. Соперники знают их хуже остальных, и это может сыграть за них.</p></div>
 </div>
 
-<h2><span class="n">06</span>Как следить</h2>
+<h2><span class="n">07</span>Поддержите своего финалиста</h2>
+<div class="fan">
+ <h3>Fan Battle финала</h3>
+ <p>У финала есть своя битва фанатов на сайте Mafgame. У каждого из двенадцати финалистов свой лот: выбираете игрока и поддерживаете его донатом. Таблица «Битва фанатов» показывает, за кого болеют сильнее. Болейте не только в чате.</p>
+ <a class="fb" href="https://fs-final.mafgame.org/" target="_blank" rel="noopener">Поддержать финалиста<small>открывается fs-final.mafgame.org ↗</small></a>
+</div>
+
+<h2><span class="n">08</span>Как следить</h2>
 <p>На странице финала - карточки всех двенадцати, кто с кем играл в 2026, допы сезона и «Собери стол»: рассадите финалистов, раздайте карты, сыграйте первую ночь и посмотрите, у кого больше шансов по статистике. Там же прогноз на топ-3 - после финала сравним. В дни турнира там же рассадка, таблица и эфиры.</p>
 
 <div id="dv-social" data-a="fs-final-2026"></div>
