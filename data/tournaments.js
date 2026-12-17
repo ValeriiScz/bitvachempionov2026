@@ -1,4 +1,4 @@
-// MafgameStat | tournaments.js | v4.24 | 2026-12-15 | +962 Four Seasons 2026: финал (Лимассол 19-20.12, 6★, 12 финалистов, t962 с карточками, watch962)
+// MafgameStat | tournaments.js | v4.25 | 2026-12-17 | 962: обложка Four Seasons (poster fs), золотой акцент, формат 18 игр · v4.24 | 2026-12-15 | +962 Four Seasons 2026: финал (Лимассол 19-20.12, 6★, 12 финалистов, t962 с карточками, watch962)
 // MafgameStat | tournaments.js | v4.23 | 2026-12-15 | 671 Cyprus Open Winter -> finished (Саботаж 13.415, aptah 12.605, Миф 12.27; MVP aptah); 740 Benelux Plus финал -> finished (RAMZES 13.28, Tripok 12.935, Licht 9.685; MVP RAMZES); таблицы 1:1 с mafgame
 // MafgameStat | tournaments.js | v4.22 | 2026-12-07 | +671 Cyprus Open Winter (Лимассол 12-13.12, 4★, страница t671, смотровая watch671, дефолтный дизайн) и +740 Benelux Plus финал (Брюссель 12-13.12, 2★, t740, watch740)
 // MafgameStat | tournaments.js | v4.21 | 2026-12-07 | 670 Васлуйская Битва -> finished (чемпион Динозавр 10.90, Mermaid 10.23, Impact 10.20; MVP Динозавр); 726 Prague Cup -> finished (чемпион DOVOD 15.075, Flame 13.58, Lюц 11.935; MVP Korolevich); таблицы 1:1 с mafgame
@@ -56,6 +56,7 @@ window.TOURNAMENTS_DB = {
   {
     "id": "962",
     "theme": "dovod",
+    "poster": "fs",
     "page": "t962.html",
     "watch": "watch962.html",
     "name": "Four Seasons 2026: финал",
@@ -78,8 +79,8 @@ window.TOURNAMENTS_DB = {
     "format": "12 финалистов, один стол, 18 игр: в каждой за столом десять, двое отдыхают, у каждого по 15 игр",
     "mafgame": "https://mafgame.org/tournaments/962/view",
     "note": "Финал Four Seasons 2026, 6★, Mafia Club Cyprus, Лимассол. 12 финалистов по одному с каждого отборочного: YeS, Tommy, Maverick, Korolevich, Flame, Flash, Tripok, Манон, Буржуй, KEX, Gangster, Миф. Призовой фонд по данным организаторов 5 000 €, на mafgame приз MVP 500 €. Баллов в гонку за Золотую Дюжину финал не даёт.",
-    "accent": "#26e0ff",
-    "accent2": "#8ff3ff",
+    "accent": "#e8c46a",
+    "accent2": "#f9d627",
     "sections": [
       {
         "href": "t962.html",
