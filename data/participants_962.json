@@ -20,7 +20,8 @@
    "E": 925
   },
   "roster_snap": "2026-12-15",
-  "elo_snap": "2026-12-16"
+  "elo_snap": "2026-12-16",
+  "ms_snap": "2026-12-17"
  },
  "players": [
   {
@@ -45,7 +46,14 @@
    "series": null,
    "series_place": null,
    "series_score": null,
-   "ms": null,
+   "ms": {
+    "id": 71,
+    "rating": 2233.7,
+    "rank": 5,
+    "games": 1056,
+    "wr": 49.34,
+    "conf": "mafgame-id"
+   },
    "r_ms_mmr": 2233.7,
    "r_ms_rank": 5,
    "r_ms_tier": "L",
@@ -75,7 +83,14 @@
    "series": null,
    "series_place": null,
    "series_score": null,
-   "ms": null,
+   "ms": {
+    "id": 61480,
+    "rating": 2156.7,
+    "rank": 14,
+    "games": 847,
+    "wr": 47.11,
+    "conf": "mafgame-id"
+   },
    "r_ms_mmr": 2156.7,
    "r_ms_rank": 14,
    "r_ms_tier": "L",
@@ -105,7 +120,14 @@
    "series": null,
    "series_place": null,
    "series_score": null,
-   "ms": null,
+   "ms": {
+    "id": 927,
+    "rating": 1567.9,
+    "rank": 235,
+    "games": 339,
+    "wr": 49.85,
+    "conf": "mafgame-id"
+   },
    "r_ms_mmr": 1567.9,
    "r_ms_rank": 235,
    "r_ms_tier": "B",
@@ -135,7 +157,14 @@
    "series": null,
    "series_place": null,
    "series_score": null,
-   "ms": null,
+   "ms": {
+    "id": 61626,
+    "rating": 1892.4,
+    "rank": 59,
+    "games": 600,
+    "wr": 47.83,
+    "conf": "mafgame-id"
+   },
    "r_ms_mmr": 1892.4,
    "r_ms_rank": 59,
    "r_ms_tier": "S",
@@ -165,7 +194,14 @@
    "series": null,
    "series_place": null,
    "series_score": null,
-   "ms": null,
+   "ms": {
+    "id": 63471,
+    "rating": 2133.7,
+    "rank": 18,
+    "games": 339,
+    "wr": 51.62,
+    "conf": "mafgame-id"
+   },
    "r_ms_mmr": 2133.7,
    "r_ms_rank": 18,
    "r_ms_tier": "L",
@@ -195,7 +231,14 @@
    "series": null,
    "series_place": null,
    "series_score": null,
-   "ms": null,
+   "ms": {
+    "id": 2139,
+    "rating": 2213.7,
+    "rank": 7,
+    "games": 642,
+    "wr": 51.4,
+    "conf": "mafgame-id"
+   },
    "r_ms_mmr": 2213.7,
    "r_ms_rank": 7,
    "r_ms_tier": "L",
@@ -225,7 +268,14 @@
    "series": null,
    "series_place": null,
    "series_score": null,
-   "ms": null,
+   "ms": {
+    "id": 63705,
+    "rating": 2031.9,
+    "rank": 29,
+    "games": 470,
+    "wr": 49.36,
+    "conf": "mafgame-id"
+   },
    "r_ms_mmr": 2031.9,
    "r_ms_rank": 29,
    "r_ms_tier": "L",
@@ -255,7 +305,14 @@
    "series": null,
    "series_place": null,
    "series_score": null,
-   "ms": null,
+   "ms": {
+    "id": 59468,
+    "rating": 1693.5,
+    "rank": 124,
+    "games": 782,
+    "wr": 49.1,
+    "conf": "mafgame-id"
+   },
    "r_ms_mmr": 1693.5,
    "r_ms_rank": 124,
    "r_ms_tier": "A",
@@ -285,7 +342,14 @@
    "series": null,
    "series_place": null,
    "series_score": null,
-   "ms": null,
+   "ms": {
+    "id": 63563,
+    "rating": 1969.7,
+    "rank": 37,
+    "games": 668,
+    "wr": 50.75,
+    "conf": "mafgame-id"
+   },
    "r_ms_mmr": 1969.7,
    "r_ms_rank": 37,
    "r_ms_tier": "L",
@@ -315,7 +379,14 @@
    "series": null,
    "series_place": null,
    "series_score": null,
-   "ms": null,
+   "ms": {
+    "id": 3848,
+    "rating": 2187.5,
+    "rank": 9,
+    "games": 1216,
+    "wr": 48.6,
+    "conf": "mafgame-id"
+   },
    "r_ms_mmr": 2187.5,
    "r_ms_rank": 9,
    "r_ms_tier": "L",
@@ -345,7 +416,14 @@
    "series": null,
    "series_place": null,
    "series_score": null,
-   "ms": null,
+   "ms": {
+    "id": 59103,
+    "rating": 2062.4,
+    "rank": 26,
+    "games": 583,
+    "wr": 53.52,
+    "conf": "mafgame-id"
+   },
    "r_ms_mmr": 2062.4,
    "r_ms_rank": 26,
    "r_ms_tier": "L",
@@ -375,7 +453,14 @@
    "series": null,
    "series_place": null,
    "series_score": null,
-   "ms": null,
+   "ms": {
+    "id": 21,
+    "rating": 1716.9,
+    "rank": 113,
+    "games": 532,
+    "wr": 46.24,
+    "conf": "mafgame-id"
+   },
    "r_ms_mmr": 1716.9,
    "r_ms_rank": 113,
    "r_ms_tier": "A",
