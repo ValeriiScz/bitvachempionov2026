@@ -66,7 +66,7 @@ window.TOURNAMENTS_DB = {
     "players": 12,
     "days": 2,
     "stars": 6,
-    "prize": "5000 € + MVP 500 €",
+    "prize": "5 000 € (1 300/1 100/900/700/500 + MVP 500)",
     "status": "upcoming",
     "reg": "closed",
     "phase": 2,
