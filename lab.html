@@ -110,9 +110,27 @@ button.go:disabled{opacity:.5;cursor:default}
   background:rgba(5,6,10,.86);font:700 11px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--rd)}
 .load.on{display:flex}
 
+/* ── папки (19.12.2026): поле "f" в vault/idx.json ── */
+.folders{margin-top:26px;display:flex;flex-direction:column;gap:22px}
+.folders[hidden]{display:none}
+.fold .fh{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);
+  color:var(--ink);padding:0 0 10px;cursor:pointer;text-align:left;font:inherit}
+.fold .fh s{flex:0 0 22px;height:2px;background:var(--rd);text-decoration:none;box-shadow:0 0 10px rgba(219,81,78,.45)}
+.fold .fn{flex:1;min-width:0;font:900 16px/1.2 var(--disp);letter-spacing:-.01em;text-transform:uppercase}
+.fold .fc{font:700 10px/1 var(--mono);letter-spacing:.14em;color:#8a91a0;border:1px solid var(--line);padding:6px 8px;border-radius:2px}
+.fold .fa{font:700 12px/1 var(--mono);color:#8a91a0;transition:transform .18s;width:14px;text-align:center}
+.fold.shut .fa{transform:rotate(-90deg)}
+.fold .list{margin-top:14px}
+.fold.shut .list{display:none}
+.fold .fh:hover .fn{color:#fff}
+.fold .fh:focus-visible{outline:1px solid var(--rd);outline-offset:4px}
 @media (max-width:640px){
   .shell{padding:18px 13px 34px}
   .list{grid-template-columns:1fr}
+  .folders{gap:6px}
+  .fold .fh{min-height:48px;padding:6px 0}
+  .fold .fn{font-size:14px}
+  .fold .list{margin:10px 0 12px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .labfoot{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);font:400 12px/1.6 Inter,sans-serif;color:#6f7684}
@@ -148,8 +166,8 @@ button.go:disabled{opacity:.5;cursor:default}
     <div class="note">Материалы расшифровываются локально, в вашем браузере. Пароль никуда не отправляется.</div>
   </div>
 
-  <div class="list" id="list" hidden></div>
-  <footer class="labfoot"><b>DOVOD</b> — некоммерческий проект · автор — господин DOVOD, <a href="https://t.me/SivValerii" target="_blank" rel="noopener">@SivValerii</a></footer>
+  <div class="folders" id="list" hidden></div>
+  <footer class="labfoot"><b>DOVOD</b> - некоммерческий проект · автор - господин DOVOD, <a href="https://t.me/SivValerii" target="_blank" rel="noopener">@SivValerii</a></footer>
 </div>
 
 <div class="load" id="load">расшифровываю…</div>
@@ -194,15 +212,33 @@ async function fetchDec(path, pass){
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
+/* папки Лаборатории (19.12.2026): ключ папки - поле "f" записи vault/idx.json; без "f" - в конец, в «Разное» */
+var FOLDERS=[['judging','Судейство и допы'],['rating','Рейтинг и гонка'],['tournaments','Турниры и сетка'],['game','Игра и речь'],['clubs','Клубы и апелляции']];
+var FKEY='dovod_lab_fold';
+function docDate(d){ var m=String(d.dt||d.k||'').match(/(\d{2})\.(\d{2})\.(\d{4})/); return m? +(m[3]+m[2]+m[1]) : 0; }
+function docNum(d){ var m=String(d.id).match(/(\d+)/); return m? +m[1] : 0; }
+function card(d){
+  SK[d.id]=d.sk||'';
+  return '<div class="doc" role="button" tabindex="0" data-id="'+esc(d.id)+'" data-t="'+esc(d.t)+'">'+
+    '<div><div class="dk">'+esc(d.k)+'</div>'+
+    '<div class="dt">'+esc(d.t)+'</div>'+
+    '<p class="dd">'+esc(d.d)+'</p></div>'+
+    '<div class="df"><span class="dn">'+esc(d.n)+'</span><span>'+(d.sk?'<button class="dsh" type="button" data-sh="'+esc(d.id)+'">Ссылка</button> ':'')+'<span class="dgo">Открыть &#8599;</span></span></div>'+
+  '</div>';
+}
+function foldState(){ try{ return JSON.parse(sessionStorage.getItem(FKEY)||'{}'); }catch(e){ return {}; } }
 function render(items){
-  list.innerHTML=items.map(function(d){
-    SK[d.id]=d.sk||'';
-    return '<div class="doc" role="button" tabindex="0" data-id="'+esc(d.id)+'" data-t="'+esc(d.t)+'">'+
-      '<div><div class="dk">'+esc(d.k)+'</div>'+
-      '<div class="dt">'+esc(d.t)+'</div>'+
-      '<p class="dd">'+esc(d.d)+'</p></div>'+
-      '<div class="df"><span class="dn">'+esc(d.n)+'</span><span>'+(d.sk?'<button class="dsh" type="button" data-sh="'+esc(d.id)+'">Ссылка</button> ':'')+'<span class="dgo">Открыть &#8599;</span></span></div>'+
-    '</div>';
+  var known={}, groups={}, order=FOLDERS.slice();
+  FOLDERS.forEach(function(f){ known[f[0]]=1; groups[f[0]]=[]; });
+  groups._misc=[]; order.push(['_misc','Разное']);
+  items.forEach(function(d){ (known[d.f]?groups[d.f]:groups._misc).push(d); });
+  var mobile=window.matchMedia && matchMedia('(max-width:640px)').matches, st=foldState();
+  list.innerHTML=order.filter(function(f){ return groups[f[0]].length; }).map(function(f){
+    var g=groups[f[0]].slice().sort(function(a,b){ return (docDate(b)-docDate(a)) || (docNum(b)-docNum(a)); });
+    var shut = (f[0] in st) ? !!st[f[0]] : mobile;
+    return '<section class="fold'+(shut?' shut':'')+'" data-f="'+esc(f[0])+'">'+
+      '<button class="fh" type="button" aria-expanded="'+(!shut)+'"><s></s><span class="fn">'+esc(f[1])+'</span><span class="fc">'+g.length+'</span><span class="fa">&#9662;</span></button>'+
+      '<div class="list">'+g.map(card).join('')+'</div></section>';
   }).join('');
   list.hidden=false;
   gate.style.display='none';
@@ -222,7 +258,7 @@ function showHtml(html,title){
     vframe.src=blobUrl; vttl.textContent=title; view.classList.add('on');
     document.body.style.overflow='hidden';
 }
-/* документ по отдельной ссылке: #doc=<id>.<ключ> — открывает только его, без пароля и без списка */
+/* документ по отдельной ссылке: #doc=<id>.<ключ> - открывает только его, без пароля и без списка */
 async function openShared(id, key){
   gate.style.display='none'; load.classList.add('on'); view.classList.add('solo');
   try{
@@ -235,7 +271,7 @@ async function openShared(id, key){
 async function openDoc(id, title){
   load.classList.add('on'); CUR=id;
   try{
-    /* 29.10.2026: если у документа есть общая ссылка — читаем её копию (vault/s/), она всегда свежая; копия под паролем могла отставать */
+    /* 29.10.2026: если у документа есть общая ссылка - читаем её копию (vault/s/), она всегда свежая; копия под паролем могла отставать */
     var html=cache[id] || (cache[id]=(SK[id] ? await fetchDec('vault/s/'+id+'.json', SK[id]).catch(function(){ return fetchDec('vault/'+id+'.json', PASS); }) : await fetchDec('vault/'+id+'.json', PASS)));
     $('#vshare').hidden=!SK[id]; $('#vurl').hidden=true;
     showHtml(html,title);
@@ -262,6 +298,8 @@ async function unlock(pass, silent){
 
 form.addEventListener('submit', function(e){ e.preventDefault(); err.classList.remove('on'); unlock(pw.value.trim(), false); });
 list.addEventListener('click', function(e){
+  var fh=e.target.closest('.fh'); if(fh){ var fo=fh.parentNode, sh0=fo.classList.toggle('shut'); fh.setAttribute('aria-expanded', String(!sh0));
+    var st=foldState(); st[fo.getAttribute('data-f')]=sh0?1:0; try{ sessionStorage.setItem(FKEY, JSON.stringify(st)); }catch(e2){} return; }
   var sh=e.target.closest('.dsh'); if(sh){ e.stopPropagation(); copyLink(sh.getAttribute('data-sh')); return; }
   var b=e.target.closest('.doc'); if(!b) return;
   openDoc(b.getAttribute('data-id'), b.getAttribute('data-t'));
@@ -274,7 +312,7 @@ $('#vshare').addEventListener('click', function(){ if(CUR) copyLink(CUR); });
 $('#vtab').addEventListener('click', function(){ if(blobUrl) window.open(blobUrl,'_blank','noopener'); });
 addEventListener('keydown', function(e){ if(e.key==='Escape' && view.classList.contains('on')) $('#vclose').click(); });
 
-/* автовход, если пароль сохранён; ссылка на один документ — в обход списка */
+/* автовход, если пароль сохранён; ссылка на один документ - в обход списка */
 (function(){ var mh=location.hash.match(/^#doc=([a-z0-9_-]+)\.([A-Za-z0-9_-]{16,})$/i); if(mh){ openShared(mh[1], mh[2]); return; } var p=null; try{ p=localStorage.getItem(KEY); }catch(e){} if(p) unlock(p, true); else pw.focus(); })();
 
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
