@@ -268,6 +268,9 @@ button.go:disabled{opacity:.5;cursor:default}
 .lt-chk input:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 .lt-chk:has(input:checked){border-color:rgba(219,81,78,.55);background:rgba(219,81,78,.06)}
 .lt-chk b{color:var(--ink)}
+.lt-chk.lt-lock{opacity:.38;cursor:not-allowed}.lt-chk.lt-lock input{cursor:not-allowed}
+.lt-hint{margin:-6px 0 10px;font:700 10.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rd)}
+.lt-hint.ok{color:var(--dim)}
 .lt-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
 .lt-cnt{font:700 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .lt-go{appearance:none;border:0;cursor:pointer;min-height:48px;padding:15px 26px;background:var(--rd);color:#05060a;font:800 13px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;transition:opacity .2s,transform .15s}
@@ -326,6 +329,7 @@ button.go:disabled{opacity:.5;cursor:default}
    <p>Передать пароль другому человеку можно только с согласия господина DOVOD. Хотите поделиться - напишите в Telegram <a href="https://t.me/SivValerii" target="_blank" rel="noopener">@SivValerii</a> и скажите, кому. Передавайте пароль только после ответа «ок».</p>
    <p>Если пароль передан без согласования, доступ к Лаборатории у вас будет закрыт.</p>
   </div>
+  <div class="lt-hint" id="ltHint" aria-live="polite">↓ Дочитайте условия до конца - тогда отметки откроются</div>
   <label class="lt-chk"><input type="checkbox" class="lt-c"><span><b>Понимаю</b>, что данные собраны из общедоступных источников и в них могут быть ошибки, неточности и устаревшие цифры.</span></label>
   <label class="lt-chk"><input type="checkbox" class="lt-c"><span><b>Принимаю</b>, что документы не направлены на то, чтобы кого-то дискредитировать, превознести или принизить: в них данные, очищенные от личных мнений.</span></label>
   <label class="lt-chk"><input type="checkbox" class="lt-c"><span><b>Обязуюсь</b> не передавать пароль никому без согласования с господином DOVOD (<a href="https://t.me/SivValerii" target="_blank" rel="noopener">@SivValerii</a>). Пароль - только для меня. Если передам без согласования, мой доступ закроют.</span></label>
@@ -361,6 +365,19 @@ button.go:disabled{opacity:.5;cursor:default}
   var cs=g.querySelectorAll('.lt-c'), go=document.getElementById('ltGo'), cnt=document.getElementById('ltCnt');
   function upd(){ var n=0; cs.forEach(function(c){ if(c.checked) n++; }); cnt.textContent='отмечено '+n+' из 3'; go.disabled=n<3; }
   cs.forEach(function(c){ c.addEventListener('change',upd); });
+  /* v1.1 (19.12): отметки закрыты, пока условия не пролистаны до конца, затем ещё 10 секунд */
+  var lic=g.querySelector('.lt-lic'), hint=document.getElementById('ltHint'), WAIT=10, armed=false;
+  function lockChk(on){ cs.forEach(function(c){ c.disabled=on; c.closest('.lt-chk').classList.toggle('lt-lock',on); }); }
+  lockChk(true);
+  function atEnd(){ return lic.scrollTop+lic.clientHeight>=lic.scrollHeight-6; }
+  function arm(){
+    if(armed||!atEnd()) return; armed=true; lic.removeEventListener('scroll',arm);
+    var left=WAIT; hint.textContent='Отметки откроются через '+left+' с';
+    var t=setInterval(function(){ left--;
+      if(left>0){ hint.textContent='Отметки откроются через '+left+' с'; return; }
+      clearInterval(t); lockChk(false); hint.textContent='Можно отмечать'; hint.classList.add('ok'); },1000);
+  }
+  lic.addEventListener('scroll',arm,{passive:true});
   document.getElementById('ltOut').addEventListener('click',function(){ try{ localStorage.removeItem('dovod_lab_pw'); localStorage.removeItem('dovod_lab_pp'); }catch(e){} });
   function lock(on){ document.documentElement.style.overflow=on?'hidden':''; }
   function oath(){
@@ -399,7 +416,7 @@ button.go:disabled{opacity:.5;cursor:default}
     if(shown) return; shown=true;
     var t=get(TK)===VER, o=get(OK)===VER;
     if(t&&o){ g.remove(); w.remove(); return; }
-    if(!t){ g.classList.add('lt-show'); lock(true); setTimeout(function(){ var l=g.querySelector('.lt-lic'); l&&l.focus({preventScroll:true}); },50);
+    if(!t){ g.classList.add('lt-show'); lock(true); setTimeout(function(){ lic.focus({preventScroll:true}); arm(); },50);
       go.onclick=function(){ if(go.disabled) return; set(TK); g.classList.add('lt-hide'); setTimeout(function(){ g.remove(); },500); oath(); };
     } else { g.remove(); oath(); }
   };
