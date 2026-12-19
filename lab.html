@@ -360,7 +360,7 @@ button.go:disabled{opacity:.5;cursor:default}
   var cs=g.querySelectorAll('.lt-c'), go=document.getElementById('ltGo'), cnt=document.getElementById('ltCnt');
   function upd(){ var n=0; cs.forEach(function(c){ if(c.checked) n++; }); cnt.textContent='отмечено '+n+' из 3'; go.disabled=n<3; }
   cs.forEach(function(c){ c.addEventListener('change',upd); });
-  document.getElementById('ltOut').addEventListener('click',function(){ try{ localStorage.removeItem('dovod_lab_pw'); }catch(e){} });
+  document.getElementById('ltOut').addEventListener('click',function(){ try{ localStorage.removeItem('dovod_lab_pw'); localStorage.removeItem('dovod_lab_pp'); }catch(e){} });
   function lock(on){ document.documentElement.style.overflow=on?'hidden':''; }
   function oath(){
     if(!document.getElementById('lo-font')){ var lk=document.createElement('link'); lk.id='lo-font'; lk.rel='stylesheet'; lk.href='https://fonts.googleapis.com/css2?family=Marck+Script&display=swap'; document.head.appendChild(lk); }
@@ -658,12 +658,15 @@ function render(items){
   fetchDec('vault/lab_covers.json', PASS).then(function(t){ try{ COV=JSON.parse(t); draw(true); }catch(e){} }).catch(function(){});
 }
 
-async function unlockPriv(pin){
-  if(!pin) return; load.classList.add('on');
+/* 19.12: второй пароль запоминается так же, как основной (галочка «запомнить» при входе) - ключ dovod_lab_pp */
+var PKEY='dovod_lab_pp';
+async function unlockPriv(pin, silent){
+  if(!pin || PRIV) return; load.classList.add('on');
   try{ var key=PASS+'|'+pin, t=await fetchDec('vault/p/idx.json', key), items=JSON.parse(t);
     items.forEach(function(d){ d.f='private'; d.sk=''; PIDS[d.id]=1; }); PRIV=key; ALL=ALL.concat(items);
     var gg=groups(ALL); sorted(gg.private).forEach(function(d,q){ RANK[d.id]=q; }); draw(true);
-  }catch(e){ toast('Второй пароль не подошёл'); var i=$('#ppw'); if(i){ i.value=''; i.focus(); } }
+    try{ if(localStorage.getItem(KEY)) localStorage.setItem(PKEY, pin); }catch(e3){}
+  }catch(e){ try{ localStorage.removeItem(PKEY); }catch(e4){} if(!silent){ toast('Второй пароль не подошёл'); var i=$('#ppw'); if(i){ i.value=''; i.focus(); } } }
   load.classList.remove('on');
 }
 function shareUrl(id){ return location.origin+location.pathname+'#doc='+id+'.'+SK[id]; }
@@ -710,7 +713,8 @@ async function unlock(pass, silent){
     for(var ci=0;ci<cands.length&&txt===null;ci++){ try{ txt=await fetchDec('vault/idx.json', cands[ci]); pass=cands[ci]; }catch(e1){} }
     if(txt===null) throw new Error('bad');
     PASS=pass; render(JSON.parse(txt));
-    if(window.dvLabGate) window.dvLabGate(); /* условия доступа и клятва - при первом входе по паролю */
+    if(window.dvLabGate) window.dvLabGate();
+    try{ if(!rem.checked && !silent) localStorage.removeItem(PKEY); var pp=localStorage.getItem(PKEY); if(pp) unlockPriv(pp, true); }catch(e5){} /* условия доступа и клятва - при первом входе по паролю */
     try{ if(rem.checked) localStorage.setItem(KEY, pass); else localStorage.removeItem(KEY); }catch(e){}
     return true;
   }catch(e){
