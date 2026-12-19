@@ -300,13 +300,14 @@ function docNum(d){ var m=String(d.id).match(/(\d+)/); return m? +m[1] : 0; }
 /* ===== витрина v2 (19.12.2026): разделы слева, обложки-инфографика, полки по разделам ===== */
 var SECT=[
  ['judging','Судейство и допы','Как ставят допы, судьи, правила','255,93,122','M12 3v18M5 21h14M4 7h16M7 7l-3 6a3 3 0 0 0 6 0zM17 7l-3 6a3 3 0 0 0 6 0z'],
- ['rating','Рейтинг и гонка','Дюжина, рейтинг, ELO и MMR','245,197,66','M4 20h4v-6H4zM10 20h4V9h-4zM16 20h4V4h-4z'],
- ['tournaments','Турниры и сетка','Календарь, федерации, игроки','38,224,255','M8 4h8v4a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 12v4M8 20h8M10 16h4v4h-4z'],
+ ['rating','Гонка','Золотая Дюжина и гонка по годам','245,197,66','M4 20h4v-6H4zM10 20h4V9h-4zM16 20h4V4h-4z'],
+ ['tournaments','Турниры, клубы и рейтинг','Федерации, клубы, ELO и MMR, сетка','38,224,255','M8 4h8v4a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 12v4M8 20h8M10 16h4v4h-4z'],
  ['game','Игра и речь','Что делают топы, записи игр','127,227,161','M4 5h16v10H9l-5 4zM8 9h8M8 12h5'],
  ['clubs','Клубы и апелляции','Клубный рейтинг, апелляции','255,159,67','M3 20V9l9-5 9 5v11M9 20v-6h6v6'],
+ ['private','DOVOD Private','Закрыто вторым паролем','219,81,78','M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5zM12 15v2'],
  ['_misc','Разное','Всё остальное','154,163,178','M5 5h14v14H5zM9 9h6v6H9z']];
 var SMAP={}; SECT.forEach(function(s){SMAP[s[0]]=s;});
-var COV={}, ALL=[], CURS='all', RANK={};
+var COV={}, ALL=[], CURS='all', RANK={}, PRIV='', PIDS={}; /* DOVOD Private (19.12): второй пароль, vault/p/, ключ = пароль Лаборатории + '|' + второй пароль */
 function secOf(d){ return SMAP[d.f]?d.f:'_misc'; }
 function ico(p){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>'; }
 function sorted(a){ return a.slice().sort(function(x,y){ return (docDate(y)-docDate(x)) || (docNum(y)-docNum(x)); }); }
@@ -333,7 +334,7 @@ function motif(d){
   } else { for(i=0;i<12;i++) g+='<rect x="'+(205+(i%4)*46)+'" y="'+(28+Math.floor(i/4)*58)+'" width="36" height="44" rx="6" fill="'+fa+(0.1+r(i)*0.4)+')"/>'; }
   return g;
 }
-function bigOf(d){ var cv=COV[d.id]||[]; return [cv[0]||('№'+docNum(d)), cv[1]||'']; }
+function bigOf(d){ var cv=d.cv||COV[d.id]||[]; return [cv[0]||('№'+docNum(d)), cv[1]||'']; }
 function cover(d){
   var s=SMAP[secOf(d)], fa='rgba('+s[3]+',', b=bigOf(d), big=b[0], cap=b[1];
   var fs = big.length<=4?66 : big.length<=6?54 : big.length<=8?42 : 32;
@@ -375,8 +376,8 @@ function groups(items){ var g={}; SECT.forEach(function(s){ g[s[0]]=[]; }); item
 function side(){
   var g=groups(ALL);
   var h='<div class="sh">Разделы</div><button class="sb'+(CURS==='all'?' on':'')+'" style="--c:238,243,251" data-s="all"><span class="ic">'+ico('M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z')+'</span><span>Все материалы<small>Свежее и по разделам</small></span><span class="cnt">'+ALL.length+'</span></button>';
-  SECT.forEach(function(s){ if(!g[s[0]].length) return;
-    h+='<button class="sb'+(CURS===s[0]?' on':'')+'" style="--c:'+s[3]+'" data-s="'+s[0]+'"><span class="ic">'+ico(s[4])+'</span><span>'+esc(s[1])+'<small>'+esc(s[2])+'</small></span><span class="cnt">'+g[s[0]].length+'</span></button>'; });
+  SECT.forEach(function(s){ if(!g[s[0]].length && s[0]!=='private') return;
+    h+='<button class="sb'+(CURS===s[0]?' on':'')+'" style="--c:'+s[3]+'" data-s="'+s[0]+'"><span class="ic">'+ico(s[4])+'</span><span>'+esc(s[1])+'<small>'+esc(s[2])+'</small></span><span class="cnt">'+(s[0]==='private'&&!PRIV?'&#128274;':g[s[0]].length)+'</span></button>'; });
   return h+'<input class="srch" id="srch" type="search" placeholder="Поиск по названию" aria-label="Поиск">';
 }
 function mainView(q){
@@ -384,6 +385,9 @@ function mainView(q){
   if(q){ q=q.toLowerCase(); items=ALL.filter(function(d){ return (d.t+' '+(d.d||'')+' '+(d.n||'')).toLowerCase().indexOf(q)>=0; });
     return items.length? '<div class="grid">'+sorted(items).map(card).join('')+'</div>' : '<div class="empty">Ничего не нашлось.</div>'; }
   var g=groups(ALL);
+  if(CURS==='private' && !PRIV){ var sp=SMAP.private;
+    return '<div class="secban" style="--c:'+sp[3]+'"><span class="ic">'+ico(sp[4])+'</span><div><h2>'+esc(sp[1])+'</h2><p>Личные разборы. Нужен второй пароль.</p></div></div>'+
+      '<form class="gform" id="pform" autocomplete="off" style="max-width:420px"><input type="password" id="ppw" inputmode="numeric" placeholder="второй пароль" aria-label="Второй пароль"><button class="go" type="submit">Открыть</button></form>'; }
   if(CURS!=='all'){ var s=SMAP[CURS];
     return '<div class="secban" style="--c:'+s[3]+'"><span class="ic">'+ico(s[4])+'</span><div><h2>'+esc(s[1])+'</h2><p>'+esc(s[2])+' · материалов: '+g[CURS].length+'</p></div></div>'+
       '<div class="grid">'+sorted(g[CURS]).map(card).join('')+'</div>'; }
@@ -404,6 +408,14 @@ function render(items){
   fetchDec('vault/lab_covers.json', PASS).then(function(t){ try{ COV=JSON.parse(t); draw(true); }catch(e){} }).catch(function(){});
 }
 
+async function unlockPriv(pin){
+  if(!pin) return; load.classList.add('on');
+  try{ var key=PASS+'|'+pin, t=await fetchDec('vault/p/idx.json', key), items=JSON.parse(t);
+    items.forEach(function(d){ d.f='private'; d.sk=''; PIDS[d.id]=1; }); PRIV=key; ALL=ALL.concat(items);
+    var gg=groups(ALL); sorted(gg.private).forEach(function(d,q){ RANK[d.id]=q; }); draw(true);
+  }catch(e){ toast('Второй пароль не подошёл'); var i=$('#ppw'); if(i){ i.value=''; i.focus(); } }
+  load.classList.remove('on');
+}
 function shareUrl(id){ return location.origin+location.pathname+'#doc='+id+'.'+SK[id]; }
 function toast(t){ var el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){el.classList.remove('on');},2200); }
 async function copyLink(id){
@@ -432,7 +444,7 @@ async function openDoc(id, title){
   load.classList.add('on'); CUR=id;
   try{
     /* 29.10.2026: если у документа есть общая ссылка - читаем её копию (vault/s/), она всегда свежая; копия под паролем могла отставать */
-    var html=cache[id] || (cache[id]=(SK[id] ? await fetchDec('vault/s/'+id+'.json', SK[id]).catch(function(){ return fetchDec('vault/'+id+'.json', PASS); }) : await fetchDec('vault/'+id+'.json', PASS)));
+    var html=cache[id] || (cache[id]=(PIDS[id] ? await fetchDec('vault/p/'+id+'.json', PRIV) : SK[id] ? await fetchDec('vault/s/'+id+'.json', SK[id]).catch(function(){ return fetchDec('vault/'+id+'.json', PASS); }) : await fetchDec('vault/'+id+'.json', PASS)));
     $('#vshare').hidden=!SK[id]; $('#vurl').hidden=true;
     showHtml(html,title);
   }catch(e){ toast('Не удалось открыть: '+e.message); }
@@ -466,6 +478,7 @@ list.addEventListener('click', function(e){
 $('#vclose').addEventListener('click', function(){
   view.classList.remove('on'); vframe.src='about:blank'; document.body.style.overflow='';
 });
+list.addEventListener('submit', function(e){ if(e.target && e.target.id==='pform'){ e.preventDefault(); unlockPriv(($('#ppw').value||'').trim()); } });
 list.addEventListener('keydown', function(e){ if(e.key==='Enter'){ var b=e.target.closest('.card,.hero'); if(b) openDoc(b.getAttribute('data-id'), b.getAttribute('data-t')); } });
 $('#vshare').addEventListener('click', function(){ if(CUR) copyLink(CUR); });
 $('#vtab').addEventListener('click', function(){ if(blobUrl) window.open(blobUrl,'_blank','noopener'); });
