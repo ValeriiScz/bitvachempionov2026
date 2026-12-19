@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Лаборатория · DOVOD</title>
-<!-- lab.html v2.1 · 19.12.2026 · отметки читателя на карточках (интересно/читаю/прочитано, localStorage dv_lab_marks) · при первом входе: условия доступа (3 отметки) и клятва; у каждого документа своя обложка (ART[id]) · v2.0 · витрина: разделы слева, обложки-инфографика (цифры обложек - vault/lab_covers.json, шифр паролем Лаборатории), полки по разделам -->
+<!-- lab.html v2.2 · 19.12.2026 · ссылка на документ открывается только после пароля (#doc=id, без ключа) · v2.1 · отметки читателя на карточках (интересно/читаю/прочитано, localStorage dv_lab_marks) · при первом входе: условия доступа (3 отметки) и клятва; у каждого документа своя обложка (ART[id]) · v2.0 · витрина: разделы слева, обложки-инфографика (цифры обложек - vault/lab_covers.json, шифр паролем Лаборатории), полки по разделам -->
 <link rel="icon" href="assets/icons/icon-32.png" sizes="32x32">
 <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
@@ -239,6 +239,7 @@ button.go:disabled{opacity:.5;cursor:default}
 .sh2{margin-top:16px}
 .sb.mf .ic{font:800 15px/1 var(--mono)}
 @media (max-width:560px){ .mbadge{top:6px;left:6px;font-size:8.5px;padding:5px 6px} .card .cf{gap:6px} }
+.pendnote{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:#e8c9c8;background:rgba(219,81,78,.10);border:1px solid rgba(219,81,78,.35);padding:9px 11px}
 </style>
 </head>
 <body>
@@ -452,7 +453,7 @@ button.go:disabled{opacity:.5;cursor:default}
 <script>
 (function(){
 'use strict';
-var KEY='dovod_lab_pw';
+var KEY='dovod_lab_pw', PEND='';
 var $=function(s){return document.querySelector(s);};
 var gate=$('#gate'), form=$('#form'), pw=$('#pw'), btn=$('#btn'), err=$('#err'), rem=$('#rem');
 var list=$('#list'), load=$('#load'), view=$('#view'), vframe=$('#vframe'), vttl=$('#vttl');
@@ -593,14 +594,14 @@ function card(d){
     '<div class="cv">'+cover(d)+'</div><div class="cb">'+
     '<span class="flag"><i></i>'+esc(s[1])+(isNew(d)?'<span class="new">новое</span>':'')+'</span>'+
     '<div class="ct">'+esc(d.t)+'</div><p class="cd">'+esc(d.d||'')+'</p>'+
-    '<div class="cf"><span class="meta2">'+esc(dateTxt(d))+'</span><span class="cfr">'+mkBtns(d)+(d.sk?'<button class="lnk" type="button" data-sh="'+esc(d.id)+'">Ссылка</button>':'')+'</span></div>'+
+    '<div class="cf"><span class="meta2">'+esc(dateTxt(d))+'</span><span class="cfr">'+mkBtns(d)+(d.f!=='private'?'<button class="lnk" type="button" data-sh="'+esc(d.id)+'">Ссылка</button>':'')+'</span></div>'+
   '</div></div>';
 }
 function hero(d){
   SK[d.id]=d.sk||''; var s=SMAP[secOf(d)];
   return '<div class="hero'+mkCls(d)+'" role="button" tabindex="0" style="--c:'+s[3]+'" data-id="'+esc(d.id)+'" data-t="'+esc(d.t)+'">'+mkBadge().replace('></span>','>'+mkLabel(MK[d.id])+'</span>')+'<div class="cv">'+cover(d)+'</div>'+
     '<div class="hb"><span class="flag"><i></i>'+esc(s[1])+' · свежее</span><div class="ht">'+esc(d.t)+'</div><p class="hd2">'+esc(d.d||'')+'</p>'+
-    '<div class="meta2"><span>'+esc(dateTxt(d))+'</span><span>'+esc(d.n||'')+'</span>'+mkBtns(d)+(d.sk?'<button class="lnk" type="button" data-sh="'+esc(d.id)+'">Ссылка</button>':'')+'</div></div></div>';
+    '<div class="meta2"><span>'+esc(dateTxt(d))+'</span><span>'+esc(d.n||'')+'</span>'+mkBtns(d)+(d.f!=='private'?'<button class="lnk" type="button" data-sh="'+esc(d.id)+'">Ссылка</button>':'')+'</div></div></div>';
 }
 /* мои отметки (19.12): у каждого читателя свои, хранятся в этом браузере */
 var MK={}; try{ MK=JSON.parse(localStorage.getItem('dv_lab_marks')||'{}')||{}; }catch(e){ MK={}; }
@@ -669,7 +670,8 @@ async function unlockPriv(pin, silent){
   }catch(e){ try{ localStorage.removeItem(PKEY); }catch(e4){} if(!silent){ toast('Второй пароль не подошёл'); var i=$('#ppw'); if(i){ i.value=''; i.focus(); } } }
   load.classList.remove('on');
 }
-function shareUrl(id){ return location.origin+location.pathname+'#doc='+id+'.'+SK[id]; }
+/* 19.12 (решение Валерия): ссылка на документ - только адрес, без ключа; открывается после входа по паролю Лаборатории */
+function shareUrl(id){ return location.origin+location.pathname+'#doc='+id; }
 function toast(t){ var el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){el.classList.remove('on');},2200); }
 async function copyLink(id){
   var u=shareUrl(id), inp=$('#vurl');
@@ -697,8 +699,8 @@ async function openDoc(id, title){
   load.classList.add('on'); CUR=id;
   try{
     /* 29.10.2026: если у документа есть общая ссылка - читаем её копию (vault/s/), она всегда свежая; копия под паролем могла отставать */
-    var html=cache[id] || (cache[id]=(PIDS[id] ? await fetchDec('vault/p/'+id+'.json', PRIV) : SK[id] ? await fetchDec('vault/s/'+id+'.json', SK[id]).catch(function(){ return fetchDec('vault/'+id+'.json', PASS); }) : await fetchDec('vault/'+id+'.json', PASS)));
-    $('#vshare').hidden=!SK[id]; $('#vurl').hidden=true;
+    var html=cache[id] || (cache[id]=(PIDS[id] ? await fetchDec('vault/p/'+id+'.json', PRIV) :  await fetchDec('vault/'+id+'.json', PASS)));
+    $('#vshare').hidden=!!PIDS[id]; $('#vurl').hidden=true;
     var dd=ALL.filter(function(x){ return x.id===id; })[0], dtx=dd?dateTxt(dd):'';
     showHtml(html,title+(dtx?' · '+dtx:''));
   }catch(e){ toast('Не удалось открыть: '+e.message); }
@@ -714,6 +716,7 @@ async function unlock(pass, silent){
     if(txt===null) throw new Error('bad');
     PASS=pass; render(JSON.parse(txt));
     if(window.dvLabGate) window.dvLabGate();
+    if(PEND){ var pd=ALL.filter(function(x){ return x.id===PEND; })[0]; PEND=''; try{ history.replaceState(null,'',location.pathname); }catch(e6){} if(pd) openDoc(pd.id, pd.t); else toast('Документ по ссылке не найден'); }
     try{ if(!rem.checked && !silent) localStorage.removeItem(PKEY); var pp=localStorage.getItem(PKEY); if(pp) unlockPriv(pp, true); }catch(e5){} /* условия доступа и клятва - при первом входе по паролю */
     try{ if(rem.checked) localStorage.setItem(KEY, pass); else localStorage.removeItem(KEY); }catch(e){}
     return true;
@@ -742,7 +745,7 @@ $('#vtab').addEventListener('click', function(){ if(blobUrl) window.open(blobUrl
 addEventListener('keydown', function(e){ if(e.key==='Escape' && view.classList.contains('on')) $('#vclose').click(); });
 
 /* автовход, если пароль сохранён; ссылка на один документ - в обход списка */
-(function(){ var mh=location.hash.match(/^#doc=([a-z0-9_-]+)\.([A-Za-z0-9_-]{16,})$/i); if(mh){ openShared(mh[1], mh[2]); return; } var p=null; try{ p=localStorage.getItem(KEY); }catch(e){} if(p) unlock(p, true); else pw.focus(); })();
+(function(){ var mh=location.hash.match(/^#doc=([a-z0-9_-]+)(?:\.[A-Za-z0-9_-]{16,})?$/i); if(mh){ PEND=mh[1]; var gn=document.querySelector('.glab'); if(gn) gn.insertAdjacentHTML('afterend','<p class="pendnote">Вам прислали документ Лаборатории. Он откроется сразу после входа по паролю.</p>'); } var p=null; try{ p=localStorage.getItem(KEY); }catch(e){} if(p) unlock(p, true); else pw.focus(); })();
 
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
