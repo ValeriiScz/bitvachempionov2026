@@ -295,7 +295,7 @@ async function fetchDec(path, pass){
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
-function docDate(d){ var m=String(d.dt||d.k||'').match(/(\d{2})\.(\d{2})\.(\d{4})/); return m? +(m[3]+m[2]+m[1]) : 0; }
+function docDate(d){ var s=String(d.dt||d.k||''), m=s.match(/(\d{2})\.(\d{2})\.(\d{4})/); if(m) return +(m[3]+m[2]+m[1]); m=s.match(/(\d{2})\.(\d{4})/); return m? +(m[2]+m[1]+'01') : 0; }
 function docNum(d){ var m=String(d.id).match(/(\d+)/); return m? +m[1] : 0; }
 /* ===== витрина v2 (19.12.2026): разделы слева, обложки-инфографика, полки по разделам ===== */
 var SECT=[
@@ -356,7 +356,8 @@ function coverSq(d){
     '<text x="100" y="'+(108+fs*0.32)+'" text-anchor="middle" font-family="Unbounded,Inter,sans-serif" font-weight="900" font-size="'+fs+'" fill="#fff" letter-spacing="-1">'+esc(big)+'</text></svg>';
 }
 function isNew(d){ return sorted(ALL).slice(0,4).indexOf(d)>=0; }
-function dateTxt(d){ var m=String(d.dt||d.k||'').match(/(\d{2})\.(\d{2})\.(\d{4})/); return m? m[1]+'.'+m[2]+'.'+m[3] : ''; }
+/* дата публикации (19.12): поле dt в записи - ДД.ММ.ГГГГ или ММ.ГГГГ, если точной нет */
+function dateTxt(d){ var s=String(d.dt||d.k||''), m=s.match(/(\d{2})\.(\d{2})\.(\d{4})/); if(m) return m[1]+'.'+m[2]+'.'+m[3]; m=s.match(/(\d{2})\.(\d{4})/); return m? m[1]+'.'+m[2] : ''; }
 function card(d){
   SK[d.id]=d.sk||''; var s=SMAP[secOf(d)];
   return '<div class="card" role="button" tabindex="0" style="--c:'+s[3]+'" data-id="'+esc(d.id)+'" data-t="'+esc(d.t)+'">'+
@@ -446,7 +447,8 @@ async function openDoc(id, title){
     /* 29.10.2026: если у документа есть общая ссылка - читаем её копию (vault/s/), она всегда свежая; копия под паролем могла отставать */
     var html=cache[id] || (cache[id]=(PIDS[id] ? await fetchDec('vault/p/'+id+'.json', PRIV) : SK[id] ? await fetchDec('vault/s/'+id+'.json', SK[id]).catch(function(){ return fetchDec('vault/'+id+'.json', PASS); }) : await fetchDec('vault/'+id+'.json', PASS)));
     $('#vshare').hidden=!SK[id]; $('#vurl').hidden=true;
-    showHtml(html,title);
+    var dd=ALL.filter(function(x){ return x.id===id; })[0], dtx=dd?dateTxt(dd):'';
+    showHtml(html,title+(dtx?' · '+dtx:''));
   }catch(e){ toast('Не удалось открыть: '+e.message); }
   load.classList.remove('on');
 }
