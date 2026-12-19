@@ -1277,9 +1277,9 @@ function stagesPanel(){ /* t664: финал GMC — одна стадия без
   return `<div class="panel"><h3>Формат: 18 игр, без финального стола</h3><div class="stages">
     <div class="stage"><span class="sbadge">${CFG.startLab}</span><div class="sn">18 игр на каждого</div><div class="sg">${CFG.quals} игр · ${CFG.tables} стола · играют все</div><div class="sd">Все ${D.players.length} финалистов играют каждую игру, за два дня по ${CFG.quals} игр на человека. Финального стола нет: место и победитель — по сумме баллов за все 18 игр (так же играли финал GMC 2025). Точную схему рассадки опубликует mafgame.</div></div></div></div>`;}
 
-const JD_HASH='2ff1e3f51de1d12a2ec8f86fe71b135c817c77956160e7ee8d703e56a7788ae3'; /* sha256 пароля раздела «Судьи» (выдаёт Валерий) */
-function jdUnlocked(){try{return localStorage.getItem(CFG.ls+'jd')==='ok';}catch(e){return false}}
-async function jdTry(){const v=(document.getElementById('jdPw')||{}).value||'';const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v.trim()));const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===JD_HASH){try{localStorage.setItem(CFG.ls+'jd','ok');}catch(e){}show('judges');}else{const m=document.getElementById('jdMsg');if(m)m.textContent='Не подошло. Пароль знает главный судья и организаторы.';}}
+const JD_HASH='652d9d6293464e749cdd33e3f14ad53d1bd6b40cbf0527f95c075520c0d10aa2'; /* sha256 пароля раздела «Судьи» (выдаёт Валерий) */
+function jdUnlocked(){try{return localStorage.getItem(CFG.ls+'jd')==='v2';}catch(e){return false}}
+async function jdTry(){const v=(document.getElementById('jdPw')||{}).value||'';const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v.trim()));const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===JD_HASH){try{localStorage.setItem(CFG.ls+'jd','v2');}catch(e){}show('judges');}else{const m=document.getElementById('jdMsg');if(m)m.textContent='Не подошло. Пароль знает главный судья и организаторы.';}}
 /* v3 (26.10): перерисовать текущий раздел на месте (без прокрутки наверх); если человек печатает/выбирает — не мешаем */
 function softRender(){const a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return;
   const s=SECTIONS.find(x=>x.id===cur);if(!s||s.locked){show('overview');return;}

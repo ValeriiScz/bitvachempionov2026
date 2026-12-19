@@ -1381,9 +1381,9 @@ async function paintSched(){
    <div class="note" style="margin:10px 0 0">План: день 1 — открытие ${P.days['1'].start}, первая игра ${days[0].G.length?hm(days[0].G[0].pStart):'—'}; ${gm} мин на игру вместе с перерывом; «план» — конец игры. Факт: робот раз в 5 минут смотрит протоколы на mafgame; конец игры стола ≈ появление допов − ${lag} мин (допы ставят через 5–7 мин после игры), точность ±5 мин. ${F&&F.last_change?'Последняя фиксация — '+hm(new Date(F.last_change))+'.':''} ГИПОТЕЗА: длительность пауз 2-го дня и старт 2-го дня в ${P.days['2']?P.days['2'].start:'—'}.</div></div>`;
 }
 
-const JD_HASH='2ff1e3f51de1d12a2ec8f86fe71b135c817c77956160e7ee8d703e56a7788ae3'; /* sha256 пароля раздела «Судьи» (выдаёт Валерий) */
-function jdUnlocked(){try{return localStorage.getItem(CFG.ls+'jd')==='ok';}catch(e){return false}}
-async function jdTry(){const v=(document.getElementById('jdPw')||{}).value||'';const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v.trim()));const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===JD_HASH){try{localStorage.setItem(CFG.ls+'jd','ok');}catch(e){}show('judges');}else{const m=document.getElementById('jdMsg');if(m)m.textContent='Не подошло. Пароль знает главный судья и организаторы.';}}
+const JD_HASH='652d9d6293464e749cdd33e3f14ad53d1bd6b40cbf0527f95c075520c0d10aa2'; /* sha256 пароля раздела «Судьи» (выдаёт Валерий) */
+function jdUnlocked(){try{return localStorage.getItem(CFG.ls+'jd')==='v2';}catch(e){return false}}
+async function jdTry(){const v=(document.getElementById('jdPw')||{}).value||'';const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v.trim()));const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===JD_HASH){try{localStorage.setItem(CFG.ls+'jd','v2');}catch(e){}show('judges');}else{const m=document.getElementById('jdMsg');if(m)m.textContent='Не подошло. Пароль знает главный судья и организаторы.';}}
 /* v3 (26.10): перерисовать текущий раздел на месте (без прокрутки наверх); если человек печатает/выбирает — не мешаем */
 function softRender(){const a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return;
   const s=SECTIONS.find(x=>x.id===cur);if(!s||s.locked){show('overview');return;}
