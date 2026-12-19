@@ -335,9 +335,9 @@ button.go:disabled{opacity:.5;cursor:default}
  <div class="lo-kick">DOVOD · Лаборатория · вход</div>
  <div class="lo-card">
   <span class="lo-id">ПРОТОКОЛ № 000</span><span class="lo-stamp">закрыто</span>
-  <p class="lo-q">Этот протокол чист для тех,<br>кто не дал слово.</p>
+  <p class="lo-q">Этот протокол пуст для тех,<br>кто не знает нужных слов.</p>
   <button class="lo-btn" id="loBtn" type="button"></button>
-  <div class="lo-tap">нажмите, чтобы дать слово</div>
+  <div class="lo-tap">нажмите, чтобы произнести</div>
  </div>
  <div class="lo-ink" id="loInk"><div>
   <div class="ln">Господа Протокол, Выборка, Медиана и Погрешность,</div>
@@ -350,7 +350,7 @@ button.go:disabled{opacity:.5;cursor:default}
 <script>
 (function(){
   'use strict';
-  var TK='dv_lab_terms', OK='dv_lab_oath', VER='v1', OATH='Клянусь: цифры - для игры, а пароль - при себе.';
+  var TK='dv_lab_terms', OK='dv_lab_oath', VER='v1', OATH='Торжественно клянусь, что замышляю шалость, и только шалость!';
   function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function set(k){ try{ localStorage.setItem(k,VER); }catch(e){} }
   if(/[?&]terms=1/.test(location.search)){ try{ localStorage.removeItem(TK); localStorage.removeItem(OK); }catch(e){} }
