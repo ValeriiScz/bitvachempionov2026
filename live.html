@@ -213,7 +213,7 @@ const TIERC={L:'#ff4d6d',S:'#ff9f43',A:'#f5d76e',B:'#7ce6a0',C:'#7fd8ff',D:'#8e9
 const DATA={t:{},snap:''};
 const DB=(window.TOURNAMENTS_DB&&TOURNAMENTS_DB.tournaments)||[];
 /* линия в таблице: финал топ-10 (по умолчанию), у турниров без финала - призы (как в live.html) */
-const CUT={664:{n:3,lab:'призовые места'},757:{n:3,lab:'призовые места'}};
+const CUT={664:{n:3,lab:'призовые места'},757:{n:3,lab:'призовые места'},962:{n:5,lab:'призовые места'}};
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function prg(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Prague'}));}
 function stamp(){DATA.snap=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Prague'});}

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""check_cards.py · v1.0 · 2026-11-26 - автопроверка карточек и страниц турниров по канону.
+"""check_cards.py · v1.1 · 2026-12-20 - автопроверка карточек и страниц турниров по канону.
 Канон: Obsidian, «Методология сайта/11 - Канон карточки и страницы турнира». Краткая копия - CLAUDE.md, раздел «Канон карточки и страницы турнира».
 Что проверяет (ничего не правит):
   карточка в data/tournaments.js - обязательные поля по состоянию, форматы приза/дат/названия, соответствие статуса датам,
   файлы - обложка, страница, смотровая, состав, tournament_{id}.json, сила состава,
-  страница t{id}.html - свой id в CFG, своя обложка, START = start_iso, нет чужих названий из шаблона.
+  страница t{id}.html - свой id в CFG, своя обложка, START = start_iso, нет чужих названий из шаблона,
+  призовые (v1.1, 20.12, после ошибки t962: на странице остались 250/150/100 € и топ-3 от шаблона t757) - суммы и число призовых мест на странице
+  (CFG.prizeN, подпись линии, «топ-N» в меню) и линия призов в live.html / watch2.html совпадают с призом карточки.
 Выход: печать отчёта (в Actions - в сводку шага и предупреждения); с флагом --write ещё и data/cards_report.json. Код возврата 0 всегда: проверка не блокирует роботов.
 Запуск: python3 .github/scripts/check_cards.py [--today 2026-11-26] [--write]"""
 import json, re, os, io, sys, datetime, subprocess
@@ -77,8 +79,33 @@ def check(t, strength):
         if m and t.get('art') and m.group(1) != t['art']: W.append('обложка на странице (%s) и на карточке (%s) разные' % (m.group(1), t['art']))
         key = re.sub(r'[:·].*$', '', str(t.get('name') or '')).strip().split(' 20')[0]
         if key and key.lower() not in s.lower(): W.append('на странице нет названия турнира «%s» - возможно, остались тексты шаблона' % key)
+        for x in check_prizes(t, s): (W if x.endswith('проверить') else E).append(x)
         if st != 'finished' and not ex('data', 'streams_%s.json' % tid): W.append('нет data/streams_%s.json (число игр первого дня и эфиры)' % tid)
     return st, E, W
+
+def nums(txt):
+    return [int(re.sub(r'\D', '', x)) for x in re.findall(r'\d[\d ]*\d|\d', txt)]
+
+def check_prizes(t, s):
+    """Призовые на странице = призовые карточки. Места - список «1 300/1 100/900» в скобках поля prize до «+ MVP»."""
+    E = []; tid = str(t.get('id')); prize = str(t.get('prize') or '')
+    m = re.search(r'\(([^)]*)\)', prize)
+    places = nums(re.split(r'\+', m.group(1))[0]) if m and '/' in m.group(1) else []
+    lab = re.findall(r"призовые места \(([^)]*€)\)", s)
+    for x in lab:
+        if places and nums(x) != places: E.append('страница: подпись линии призов «%s» не совпадает с призом карточки %s' % (x, places))
+        if not places: E.append('страница: в подписи линии призов зашиты суммы «%s», а в карточке разбивки по местам нет - проверить' % x)
+    pn = re.search(r'prizeN:(\d+)', s)
+    if places and pn and int(pn.group(1)) != len(places): E.append('страница: CFG.prizeN=%s, а призовых мест в карточке %d' % (pn.group(1), len(places)))
+    if places:
+        for k in re.findall(r'линия призов \(топ[‑-](\d+)\)', s):
+            if int(k) != len(places): E.append('страница: в меню «линия призов (топ-%s)», а призовых мест %d' % (k, len(places)))
+        if re.search(r'single:true', s):
+            for f in ('live.html', 'watch2.html'):
+                c = re.search(r"%s:\{n:(\d+)" % tid, rd(f))
+                if not c: E.append('%s: нет линии призов для %s в CUT (покажет линию финала топ-10)' % (f, tid))
+                elif int(c.group(1)) != len(places): E.append('%s: CUT %s n=%s, а призовых мест %d' % (f, tid, c.group(1), len(places)))
+    return E
 
 def main():
     cards = load_cards()
