@@ -10,7 +10,7 @@
   "expected": 30,
   "players_confirmed": 15,
   "rating_note": "ELO/тир — markery.online, последний снимок по игроку из прошлых турниров DOVOD (не у всех есть); место — рейтинг mafgame 2026",
-  "ms_snap": "2026-12-17",
+  "ms_snap": "2026-12-21",
   "ms_ladder": {
    "L": 1950,
    "S": 1800,
@@ -44,14 +44,14 @@
    "elo_snap": "2026-09-06",
    "ms": {
     "id": 1476,
-    "rating": 1742.6,
-    "rank": 103,
+    "rating": 1742.8,
+    "rank": 104,
     "games": 237,
     "wr": 48.95,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1742.6,
-   "r_ms_rank": 103,
+   "r_ms_mmr": 1742.8,
+   "r_ms_rank": 104,
    "r_ms_tier": "A"
   },
   {
@@ -75,14 +75,14 @@
    "elo_snap": "2026-09-06",
    "ms": {
     "id": 60010,
-    "rating": 1795.5,
-    "rank": 83,
+    "rating": 1796.6,
+    "rank": 82,
     "games": 432,
     "wr": 54.17,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1795.5,
-   "r_ms_rank": 83,
+   "r_ms_mmr": 1796.6,
+   "r_ms_rank": 82,
    "r_ms_tier": "A"
   },
   {
@@ -106,13 +106,13 @@
    "elo_snap": null,
    "ms": {
     "id": 65858,
-    "rating": 1381.5,
+    "rating": 1381.8,
     "rank": null,
     "games": 82,
     "wr": 48.78,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1381.5,
+   "r_ms_mmr": 1381.8,
    "r_ms_rank": null,
    "r_ms_tier": "C"
   },
@@ -137,13 +137,13 @@
    "elo_snap": null,
    "ms": {
     "id": 46030,
-    "rating": 1609.7,
+    "rating": 1608.6,
     "rank": 186,
     "games": 263,
     "wr": 56.27,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1609.7,
+   "r_ms_mmr": 1608.6,
    "r_ms_rank": 186,
    "r_ms_tier": "B"
   },
@@ -168,14 +168,14 @@
    "elo_snap": "2026-10-15",
    "ms": {
     "id": 63564,
-    "rating": 2222.4,
-    "rank": 6,
-    "games": 534,
-    "wr": 53.93,
+    "rating": 2192.2,
+    "rank": 7,
+    "games": 546,
+    "wr": 53.85,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 2222.4,
-   "r_ms_rank": 6,
+   "r_ms_mmr": 2192.2,
+   "r_ms_rank": 7,
    "r_ms_tier": "L"
   },
   {
@@ -199,13 +199,13 @@
    "elo_snap": "2026-06-27",
    "ms": {
     "id": 1457,
-    "rating": 1297.6,
+    "rating": 1296.4,
     "rank": null,
     "games": 105,
     "wr": 44.76,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1297.6,
+   "r_ms_mmr": 1296.4,
    "r_ms_rank": null,
    "r_ms_tier": "D"
   },
@@ -230,13 +230,13 @@
    "elo_snap": "2026-06-27",
    "ms": {
     "id": 1458,
-    "rating": 1464.4,
+    "rating": 1465.9,
     "rank": null,
     "games": 127,
     "wr": 53.54,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1464.4,
+   "r_ms_mmr": 1465.9,
    "r_ms_rank": null,
    "r_ms_tier": "C"
   },
@@ -261,13 +261,13 @@
    "elo_snap": "2026-06-27",
    "ms": {
     "id": 63185,
-    "rating": 1228.0,
+    "rating": 1228.7,
     "rank": 715,
     "games": 183,
     "wr": 46.45,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1228.0,
+   "r_ms_mmr": 1228.7,
    "r_ms_rank": 715,
    "r_ms_tier": "D"
   },
@@ -292,13 +292,13 @@
    "elo_snap": "2026-10-15",
    "ms": {
     "id": 65540,
-    "rating": 1312.1,
+    "rating": 1313.0,
     "rank": null,
     "games": 97,
     "wr": 43.3,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1312.1,
+   "r_ms_mmr": 1313.0,
    "r_ms_rank": null,
    "r_ms_tier": "D"
   },
@@ -323,13 +323,13 @@
    "elo_snap": null,
    "ms": {
     "id": 66423,
-    "rating": 1443.3,
+    "rating": 1443.4,
     "rank": null,
     "games": 37,
     "wr": 54.05,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1443.3,
+   "r_ms_mmr": 1443.4,
    "r_ms_rank": null,
    "r_ms_tier": "C"
   },
@@ -392,14 +392,14 @@
    "series_score": null,
    "ms": {
     "id": 789,
-    "rating": 976.9,
-    "rank": 788,
+    "rating": 976.6,
+    "rank": 791,
     "games": 258,
     "wr": 43.8,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 976.9,
-   "r_ms_rank": 788,
+   "r_ms_mmr": 976.6,
+   "r_ms_rank": 791,
    "r_ms_tier": "E",
    "added": "2026-11-13"
   },
@@ -427,15 +427,15 @@
    "series_score": null,
    "ms": {
     "id": 63074,
-    "rating": 1824.0,
-    "rank": 70,
-    "games": 523,
-    "wr": 50.48,
+    "rating": 1783.4,
+    "rank": 86,
+    "games": 535,
+    "wr": 49.91,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1824.0,
-   "r_ms_rank": 70,
-   "r_ms_tier": "S",
+   "r_ms_mmr": 1783.4,
+   "r_ms_rank": 86,
+   "r_ms_tier": "A",
    "added": "2026-11-13"
   },
   {
@@ -462,13 +462,13 @@
    "series_score": null,
    "ms": {
     "id": 497,
-    "rating": 1396.0,
+    "rating": 1396.3,
     "rank": 498,
     "games": 174,
     "wr": 51.72,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1396.0,
+   "r_ms_mmr": 1396.3,
    "r_ms_rank": 498,
    "r_ms_tier": "C",
    "added": "2026-11-13"
@@ -497,14 +497,14 @@
    "series_score": null,
    "ms": {
     "id": 427,
-    "rating": 1170.8,
-    "rank": 737,
+    "rating": 1171.9,
+    "rank": 740,
     "games": 189,
     "wr": 43.92,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1170.8,
-   "r_ms_rank": 737,
+   "r_ms_mmr": 1171.9,
+   "r_ms_rank": 740,
    "r_ms_tier": "D",
    "added": "2026-11-13"
   }

@@ -10,7 +10,7 @@
   "expected": 30,
   "players_confirmed": 0,
   "rating_note": "Состав — заявки на mafgame (снимок 12.11: 3 заявки, подтверждённых пока нет). MMR — mafiastats.com; ELO/тир — markery.online, последний снимок по игроку.",
-  "ms_snap": "2026-12-17",
+  "ms_snap": "2026-12-21",
   "ms_ladder": {
    "L": 1950,
    "S": 1800,
@@ -47,15 +47,15 @@
    "series_score": null,
    "ms": {
     "id": 63074,
-    "rating": 1824.0,
-    "rank": 70,
-    "games": 523,
-    "wr": 50.48,
+    "rating": 1783.4,
+    "rank": 86,
+    "games": 535,
+    "wr": 49.91,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1824.0,
-   "r_ms_rank": 70,
-   "r_ms_tier": "S",
+   "r_ms_mmr": 1783.4,
+   "r_ms_rank": 86,
+   "r_ms_tier": "A",
    "r_rank": 172,
    "mk_last": "2026-11-07"
   },
@@ -83,13 +83,13 @@
    "series_score": null,
    "ms": {
     "id": 63185,
-    "rating": 1228.0,
+    "rating": 1228.7,
     "rank": 715,
     "games": 183,
     "wr": 46.45,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1228.0,
+   "r_ms_mmr": 1228.7,
    "r_ms_rank": 715,
    "r_ms_tier": "D",
    "r_rank": 8247,
@@ -119,14 +119,14 @@
    "series_score": null,
    "ms": {
     "id": 1476,
-    "rating": 1742.6,
-    "rank": 103,
+    "rating": 1742.8,
+    "rank": 104,
     "games": 237,
     "wr": 48.95,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1742.6,
-   "r_ms_rank": 103,
+   "r_ms_mmr": 1742.8,
+   "r_ms_rank": 104,
    "r_ms_tier": "A",
    "r_rank": 1641,
    "mk_last": "2026-11-07"
