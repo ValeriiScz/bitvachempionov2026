@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Лаборатория · DOVOD</title>
-<!-- lab.html v2.2 · 19.12.2026 · ссылка на документ открывается только после пароля (#doc=id, без ключа) · v2.1 · отметки читателя на карточках (интересно/читаю/прочитано, localStorage dv_lab_marks) · при первом входе: условия доступа (3 отметки) и клятва; у каждого документа своя обложка (ART[id]) · v2.0 · витрина: разделы слева, обложки-инфографика (цифры обложек - vault/lab_covers.json, шифр паролем Лаборатории), полки по разделам -->
+<!-- lab.html v2.4 · 22.12.2026 · документы на iPhone через srcdoc (blob давал белый экран), панель документа на телефоне · v2.2 · ссылка на документ открывается только после пароля (#doc=id, без ключа) · v2.1 · отметки читателя на карточках (интересно/читаю/прочитано, localStorage dv_lab_marks) · при первом входе: условия доступа (3 отметки) и клятва; у каждого документа своя обложка (ART[id]) · v2.0 · витрина: разделы слева, обложки-инфографика (цифры обложек - vault/lab_covers.json, шифр паролем Лаборатории), полки по разделам -->
 <link rel="icon" href="assets/icons/icon-32.png" sizes="32x32">
 <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
@@ -106,6 +106,7 @@ button.go:disabled{opacity:.5;cursor:default}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#12151d;border:1px solid var(--rd);color:var(--ink);font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:12px 16px;border-radius:2px;opacity:0;pointer-events:none;transition:.2s;z-index:10001}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .view.solo #vclose{display:none}
+@media (max-width:560px){ .vbar{flex-wrap:wrap;gap:8px} .vttl{order:-1;flex:1 0 100%;white-space:normal;line-height:1.35;font-size:11px} .vbtn{padding:10px 10px;min-height:40px} #vtab{display:none} }
 .view iframe{flex:1;width:100%;border:0;background:#fff}
 .load{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;
   background:rgba(5,6,10,.86);font:700 11px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--rd)}
@@ -482,7 +483,8 @@ var $=function(s){return document.querySelector(s);};
 var gate=$('#gate'), form=$('#form'), pw=$('#pw'), btn=$('#btn'), err=$('#err'), rem=$('#rem');
 var list=$('#list'), load=$('#load'), view=$('#view'), vframe=$('#vframe'), vttl=$('#vttl');
 var CRYPTO = window.crypto && window.crypto.subtle;
-var cache={}, KEYOBJ=null, PASS='', blobUrl=null, SK={}, CUR=null;
+var cache={}, KEYOBJ=null, PASS='', blobUrl=null, SK={}, CUR=null, LASTDOC='';
+var IOS=/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
 
 function b2a(b64){var s=atob(b64),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;}
 
@@ -705,10 +707,19 @@ async function copyLink(id){
 function showHtml(html,title){
     /* 19.12 v2.3: на телефоне графики документа (svg.ch) укладываются в ширину экрана, подписи крупнее и не налезают друг на друга */
     var MOB='<style id="dvMob">@media (max-width:640px){.pn{overflow-x:visible!important}svg.ch{min-width:0!important;width:100%!important;height:auto!important}svg.ch text[font-size="8.5"],svg.ch text[font-size="9"]{font-size:14px}svg.ch text[font-size="9.5"],svg.ch text[font-size="10"]{font-size:16px}svg.ch text[font-size="10.5"],svg.ch text[font-size="11"]{font-size:17px}svg.ch text[font-size="11.5"],svg.ch text[font-size="12"]{font-size:18px}}</style><script>(function(){var mq=matchMedia(\'(max-width:640px)\');function fit(){[].forEach.call(document.querySelectorAll(\'svg.ch\'),function(s){var o=s.dataset.vb||(s.dataset.vb=s.getAttribute(\'viewBox\')||\'\');if(!o)return;if(!mq.matches){s.setAttribute(\'viewBox\',o);return;}var G={};[].forEach.call(s.querySelectorAll(\'text\'),function(t){t.style.fontSize=\'\';var k=t.getAttribute(\'y\');if(k==null)return;(G[k]=G[k]||[]).push(t);});Object.keys(G).forEach(function(k){var g=G[k];if(g.length<3)return;g.sort(function(a,b){return +a.getAttribute(\'x\')-+b.getAttribute(\'x\');});var f0=parseFloat(getComputedStyle(g[0]).fontSize),fmin=parseFloat(g[0].getAttribute(\'font-size\'))||f0;for(var f=f0;f>=fmin;f-=1){var bad=false;g.forEach(function(t){t.style.fontSize=f+\'px\';});try{for(var i=1;i<g.length;i++){var a=g[i-1].getBBox(),c=g[i].getBBox();if(a.width&&c.width&&a.x+a.width+3>c.x){bad=true;break;}}}catch(e){}if(!bad)break;}});var v=o.split(/[\\s,]+/).map(Number),b;try{b=s.getBBox();}catch(e){return;}if(!b||!b.width)return;var x0=Math.min(v[0],b.x-2),y0=Math.min(v[1],b.y-2),x1=Math.max(v[0]+v[2],b.x+b.width+2),y1=Math.max(v[1]+v[3],b.y+b.height+2);s.setAttribute(\'viewBox\',[x0,y0,x1-x0,y1-y0].join(\' \'));});}function later(){requestAnimationFrame(function(){requestAnimationFrame(fit);});}addEventListener(\'load\',later);addEventListener(\'resize\',later);addEventListener(\'hashchange\',later);document.addEventListener(\'click\',later,true);document.addEventListener(\'DOMContentLoaded\',later);})();<\/script>';
-    var withBase=html.replace(/<head([^>]*)>/i, function(m){ return m+'<base href="'+location.origin+'/">'+MOB; });
-    if(blobUrl) URL.revokeObjectURL(blobUrl);
-    blobUrl=URL.createObjectURL(new Blob([withBase],{type:'text/html;charset=utf-8'}));
-    vframe.src=blobUrl; vttl.textContent=title; view.classList.add('on');
+    /* 22.12 v2.4: на iPhone/iPad (Safari и браузер Telegram) документ из blob-адреса в рамке не показывался - белый экран.
+       Там документ кладём в рамку через srcdoc; history.replaceState внутри документа на about:srcdoc падает - подменяем его сменой #хэша */
+    var HS='<script>(function(){["replaceState","pushState"].forEach(function(k){var o=history[k];history[k]=function(st,t,u){try{return o.apply(history,arguments);}catch(e){var x=String(u||""),i=x.indexOf("#");if(i>=0&&location.hash!==x.slice(i))location.hash=x.slice(i);}};});})();<\/script>';
+    var withBase=html.replace(/<head(\s[^>]*)?>/i, function(m){ return m+'<base href="'+location.origin+'/">'+HS+MOB; });
+    if(blobUrl){ URL.revokeObjectURL(blobUrl); blobUrl=null; }
+    vttl.textContent=title; view.classList.add('on');
+    var useSrcdoc=IOS || /[?&]srcdoc=1/.test(location.search);
+    if(!useSrcdoc){
+      blobUrl=URL.createObjectURL(new Blob([withBase],{type:'text/html;charset=utf-8'}));
+      vframe.removeAttribute('srcdoc'); vframe.src=blobUrl;
+      /* запасной путь: если рамка за 2,5 с осталась пустой - показываем через srcdoc */
+      var myUrl=blobUrl; setTimeout(function(){ if(blobUrl!==myUrl) return; var empty=false; try{ var d=vframe.contentDocument; empty=!d || !d.body || !d.body.children.length; }catch(e){} if(empty){ vframe.removeAttribute('src'); vframe.srcdoc=withBase; } },2500);
+    } else { vframe.removeAttribute('src'); vframe.srcdoc=withBase; LASTDOC=withBase; }
     document.body.style.overflow='hidden';
 }
 /* документ по отдельной ссылке: #doc=<id>.<ключ> - открывает только его, без пароля и без списка */
@@ -767,7 +778,7 @@ $('#vclose').addEventListener('click', function(){
 list.addEventListener('submit', function(e){ if(e.target && e.target.id==='pform'){ e.preventDefault(); unlockPriv(($('#ppw').value||'').trim()); } });
 list.addEventListener('keydown', function(e){ if(e.key==='Enter'){ if(e.target.closest('[data-mk],[data-sh],button,input')) return; var b=e.target.closest('.card,.hero'); if(b) openDoc(b.getAttribute('data-id'), b.getAttribute('data-t')); } });
 $('#vshare').addEventListener('click', function(){ if(CUR) copyLink(CUR); });
-$('#vtab').addEventListener('click', function(){ if(blobUrl) window.open(blobUrl,'_blank','noopener'); });
+$('#vtab').addEventListener('click', function(){ if(blobUrl){ window.open(blobUrl,'_blank','noopener'); return; } if(LASTDOC){ var w=window.open('','_blank'); if(w){ w.document.open(); w.document.write(LASTDOC); w.document.close(); } } });
 addEventListener('keydown', function(e){ if(e.key==='Escape' && view.classList.contains('on')) $('#vclose').click(); });
 
 /* автовход, если пароль сохранён; ссылка на один документ - в обход списка */
