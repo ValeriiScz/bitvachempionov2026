@@ -238,6 +238,14 @@ button.go:disabled{opacity:.5;cursor:default}
 .card.m-done .cv{filter:saturate(.35) brightness(.72)}
 .card.m-done .ct{color:#b8bfcb}
 .sh2{margin-top:16px}
+.mksync{margin:8px 0 12px}
+.mksb{appearance:none;width:100%;min-height:40px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:#aab1be;font:600 12.5px/1.3 Inter,system-ui,sans-serif;cursor:pointer;padding:9px 10px;text-align:left}
+.mksb:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.mksx{margin-top:8px;display:grid;grid-template-columns:1fr auto;gap:6px}
+.mksx[hidden]{display:none}
+.mksx input{min-width:0;height:40px;border:1px solid var(--line);border-radius:8px;background:#0b0d13;color:#e9edf5;font:12px var(--mono);padding:0 9px}
+.mksc{appearance:none;height:40px;border:0;border-radius:8px;background:#7fe3a1;color:#05060a;font:700 12px Inter,system-ui,sans-serif;padding:0 12px;cursor:pointer}
+.mksx p{grid-column:1/-1;margin:2px 0 0;font-size:12px;line-height:1.45;color:#8d95a3}
 .sb.mf .ic{font:800 15px/1 var(--mono)}
 @media (max-width:560px){ .mbadge{top:6px;left:6px;font-size:8.5px;padding:5px 6px} .card .cf{gap:6px} }
 .pendnote{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:#e8c9c8;background:rgba(219,81,78,.10);border:1px solid rgba(219,81,78,.35);padding:9px 11px}
@@ -652,7 +660,24 @@ function hero(d){
 /* мои отметки (19.12): у каждого читателя свои, хранятся в этом браузере */
 var MK={}; try{ MK=JSON.parse(localStorage.getItem('dv_lab_marks')||'{}')||{}; }catch(e){ MK={}; }
 var MKS=[['want','Интересно','38,224,255','M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z'],['read','Читаю','245,255,53','M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-6M20 5v13h-6'],['done','Прочитано','127,227,161','M5 12.5l4.5 4.5L19 7.5']];
-function mkSave(){ try{ localStorage.setItem('dv_lab_marks', JSON.stringify(MK)); }catch(e){} }
+function mkSave(){ try{ localStorage.setItem('dv_lab_marks', JSON.stringify(MK)); localStorage.setItem('dv_lab_marks_t', String(Date.now())); }catch(e){} mkPush(); }
+/* отметки на сервере (24.12, api/marks.js): личный код dv_lab_sync создаётся при первой отметке; перенос - ссылкой lab.html#sync=<код>.
+   Побеждает более свежая сторона целиком (время последней записи); сервер недоступен - работаем как раньше, только в браузере */
+var MKC=''; try{ MKC=localStorage.getItem('dv_lab_sync')||''; }catch(e){}
+function mkLT(){ try{ return +localStorage.getItem('dv_lab_marks_t')||0; }catch(e){ return 0; } }
+function mkCode(){ if(MKC) return MKC; var a=new Uint8Array(12), s=''; (window.crypto||window.msCrypto).getRandomValues(a); for(var i=0;i<12;i++) s+='abcdefghijklmnopqrstuvwxyz0123456789'[a[i]%36]; MKC=s; try{ localStorage.setItem('dv_lab_sync',s); }catch(e){} return s; }
+var mkTimer=null;
+function mkPush(){ clearTimeout(mkTimer); mkTimer=setTimeout(function(){ var c=mkCode(); fetch('/api/marks',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({c:c,m:MK})}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j&&j.t){ try{ localStorage.setItem('dv_lab_marks_t', String(j.t)); }catch(e){} } }).catch(function(){}); },700); }
+function mkPull(force){ if(!MKC) return Promise.resolve(); return fetch('/api/marks?c='+MKC,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(!j) return;
+    var has=Object.keys(MK).length>0, srv=j.m&&Object.keys(j.m).length>0;
+    if(force && has && srv){ var u={}; Object.keys(MK).forEach(function(k){ u[k]=MK[k]; }); Object.keys(j.m).forEach(function(k){ u[k]=j.m[k]; }); MK=u; try{ localStorage.setItem('dv_lab_marks', JSON.stringify(MK)); }catch(e){} mkPush(); }
+    else if(srv && (force || j.t>mkLT() || !has)){ MK=j.m; try{ localStorage.setItem('dv_lab_marks', JSON.stringify(MK)); localStorage.setItem('dv_lab_marks_t', String(j.t)); }catch(e){} }
+    else if(has && j.t<mkLT() || (has && !srv)){ mkPush(); }
+    if(ALL && ALL.length) draw(false);
+  }).catch(function(){}); }
+(function(){ var m=location.hash.match(/^#sync=([a-z0-9]{12})$/); if(m){ MKC=m[1]; try{ localStorage.setItem('dv_lab_sync',MKC); history.replaceState(null,'',location.pathname); }catch(e){} window.__mkForce=true; } else if(!MKC && Object.keys(MK).length){ mkPush(); }
+  try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){} })();
+function mkLink(){ return location.origin+location.pathname+'#sync='+mkCode(); }
 function mkBtns(d){ return '<span class="mk">'+MKS.map(function(m){ var on=MK[d.id]===m[0]; return '<button type="button" data-mk="'+m[0]+'" data-mid="'+esc(d.id)+'" class="'+(on?'on':'')+'" title="'+m[1]+'" aria-label="'+m[1]+'" aria-pressed="'+on+'">'+ico(m[3])+'</button>'; }).join('')+'</span>'; }
 function mkBadge(){ return '<span class="mbadge" aria-hidden="true"></span>'; }
 function mkCls(d){ return MK[d.id]?' m-'+MK[d.id]:''; }
@@ -671,6 +696,7 @@ function side(){
     h+='<button class="sb'+(CURS===s[0]?' on':'')+'" style="--c:'+s[3]+'" data-s="'+s[0]+'"><span class="ic">'+ico(s[4])+'</span><span>'+esc(s[1])+'<small>'+esc(s[2])+'</small></span><span class="cnt">'+(s[0]==='private'&&!PRIV?'&#128274;':g[s[0]].length)+'</span></button>'; });
   h+='<div class="sh sh2">Мои отметки</div>';
   MKS.concat([['none','Не отмечено','154,163,178','M5 5h14v14H5z']]).forEach(function(m){ h+='<button class="sb mf'+(CURS==='m:'+m[0]?' on':'')+'" style="--c:'+m[2]+'" data-s="m:'+m[0]+'"><span class="ic">'+ico(m[3])+'</span><span>'+m[1]+'<small>'+(m[0]==='none'?'ещё не трогал':'отмечено мной')+'</small></span><span class="cnt" data-mc="'+m[0]+'">'+mkCount(m[0])+'</span></button>'; });
+  h+='<div class="mksync"><button type="button" class="mksb" id="mksb">Перенести отметки на другое устройство</button><div class="mksx" id="mksx" hidden><input id="mksl" readonly aria-label="Ссылка для переноса отметок"><button type="button" class="mksc" id="mksc">Копировать</button><p>Откройте эту ссылку на другом устройстве - отметки станут общими. Сохраните её себе: по ней отметки вернутся, если браузер их сотрёт.</p></div></div>';
   return h+'<input class="srch" id="srch" type="search" placeholder="Поиск по названию" aria-label="Поиск">';
 }
 function mainView(q){
@@ -772,6 +798,7 @@ async function unlock(pass, silent){
     for(var ci=0;ci<cands.length&&txt===null;ci++){ try{ txt=await fetchDec('vault/idx.json', cands[ci]); pass=cands[ci]; }catch(e1){} }
     if(txt===null) throw new Error('bad');
     PASS=pass; render(JSON.parse(txt));
+    mkPull(!!window.__mkForce).then(function(){ if(window.__mkForce){ window.__mkForce=false; toast('Отметки перенесены'); } });
     if(window.dvLabGate) window.dvLabGate();
     if(PEND){ var pd=ALL.filter(function(x){ return x.id===PEND; })[0]; PEND=''; try{ history.replaceState(null,'',location.pathname); }catch(e6){} if(pd) openDoc(pd.id, pd.t); else toast('Документ по ссылке не найден'); }
     try{ if(!rem.checked && !silent) localStorage.removeItem(PKEY); var pp=localStorage.getItem(PKEY); if(pp) unlockPriv(pp, true); }catch(e5){} /* условия доступа и клятва - при первом входе по паролю */
@@ -786,6 +813,8 @@ async function unlock(pass, silent){
 
 form.addEventListener('submit', function(e){ e.preventDefault(); err.classList.remove('on'); unlock(pw.value.trim(), false); });
 list.addEventListener('click', function(e){
+  if(e.target.closest('#mksb')){ var bx=$('#mksx'); bx.hidden=!bx.hidden; if(!bx.hidden){ $('#mksl').value=mkLink(); mkPush(); $('#mksl').select(); } return; }
+  if(e.target.closest('#mksc')){ var lk=mkLink(); (navigator.clipboard?navigator.clipboard.writeText(lk):Promise.reject()).then(function(){ toast('Ссылка скопирована'); }).catch(function(){ $('#mksl').select(); toast('Выделено - скопируйте'); }); return; }
   var mb=e.target.closest('[data-mk]'); if(mb){ e.stopPropagation(); var mid=mb.getAttribute('data-mid'), mv=mb.getAttribute('data-mk'); if(MK[mid]===mv) delete MK[mid]; else MK[mid]=mv; mkSave(); mkApply(mid); toast(MK[mid]?'Отмечено: '+mkLabel(MK[mid]).toLowerCase():'Отметка снята'); return; }
   var sb=e.target.closest('[data-s]'); if(sb){ CURS=sb.getAttribute('data-s'); try{ history.replaceState(null,'',CURS==='all'||CURS.indexOf('m:')===0?location.pathname:'#s='+CURS); }catch(e2){} draw(false); return; }
   var sh=e.target.closest('[data-sh]'); if(sh){ e.stopPropagation(); copyLink(sh.getAttribute('data-sh')); return; }
