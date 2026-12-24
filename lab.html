@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Лаборатория · DOVOD</title>
-<!-- lab.html v2.4 · 22.12.2026 · документы на iPhone через srcdoc (blob давал белый экран), панель документа на телефоне · v2.2 · ссылка на документ открывается только после пароля (#doc=id, без ключа) · v2.1 · отметки читателя на карточках (интересно/читаю/прочитано, localStorage dv_lab_marks) · при первом входе: условия доступа (3 отметки) и клятва; у каждого документа своя обложка (ART[id]) · v2.0 · витрина: разделы слева, обложки-инфографика (цифры обложек - vault/lab_covers.json, шифр паролем Лаборатории), полки по разделам -->
+<!-- lab.html v2.4 · 24.12.2026 · обложка r26 · 22.12.2026 · документы на iPhone через srcdoc (blob давал белый экран), панель документа на телефоне · v2.2 · ссылка на документ открывается только после пароля (#doc=id, без ключа) · v2.1 · отметки читателя на карточках (интересно/читаю/прочитано, localStorage dv_lab_marks) · при первом входе: условия доступа (3 отметки) и клятва; у каждого документа своя обложка (ART[id]) · v2.0 · витрина: разделы слева, обложки-инфографика (цифры обложек - vault/lab_covers.json, шифр паролем Лаборатории), полки по разделам -->
 <link rel="icon" href="assets/icons/icon-32.png" sizes="32x32">
 <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
@@ -532,6 +532,8 @@ function sorted(a){ return a.slice().sort(function(x,y){ return (docDate(y)-docD
 function rnd(seed){ var x=Math.sin(seed*9301+49297)*233280; return x-Math.floor(x); }
 /* обложки v3 (19.12.2026): у каждого документа свой рисунок по смыслу (ART[id]); новый документ без рисунка получает узор, собранный из его id (не повторяется). Поле рисунка: x 200-400, y 0-225 */
 var ART={
+ r26:function(C,F,r){ var g=''; for(var i=0;i<61;i++){ var x=213+(i%13)*14.6, y=40+Math.floor(i/13)*28, on=i<10, f=on?C:F+'.22)'; g+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+f+'"/><path d="M'+(x-6)+' '+(y+15)+'a6 8 0 0 1 12 0z" fill="'+f+'"/>'; }
+   g+='<rect x="208" y="184" width="186" height="7" rx="3.5" fill="'+F+'.18)"/><rect x="208" y="184" width="100" height="7" rx="3.5" fill="'+C+'"/><text x="208" y="212" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#fff" opacity=".85">10 ИЗ 61 → 54% СОБЫТИЙ</text>'; return g; },
  r25:function(C,F,r){ var g=''; for(var i=0;i<135;i++){ var x=207+(i%15)*13.2, y=42+Math.floor(i/15)*17, on=i<38; g+='<rect x="'+x+'" y="'+y+'" width="9" height="11" rx="2" fill="'+F+(on?'.9':'.13')+')"/>'; } return g; },
  r24:function(C,F,r){ var g='', v=[['ОФЛАЙН',.42,0],['КЛУБЫ',.62,1],['ОНЛАЙН',.78,1],['ОБУЧЕНИЕ',.9,1]]; v.forEach(function(p,k){ var x=216+k*44, h=p[1]*120, y=170-h; g+='<rect x="'+x+'" y="'+y+'" width="30" height="'+h+'" rx="3" fill="'+(p[2]?C:F+'.3)')+'" opacity="'+(p[2]?(.55+k*.15):1)+'"/><text x="'+(x+15)+'" y="186" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" font-weight="700" fill="#fff" opacity=".8">'+p[0]+'</text>'; });
    g+='<line x1="208" x2="394" y1="112" y2="112" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4" opacity=".7"/><text x="394" y="106" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#fff" opacity=".85">НОЛЬ</text><text x="214" y="214" font-family="JetBrains Mono,monospace" font-size="10" fill="'+F+'.75)">4 ВЕКТОРА → БЮДЖЕТ</text>'; return g; },
