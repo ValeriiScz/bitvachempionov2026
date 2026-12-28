@@ -1,0 +1,165 @@
+/* DOVOD · api/grid.js · v1.0 · 2026-12-28
+   Закрытый раздел MAFGAME 2027: планирование турнирной сетки (страница mg2027.html).
+   Источник правды - Google-таблица «Сетка MAFGAME 2027 - рабочая копия». Сайт ходит в неё через «мост»:
+   веб-приложение Apps Script, привязанное к таблице (код - Obsidian, «Федерация MafGame/_scripts/grid_bridge_v1.0.gs»).
+   Пока мост не подключён, работает режим «черновик»: данные лежат в Redis (тот же Upstash, что у api/social.js),
+   правки помечаются и уходят в таблицу при подключении моста.
+
+   Пароль раздела - переменная окружения MG27_PASS (в репо паролей нет). Приходит в заголовке x-mg-pass.
+
+   GET  /api/grid                         → {rows, ref, ext, cfg, src:'sheet'|'cache'|'draft', bridge, t, err?}
+   POST /api/grid {op:'upsert', row, who} → то же, что GET, после записи
+   POST /api/grid {op:'delete', id, who}  → строка получает статус «удалён» (из таблицы ничего не стираем)
+   POST /api/grid {op:'cfg', cfg, who}    → параметры (лимиты, пороги)
+   POST /api/grid {op:'seed', data}       → первичная заливка черновика (только пока мост не подключён)
+   POST /api/grid {op:'bridge', url, token} → подключить мост: проверка, выгрузка правок черновика в таблицу
+   POST /api/grid {op:'unbridge'}         → отключить мост (данные остаются в таблице и в кэше)
+
+   Ключи Redis: mg27:data (JSON), mg27:bridge (JSON {url, token}), rlg:<ip> (защита от перебора пароля). */
+export const config = { runtime: 'edge' };
+
+const DATE = /^(\d{4}-\d{2}-\d{2})?$/;
+
+function env() {
+  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+  const tok = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+  return url && tok ? { url, tok } : null;
+}
+async function redis(E, cmds) {
+  const r = await fetch(E.url.replace(/\/$/, '') + '/pipeline', {
+    method: 'POST',
+    headers: { authorization: 'Bearer ' + E.tok, 'content-type': 'application/json' },
+    body: JSON.stringify(cmds)
+  });
+  if (!r.ok) throw new Error('redis ' + r.status);
+  return (await r.json()).map(x => x.result);
+}
+const J = (o, s = 200) => new Response(JSON.stringify(o), {
+  status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
+});
+function same(a, b) {
+  if (a.length !== b.length) return false;
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+const S = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
+function clean(row) {
+  const o = {};
+  o.id = S(row.id, 24).replace(/[^A-Za-z0-9-]/g, '');
+  o.start = S(row.start, 10); o.end = S(row.end, 10); o.mstart = S(row.mstart, 10); o.mend = S(row.mend, 10);
+  for (const k of ['start', 'end', 'mstart', 'mend']) if (!DATE.test(o[k])) o[k] = '';
+  if (o.start && !o.end) o.end = o.start;
+  if (o.mstart && !o.mend) o.mend = o.mstart;
+  o.name = S(row.name, 120); o.stars = S(row.stars, 1).replace(/[^0-6]/g, '');
+  o.type = S(row.type, 40); o.city = S(row.city, 60); o.country = S(row.country, 40); o.region = S(row.region, 30);
+  o.club = S(row.club, 80); o.org = S(row.org, 80); o.players = S(row.players, 16);
+  o.status = S(row.status, 24) || 'идея'; o.source = S(row.source, 60); o.comment = S(row.comment, 500);
+  return o;
+}
+async function callBridge(B, body) {
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const r = await fetch(B.url, {
+      method: 'POST', redirect: 'follow', signal: ctl.signal,
+      headers: { 'content-type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ token: B.token }, body))
+    });
+    const txt = await r.text();
+    let o = null; try { o = JSON.parse(txt); } catch (e) {}
+    if (!o) throw new Error('мост ответил не данными (' + r.status + ')');
+    if (o.err) throw new Error('мост: ' + o.err);
+    return o;
+  } finally { clearTimeout(tm); }
+}
+const pack = (d, src, B, extra) => Object.assign({
+  rows: d.rows || [], ref: d.ref || [], ext: d.ext || [], cfg: d.cfg || {}, src,
+  bridge: { on: !!B, sheet: d.sheet || '' }, t: d.t || 0
+}, extra || {});
+
+export default async function handler(req) {
+  const E = env();
+  if (!E) return J({ off: 1 }, 503);
+  const PASS = process.env.MG27_PASS || '';
+  if (!PASS) return J({ off: 1, err: 'pass' }, 503);
+  try {
+    const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'x';
+    const got = req.headers.get('x-mg-pass') || '';
+    if (!same(got, PASS)) {
+      const [cnt] = await redis(E, [['INCR', `rlg:${ip}`], ['EXPIRE', `rlg:${ip}`, 300, 'NX']]);
+      return J({ err: cnt > 12 ? 'rate' : 'auth' }, cnt > 12 ? 429 : 401);
+    }
+    const [rawD, rawB] = await redis(E, [['GET', 'mg27:data'], ['GET', 'mg27:bridge']]);
+    let D = {}; try { D = rawD ? JSON.parse(rawD) : {}; } catch (e) {}
+    let B = null; try { B = rawB ? JSON.parse(rawB) : null; } catch (e) {}
+    const save = async d => { d.t = Date.now(); await redis(E, [['SET', 'mg27:data', JSON.stringify(d)]]); return d; };
+    const fromSheet = async o => save({ rows: o.rows || [], ref: (o.ref && o.ref.length ? o.ref : D.ref) || [], ext: o.ext || [], cfg: o.cfg || {}, sheet: o.sheet || D.sheet || '' });
+
+    if (req.method === 'GET') {
+      if (!B) return J(pack(D, 'draft', B));
+      try { return J(pack(await fromSheet(await callBridge(B, { op: 'all' })), 'sheet', B)); }
+      catch (e) { return J(pack(D, 'cache', B, { err: String(e.message || e) })); }
+    }
+    if (req.method !== 'POST') return J({ err: 'method' }, 405);
+    const b = await req.json().catch(() => ({}));
+    const who = S(b.who, 40) || 'сайт';
+    const today = new Date().toISOString().slice(0, 10);
+
+    if (b.op === 'bridge') {
+      const url = S(b.url, 300), token = S(b.token, 80);
+      if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url) || token.length < 16) return J({ err: 'bad' }, 400);
+      const nb = { url, token };
+      const ping = await callBridge(nb, { op: 'ping' });
+      const dirty = (D.rows || []).filter(r => r.dirty).map(r => { const c = clean(r); c.updated = r.updated || today; c.by = r.by || who; return c; });
+      let o = dirty.length ? await callBridge(nb, { op: 'upsert', rows: dirty, who }) : null;
+      if (D.cfgDirty) o = await callBridge(nb, { op: 'cfg', cfg: D.cfg || {}, who });
+      if ((D.ref || []).length && !ping.refRows) o = await callBridge(nb, { op: 'seedRef', rows: D.ref });
+      if (!o) o = await callBridge(nb, { op: 'all' });
+      await redis(E, [['SET', 'mg27:bridge', JSON.stringify(nb)]]);
+      return J(pack(await fromSheet(o), 'sheet', nb, { pushed: dirty.length }));
+    }
+    if (b.op === 'unbridge') {
+      await redis(E, [['DEL', 'mg27:bridge']]);
+      return J(pack(D, 'draft', null));
+    }
+    if (b.op === 'seed') {
+      if (B) return J({ err: 'bridged' }, 409);
+      if ((D.rows || []).length && !b.force) return J({ err: 'exists' }, 409);
+      const d = b.data || {};
+      return J(pack(await save({
+        rows: (d.rows || []).slice(0, 800).map(r => { const c = clean(r); c.updated = S(r.updated, 10); c.by = S(r.by, 40); return c; }),
+        ref: (d.ref || []).slice(0, 800).map(r => clean(r)),
+        ext: (d.ext || []).slice(0, 300).map(r => ({ id: S(r.id, 24), start: S(r.start, 10), end: S(r.end, 10), name: S(r.name, 120), fed: S(r.fed, 30), city: S(r.city, 60), country: S(r.country, 40), region: S(r.region, 30), prec: S(r.prec, 30), comment: S(r.comment, 300) })),
+        cfg: d.cfg || {}, sheet: S(d.sheet, 200)
+      }), 'draft', B));
+    }
+    if (b.op === 'upsert') {
+      const row = clean(b.row || {});
+      if (!row.name) return J({ err: 'name' }, 400);
+      if (!row.id) row.id = 'N27-' + Date.now().toString(36).toUpperCase();
+      row.updated = today; row.by = who;
+      if (B) return J(pack(await fromSheet(await callBridge(B, { op: 'upsert', rows: [row], who })), 'sheet', B, { id: row.id }));
+      row.dirty = 1;
+      const rows = D.rows || []; const i = rows.findIndex(r => r.id === row.id);
+      if (i >= 0) rows[i] = row; else rows.push(row);
+      D.rows = rows;
+      return J(pack(await save(D), 'draft', B, { id: row.id }));
+    }
+    if (b.op === 'delete') {
+      const id = S(b.id, 24);
+      if (B) return J(pack(await fromSheet(await callBridge(B, { op: 'delete', id, who })), 'sheet', B));
+      const r = (D.rows || []).find(x => x.id === id);
+      if (r) { r.status = 'удалён'; r.updated = today; r.by = who; r.dirty = 1; }
+      return J(pack(await save(D), 'draft', B));
+    }
+    if (b.op === 'cfg') {
+      const cfg = {}; let n = 0;
+      for (const k of Object.keys(b.cfg || {})) { if (n++ > 40) break; cfg[S(k, 40)] = S(b.cfg[k], 40); }
+      if (B) return J(pack(await fromSheet(await callBridge(B, { op: 'cfg', cfg, who })), 'sheet', B));
+      D.cfg = cfg; D.cfgDirty = 1;
+      return J(pack(await save(D), 'draft', B));
+    }
+    return J({ err: 'op' }, 400);
+  } catch (e) {
+    return J({ err: 'srv', msg: String(e.message || e).slice(0, 200) }, 500);
+  }
+}
