@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- DOVOD · mg2027.html · v1.1 · 2026-12-28 (v1.1: цвет по статусу - заявка серая, предварительно жёлтая, утверждён зелёная; полоса года по статусу)
+<!-- DOVOD · mg2027.html · v1.2 · 2026-12-28 (v1.2: что меняем против заявки орга, просьба к оргу, вкладка «Оргам») (v1.1: цвет по статусу - заявка серая, предварительно жёлтая, утверждён зелёная; полоса года по статусу)
      Закрытый раздел MAFGAME 2027 (пароль проверяет сервер, api/grid.js). Сейчас внутри один инструмент: планирование турниров.
      Данные: Google-таблица «Сетка MAFGAME 2027 - рабочая копия» через api/grid.js (мост Apps Script) или черновик на сайте.
      Оглавление скрипта: 1) константы 2) даты 3) данные и API 4) расчёт пересечений 5) отрисовка вкладок 6) редактор 7) запуск -->
@@ -133,7 +133,7 @@ dialog::backdrop{background:rgba(20,22,28,.55)}
 .fg label{display:block;font-size:12px;color:var(--dim);font-weight:600}
 .fg input,.fg select,.fg textarea,.inp{width:100%;border:1px solid #cdd0d6;border-radius:7px;padding:8px 9px;margin-top:3px;background:#fff;min-height:38px;font-weight:400;color:var(--ink)}
 .fg .c2{grid-column:span 2}.fg .c4{grid-column:span 4}
-.pre{background:#f6f6f3;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:13px}
+.prev{background:#f6f6f3;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:13px}
 .gate{max-width:420px;margin:9vh auto;text-align:left}
 .hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;text-align:left;min-height:130px}
@@ -220,9 +220,11 @@ ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:4px 0}
     <label>Перенос: конец<input id="e_mend" type="date"></label>
     <label class="c2">Источник<input id="e_source" maxlength="60" placeholder="заявка орга, совет, слот"></label>
     <label class="c4">Комментарий<textarea id="e_comment" rows="2" maxlength="500"></textarea></label>
+    <label class="c4">Просьба к оргу (что просим сверх смены дат и звёзд)<input id="e_ask" maxlength="300" placeholder="например: поднять поле до 40, сменить площадку"></label>
+    <label class="c4" style="display:flex;gap:8px;align-items:center;font-weight:400;color:var(--ink)"><input id="e_told" type="checkbox" style="width:auto;min-height:0;margin:0"> оргу уже сообщили</label>
   </div>
   <datalist id="cities"></datalist>
-  <div class="pre" id="edPre"></div>
+  <div class="prev" id="edPre"></div>
   <div class="row" style="margin-top:14px;justify-content:space-between">
     <div class="row"><button class="btn pri" id="edSave" value="save">Сохранить</button><button class="btn" id="edCancel" value="cancel" formnovalidate>Отмена</button></div>
     <button class="btn" id="edDel" value="del" formnovalidate style="color:var(--err)">Убрать из сетки</button>
@@ -400,11 +402,11 @@ function render(){
     [und?'blue':'','Без даты',und,'ждут даты и города','list']
   ].map(function(k){return'<button class="kpi '+k[0]+'" data-tab="'+k[4]+'"><span class="t">'+k[1]+'</span><b>'+k[2]+'</b><span class="d">'+esc(k[3])+'</span></button>';}).join('');
   Array.prototype.forEach.call(document.querySelectorAll('.kpi'),function(b){b.onclick=function(){UI.tab=b.getAttribute('data-tab');render();};});
-  var T=[['year','Год'],['month','Месяц'],['stars','Звёзды и регионы'],['cities','Города'],['list','Список',rows.length],['issues','Проблемы',C.list.length],['set','Настройки']];
+  var T=[['year','Год'],['month','Месяц'],['stars','Звёзды и регионы'],['cities','Города'],['list','Список',rows.length],['issues','Проблемы',C.list.length],['orgs','Оргам',rows.filter(function(r){return(chText(r)||r.ask)&&r.told!=='да';}).length],['set','Настройки']];
   document.getElementById('tabs').innerHTML=T.map(function(t){return'<button class="tab'+(UI.tab===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!=null?'<i>'+t[2]+'</i>':'')+'</button>';}).join('');
   Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){b.onclick=function(){UI.tab=b.getAttribute('data-t');UI.hlWeek=-1;render();};});
   var v=document.getElementById('view');
-  v.innerHTML=({year:vYear,month:vMonth,stars:vStars,cities:vCities,list:vList,issues:vIssues,set:vSet})[UI.tab](rows);
+  v.innerHTML=({year:vYear,month:vMonth,stars:vStars,cities:vCities,list:vList,issues:vIssues,orgs:vOrgs,set:vSet})[UI.tab](rows);
   bind(v);
 }
 var SCLS={'заявка':'zay','слот':'slot','идея':'idea','утверждён':'utv','предварительно':'pre','отклонён':'otk'};
@@ -452,6 +454,8 @@ function tCard(r,x){
   if(r.mstart&&!UI.layers.moved)h+='<div class="is" style="color:var(--blue)">Запрошен перенос на '+fmtR(r.mstart,r.mend)+'</div>';
   if(x&&x.r&&eff(r).mv)h+='<div class="is" style="color:var(--blue)">Дата переноса (было '+fmtR(r.start,r.end)+')</div>';
   if(!x&&r.comment)h+='<div class="m">'+esc(r.comment)+'</div>';
+  var ct=chText(r);if(ct)h+='<div class="is" style="color:var(--over)">'+(r.told==='да'?'✓ ':'')+'Меняем: '+esc(ct)+'</div>';
+  if(r.ask)h+='<div class="is" style="color:var(--over)">'+(r.told==='да'?'✓ ':'')+'Просим: '+esc(r.ask)+'</div>';
   is.filter(function(i){return i.code!=='limit';}).slice(0,3).forEach(function(i){h+='<div class="is '+i.sev+'">'+esc(short(i,r))+'</div>';});
   return h+'</button>';
 }
@@ -547,6 +551,21 @@ function vIssues(){
   C.free.slice().sort(function(a,b){return REG.indexOf(a.reg)-REG.indexOf(b.reg)||(a.from<b.from?-1:1);}).forEach(function(f){h+='<tr><td>'+f.reg+'</td><td class="mono">'+fmtR(f.from)+'</td><td class="mono">'+fmtR(f.to)+'</td><td class="num">'+f.days+'</td></tr>';});
   return h+'</tbody></table></div></div>';
 }
+function vOrgs(rows){
+  var L=rows.filter(function(r){return chText(r)||r.ask;}),G={},h='';
+  L.forEach(function(r){var k=r.org||r.club||'организатор не указан';(G[k]=G[k]||[]).push(r);});
+  var keys=Object.keys(G).sort(function(a,b){return a.localeCompare(b,'ru');});
+  h+='<div class="card"><h2>Что сообщить организаторам - '+L.length+'</h2><div class="sub">Сюда попадают турниры, где даты или звёзды в сетке отличаются от заявки орга, заявка отклонена или записана просьба. То же самое стоит в таблице справа: колонки «Заявка», «Изменение для орга», «Просьба к оргу», «Сообщили оргу».</div></div>';
+  if(!L.length)return h+'<div class="card"><div class="sub">Пока сетка совпадает с заявками: менять у оргов нечего.</div></div>';
+  keys.forEach(function(k){
+    var open=G[k].filter(function(r){return r.told!=='да';}).length;
+    var txt=k+', по сетке MAFGAME 2027:\n'+G[k].map(function(r){var c=chText(r);return'- '+r.name+(r.city?' ('+r.city+')':'')+': '+[c,r.ask].filter(Boolean).join('; ');}).join('\n');
+    h+='<div class="card"><div class="row" style="justify-content:space-between"><h2>'+esc(k)+(open?' · не сообщили: '+open:' · всё сообщили')+'</h2><button class="btn small" data-copy="'+esc(txt)+'">Скопировать текст</button></div><div class="tbl"><table><thead><tr><th>Турнир</th><th>Орг заявил</th><th>В сетке</th><th>Что меняем</th><th>Просьба</th><th>Сообщили</th></tr></thead><tbody>';
+    G[k].forEach(function(r){h+='<tr class="click" data-id="'+esc(r.id)+'"><td><b>'+esc(r.name)+'</b><div class="sub">'+esc(r.city)+'</div></td><td class="mono">'+esc(reqText(r)||'-')+'</td><td class="mono">'+(r.status==='отклонён'?'отклонён':fmtR(r.start,r.end)+(r.stars?' · '+r.stars+'★':''))+'</td><td class="wrap" style="color:var(--over)">'+esc(chText(r))+'</td><td class="wrap">'+esc(r.ask||'')+'</td><td>'+(r.told==='да'?'<span class="pill utv">да</span>':'<span class="pill pre">нет</span>')+'</td></tr>';});
+    h+='</tbody></table></div></div>';
+  });
+  return h;
+}
 function vSet(){
   var P=[['лимит_4плюс','Лимит турниров 4★ и выше за год'],['пауза_дней','Пауза между турнирами 4★ и выше, дней'],['окно_дней','Окно плотности, дней'],['порог_звёзд','Перегруз: сумма звёзд региона в окне больше']];
   var h='<div class="card"><h2>Пороги и цели</h2><div class="sub" style="margin-bottom:10px">По ним считаются пересечения и счётчики. Значения по умолчанию - предложения из наших разборов, советом не утверждены.</div><div class="fg">';
@@ -565,6 +584,7 @@ function bind(v){
   Array.prototype.forEach.call(v.querySelectorAll('[data-id]'),function(b){b.onclick=function(e){e.stopPropagation();edit(b.getAttribute('data-id'));};});
   Array.prototype.forEach.call(v.querySelectorAll('[data-add]'),function(b){b.onclick=function(){edit(null,{start:b.getAttribute('data-add'),end:add(b.getAttribute('data-add'),1),region:b.getAttribute('data-reg')});};});
   Array.prototype.forEach.call(v.querySelectorAll('[data-sort]'),function(b){b.onclick=function(){var k=b.getAttribute('data-sort');UI.sort=UI.sort.k===k?{k:k,d:-UI.sort.d}:{k:k,d:1};render();};});
+  Array.prototype.forEach.call(v.querySelectorAll('[data-copy]'),function(b){b.onclick=function(e){e.stopPropagation();var t=b.getAttribute('data-copy');var done=function(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать текст';},1500);};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){});};});
   var q=function(id){return document.getElementById(id);};
   if(q('cityAll'))q('cityAll').onclick=function(){UI.cityAll=UI.cityAll?0:1;render();};
   if(q('cfgSave'))q('cfgSave').onclick=function(){var c=Object.assign({},S.cfg);Array.prototype.forEach.call(v.querySelectorAll('[data-cfg]'),function(i){c[i.getAttribute('data-cfg')]=i.value.trim();});q('cfgMsg').textContent='Сохраняю...';
@@ -575,24 +595,26 @@ function bind(v){
 }
 
 /* ===== 6) редактор ===== */
-var ED=null,EF=['name','start','end','stars','players','type','status','city','country','region','club','org','mstart','mend','source','comment'];
+var ED=null,EF=['name','start','end','stars','players','type','status','city','country','region','club','org','mstart','mend','source','comment','ask'];
 function fill(id,list,lab){document.getElementById(id).innerHTML=list.map(function(x){return'<option value="'+esc(x)+'">'+esc(lab?lab(x):x)+'</option>';}).join('');}
 function edit(id,preset){
   var r=id?S.rows.filter(function(x){return x.id===id;})[0]:null;
   if(id&&!r)return;
-  ED=r?Object.assign({},r):Object.assign({id:'',name:'',start:'',end:'',stars:'',players:'',type:'опен',status:'слот',city:'',country:'',region:'',club:'',org:'',mstart:'',mend:'',source:'',comment:''},preset||{});
+  ED=r?Object.assign({},r):Object.assign({id:'',name:'',start:'',end:'',stars:'',players:'',type:'опен',status:'слот',city:'',country:'',region:'',club:'',org:'',mstart:'',mend:'',source:'',comment:'',ask:'',told:''},preset||{});
   fill('e_stars',['','1','2','3','4','5','6'],function(x){return x?x+'★':'без звезды';});
   fill('e_type',TYPES.indexOf(ED.type)<0&&ED.type?TYPES.concat([ED.type]):TYPES);
   fill('e_status',STATUS.indexOf(ED.status)<0?STATUS.concat([ED.status]):STATUS,function(x){return x+(STATUS_HINT[x]?' - '+STATUS_HINT[x]:'');});
   fill('e_region',[''].concat(REG,REG_OUT),function(x){return x?x+' ('+REG_HINT[x]+')':'не выбран';});
   var cs={};Object.keys(CITY).forEach(function(c){cs[c]=1;});S.rows.concat(S.ref).forEach(function(x){if(x.city)cs[x.city]=1;});
   document.getElementById('cities').innerHTML=Object.keys(cs).sort(function(a,b){return a.localeCompare(b,'ru');}).map(function(c){return'<option value="'+esc(c)+'">';}).join('');
-  EF.forEach(function(k){document.getElementById('e_'+k).value=ED[k]||'';});
+  EF.forEach(function(k){document.getElementById('e_'+k).value=ED[k]||'';});document.getElementById('e_told').checked=ED.told==='да';
   document.getElementById('edTitle').textContent=r?'Правка: '+r.name:'Новый турнир или слот';
   document.getElementById('edDel').classList.toggle('hide',!r);
   preview();document.getElementById('dlg').showModal();
 }
-function readForm(){var o={id:ED.id};EF.forEach(function(k){o[k]=document.getElementById('e_'+k).value.trim();});if(o.start&&!o.end)o.end=o.start;return o;}
+function readForm(){var o={id:ED.id};EF.forEach(function(k){o[k]=document.getElementById('e_'+k).value.trim();});o.told=document.getElementById('e_told').checked?'да':'';if(o.start&&!o.end)o.end=o.start;return o;}
+function reqText(r){return r.rstart||r.rstars?(r.rstart?fmtR(r.rstart,r.rend):'без даты')+(r.rstars?' · '+r.rstars+'★':''):'';}
+function chText(r,o){o=o||r;var t=[];if(!r.rstart&&!r.rstars)return'';if(o.status==='отклонён')return'в сетку не берём';if(r.rstart&&(r.rstart!==o.start||(r.rend||r.rstart)!==(o.end||o.start)))t.push('даты: '+fmtR(r.rstart,r.rend)+' → '+(o.start?fmtR(o.start,o.end):'дата не назначена'));if(r.rstars&&String(r.rstars)!==String(o.stars))t.push('звёзды: '+r.rstars+'★ → '+(o.stars?o.stars+'★':'без звезды'));return t.join('; ');}
 function preview(){
   var o=readForm();o.id=o.id||'__new';
   var rows=setRows().filter(function(r){return r.id!==o.id;});
@@ -605,6 +627,7 @@ function preview(){
     var rf=S.ref.filter(function(q){return q.start&&q.status!=='отменён'&&wkIdx(add(q.start,SHIFT26))===w;});if(rf.length)h+='<div class="sub" style="margin-top:4px">В плане 2026 на этой неделе стояли: '+rf.map(function(q){return esc(q.city+' · '+q.name+' '+sn(q)+'★');}).join('; ')+'.</div>';
     if([5,6,0].indexOf(D(e.s).getUTCDay())<0)h+='<div class="is warn">Начало не в пятницу-воскресенье - проверьте дату.</div>';
   }else h+='Даты нет - строка попадёт в «Без даты».';
+  if(ED.rstart||ED.rstars){var ct=chText(ED,o);h+='<div style="margin-top:6px"><b>Орг заявил:</b> '+esc(reqText(ED))+'. '+(ct?'<span style="color:var(--over)"><b>Для орга меняется:</b> '+esc(ct)+'</span>':'Против заявки ничего не меняется.')+'</div>';}
   mine.forEach(function(i){h+='<div class="is '+i.sev+'">'+esc(i.text)+'</div>';});
   if(e.s&&!mine.length)h+='<div class="is" style="color:var(--ok)">Вопросов к этой дате нет.</div>';
   document.getElementById('edPre').innerHTML=h;
