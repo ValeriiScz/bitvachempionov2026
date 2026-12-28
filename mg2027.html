@@ -636,8 +636,19 @@ function enter(pass,who,keep){
     if(o._st===503){msg('gateMsg','Раздел ещё не включён на сервере.','err');return;}
     if(!take(o)){msg('gateMsg','Сервер не ответил. Попробуйте ещё раз.','err');return;}
     if(keep){LS.set('mg27_p',pass);}LS.set('mg27_w',who);
-    msg('gateMsg','');show(location.hash==='#plan'?'plan':'hub');if(location.hash==='#plan')render();
+    var go=function(){msg('gateMsg','');show(location.hash==='#plan'?'plan':'hub');if(location.hash==='#plan')render();};
+    if(S.src==='draft'&&!S.rows.length)return firstFill(pass).then(go,go);
+    go();
   }).catch(function(){b.disabled=false;b.textContent='Войти';msg('gateMsg','Нет связи с сервером.','err');});
+}
+/* первый вход при пустом черновике: стартовый набор (заявки на 28.12.2026) лежит зашифрованным паролем раздела */
+function firstFill(pass){
+  var ub=function(x){return Uint8Array.from(atob(x),function(c){return c.charCodeAt(0);});};
+  return fetch('vault/mg27_seed.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(o){
+    return crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']).then(function(k){
+      return crypto.subtle.deriveKey({name:'PBKDF2',salt:ub(o.s),iterations:o.it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+    }).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.i)},k,ub(o.c));});
+  }).then(function(buf){return api('POST',{op:'seed',data:JSON.parse(new TextDecoder().decode(buf))});}).then(take);
 }
 document.getElementById('gateForm').addEventListener('submit',function(e){e.preventDefault();enter(document.getElementById('gPass').value,document.getElementById('gWho').value.trim()||'совет',document.getElementById('gKeep').checked);});
 document.getElementById('goPlan').onclick=function(){location.hash='plan';show('plan');render();};
