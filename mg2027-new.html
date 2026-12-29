@@ -34,7 +34,7 @@ nav{display:flex;gap:2px;margin-top:8px;overflow-x:auto;scrollbar-width:none}nav
 nav button{border:0;background:none;padding:10px 14px 11px;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap;color:var(--dim)}
 nav button[aria-current=page]{color:var(--ink);border-color:var(--red);font-weight:600}
 nav i{font-style:normal;font-size:13px;background:var(--zayB);border-radius:9px;padding:1px 7px;margin-left:6px;color:var(--ink)}nav i.hot{background:var(--red);color:#fff}
-main{padding:18px 22px 70px;max-width:1640px;margin:0 auto}
+main{padding:18px 22px 70px;max-width:none;margin:0 auto}
 .seg{display:inline-flex;border:1px solid #b9bfc9;border-radius:8px;overflow:hidden;background:#fff}
 .seg button{border:0;background:none;padding:8px 14px;min-height:40px;border-right:1px solid var(--line)}.seg button:last-child{border:0}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 select.f,input.f{border:1px solid #b9bfc9;border-radius:8px;background:#fff;min-height:42px;padding:7px 10px}
@@ -48,7 +48,7 @@ input.f{width:200px}
 .sum button{border:0;background:none;padding:3px 0;color:var(--ink);text-decoration:underline;text-decoration-color:#b9bfc9;text-underline-offset:3px}.sum .bad{color:var(--bad);font-weight:600}
 /* год */
 .year{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media(min-width:1500px){.year{grid-template-columns:repeat(6,1fr)}}@media(max-width:1080px){.year{grid-template-columns:repeat(3,1fr)}}@media(max-width:820px){.year{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.year{grid-template-columns:1fr}}
+@media(min-width:2000px){main{max-width:2200px}.year{grid-template-columns:repeat(6,1fr)}}@media(max-width:1080px){.year{grid-template-columns:repeat(3,1fr)}}@media(max-width:820px){.year{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.year{grid-template-columns:1fr}}
 .mo{background:var(--paper);border-radius:10px;padding:10px 10px 6px;min-width:0}
 .mo>h3{padding:0 4px 6px;display:flex;justify-content:space-between;align-items:baseline}.mo>h3 button{border:0;background:none;padding:0;font-weight:600}.mo>h3 span{font-weight:400;font-size:13px;color:var(--dim)}
 .we{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px;border-top:1px solid #e8ebef;padding:4px 0;min-height:40px;border-radius:4px}
