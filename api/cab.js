@@ -1,4 +1,4 @@
-/* DOVOD · api/cab.js · v0.3 · 2026-12-30
+/* DOVOD · api/cab.js · v0.4 · 2026-12-30
    Кабинеты MAFGAME 2027: организатор, ВП региона, совет, администратор (страница mg2027-cab.html).
    Права проверяются здесь, а не на странице: чего человеку не положено видеть, то в ответ не попадает.
 
@@ -12,6 +12,7 @@
    Полная страница плана для ВП, совета и администратора (mg2027-vp.html): GET ?plan=1 (с версиями; plan=2 - без них) и любой POST с plan:1 отвечают в формате api/grid.js + cab.
         op: batch (правки плана, права на каждую строку), ver (версия, администратор), open (показать слот организаторам), stop (отменить турнир), mdel (своё сообщение совету).
    Подготовка турнира (rd у строки): ready - организатор отмечает помещение, состав и просит помощь; helped - помощь закрыта (ВП или сам организатор).
+   Дорожная карта (ck у строки): ck - отметить пункт или «не нужно», cka / ckd - свой пункт; шаблон списка общий - Redis tpl, правит администратор (tpl, tplreset), «Начать заново» его не стирает.
    Redis (префикс cab:t: на стенде, cab: в работе): rows, reqs, msgs, users, seen, ver, dec (HASH), lock:all, sv (версия стенда), rl:<uid>. */
 export const config = { runtime: 'edge' };
 
@@ -66,7 +67,7 @@ const own = (u, r) => !!r.owner && r.owner === u.uid;
 const OPEN = ['слот', 'заявка', 'предварительно', 'утверждён', 'проведён'];
 const pick = (r, k) => { const o = {}; for (const x of k) if (r[x] !== undefined && r[x] !== '') o[x] = r[x]; return o; };
 const BASE = ['id', 'start', 'end', 'stars', 'city', 'country', 'region', 'type', 'status'];
-const MINE = BASE.concat(['name', 'club', 'org', 'players', 'mg', 'mgs', 'mis', 'offer', 'wait', 'owner', 'text', 'alt', 'why', 'was', 'rd']);
+const MINE = BASE.concat(['name', 'club', 'org', 'players', 'mg', 'mgs', 'mis', 'offer', 'wait', 'owner', 'text', 'alt', 'why', 'was', 'rd', 'ck']);
 /* что из турнира видит человек; null - ничего */
 function view(u, r) {
   if (r.status === 'удалён') return null;
@@ -81,11 +82,12 @@ function view(u, r) {
 
 /* ---------- данные ---------- */
 async function readAll(E) {
-  const n = NS(), [a, b, c, d, e, src, sv] = await redis(E, [['HGETALL', n + 'rows'], ['HGETALL', n + 'reqs'], ['HGETALL', n + 'msgs'], ['HGETALL', n + 'users'], ['HGETALL', n + 'seen'], ['HMGET', 'mg27:src', 'mg', 'mp'], ['GET', n + 'sv']]);
+  const n = NS(), [a, b, c, d, e, src, sv, tp] = await redis(E, [['HGETALL', n + 'rows'], ['HGETALL', n + 'reqs'], ['HGETALL', n + 'msgs'], ['HGETALL', n + 'users'], ['HGETALL', n + 'seen'], ['HMGET', 'mg27:src', 'mg', 'mp'], ['GET', n + 'sv'], ['GET', n + 'tpl']]);
   const items = k => { try { return JSON.parse((src || [])[k] || '{}').items || []; } catch (x) { return []; } };
   const A = {}, P = {}; items(0).forEach(x => { A[x.mid] = x; }); items(1).forEach(x => { P[x.mid] = x; });
   const rows = hash(a); for (const k in rows) eff(rows[k], A, P);
-  return { sv, rows, reqs: hash(b), msgs: hash(c), users: hash(d), seen: hash(e) };
+  let tpl = TPL0; try { const x = JSON.parse(tp || 'null'); if (Array.isArray(x) && x.length) tpl = x; } catch (x) {}
+  return { sv, tpl, own0: tpl === TPL0, rows, reqs: hash(b), msgs: hash(c), users: hash(d), seen: hash(e) };
 }
 /* турнир создан на mafgame.org: одобрен там с той же датой и звёздами - у нас «утверждён» сам */
 function eff(r, A, P) {
@@ -127,7 +129,22 @@ function answer(D, u) {
   }
   msgs.sort((a, b) => a.t - b.t); feed.sort((a, b) => b.t - a.t);
   const open = u.role === 'admin' ? Object.values(D.users) : u.role === 'vp' ? Object.values(D.users).filter(x => ['org', 'new'].includes(x.role)) : [];
-  return { test: !LIVE(), me: pick(u, ['uid', 'nick', 'avatar', 'role', 'regions', 'ask']), rows, reqs, msgs, feed: feed.slice(0, 80), seen: D.seen[u.uid] || {}, users: open.map(x => pick(x, ['uid', 'nick', 'avatar', 'role', 'regions', 'ask', 'first', 'last'])), reg: REG, types: TYPES, tests: LIVE() ? undefined : TEST.map(x => pick(D.users[x.uid] || x, ['uid', 'nick', 'role'])) };
+  return { test: !LIVE(), me: pick(u, ['uid', 'nick', 'avatar', 'role', 'regions', 'ask']), rows, reqs, msgs, feed: feed.slice(0, 80), seen: D.seen[u.uid] || {}, users: open.map(x => pick(x, ['uid', 'nick', 'avatar', 'role', 'regions', 'ask', 'first', 'last'])), reg: REG, types: TYPES, tpl: D.tpl, tpl0: D.own0 ? 1 : 0, tests: LIVE() ? undefined : TEST.map(x => pick(D.users[x.uid] || x, ['uid', 'nick', 'role'])) };
+}
+
+/* ---------- дорожная карта ---------- */
+/* k - ключ, p - этап 0-5, n - название, d - дней до старта (минус) или после конца (плюс), 0 - день старта, s - от скольких звёзд, r - обязательный, a - отмечается само */
+const TPL0 = [
+  ['venue', 0, 'Помещение подтверждено', -90, 0, 1, 'venue'], ['format', 0, 'Формат, число игроков, взнос и призовые', -90], ['judges', 0, 'Главный судья и судьи столов', -90, 0, 1], ['site', 0, 'Турнир открыт на mafgame.org', -75, 0, 1, 'site'],
+  ['poster', 1, 'Афиша', -60], ['chat', 1, 'Канал или чат турнира', -60], ['post', 1, 'Пост с датой, ценой и ссылкой на запись', -60], ['fedpost', 1, 'Анонс в канале федерации', -55], ['invite', 1, 'Личные приглашения игрокам', -50],
+  ['half', 2, 'Половина состава записана', -30, 0, 0, 'crew'], ['fees', 2, 'Взносы собраны, есть список замен', -21], ['travel', 2, 'Гостям отправлено, как доехать и где жить', -30, 3], ['who', 2, 'Посты о том, кто едет', -21, 3],
+  ['roster', 3, 'Состав закрыт, рассадка готова', -5, 0, 1], ['info', 3, 'Расписание и адрес отправлены игрокам', -4], ['gear', 3, 'Столы, маски, карты, таймеры, вода', -3], ['stream', 3, 'Трансляция или запись проверена', -2, 3], ['medals', 3, 'Медали, кубки, призы', -3],
+  ['open', 4, 'Регистрация и открытие', 0], ['results', 4, 'Результаты вносятся после каждого тура', 0], ['photo', 4, 'Фото столов, победителей и общее фото', 0],
+  ['close', 5, 'Результаты проверены, турнир закрыт на mafgame.org', 2, 0, 1], ['money', 5, 'Призовые выплачены, сервисный сбор перечислен', 7, 0, 1], ['winners', 5, 'Пост с победителями и фото, пост в канале федерации', 2], ['video', 5, 'Записи игр выложены', 7, 3], ['thanks', 5, 'Спасибо судьям и игрокам, короткий опрос', 5], ['retro', 5, 'Итоги с ВП: что повторить, что исправить', 14],
+].map(x => ({ k: x[0], p: x[1], n: x[2], d: x[3], s: x[4] || 0, r: x[5] || 0, a: x[6] || '' }));
+function tplClean(L) {
+  if (!Array.isArray(L) || !L.length || L.length > 80) throw new No('В списке должно быть от 1 до 80 пунктов');
+  const seen = {}; return L.map(x => { const k = S(x && x.k, 24).replace(/[^a-z0-9_]/gi, ''), n = S(x && x.n, 90), p = Math.round(+x.p), d = Math.round(+x.d), s = Math.round(+x.s || 0); if (!n) throw new No('У пункта нет названия'); if (!k || seen[k]) throw new No('Два пункта с одним ключом'); seen[k] = 1; if (!(p >= 0 && p <= 5) || !(d >= -365 && d <= 120) || !(s >= 0 && s <= 6)) throw new No('Проверьте этап и срок: ' + n); return { k, p, n, d, s, r: x.r ? 1 : 0, a: ['venue', 'site', 'crew'].includes(x.a) ? x.a : '' }; });
 }
 
 /* ---------- подготовка турнира ---------- */
@@ -184,6 +201,14 @@ async function act(E, D, u, b) {
     const k = S(b.n, 3).replace(/\D/g, ''), w = (Array.isArray(b.w) ? b.w : []).filter(x => HELP.includes(x)), hp = !!b.help; if (hp && !w.length) throw new No('Отметьте, с чем нужна помощь'); if (hp && !why) throw new No('Напишите пару слов, чтобы стало понятно, чем помочь');
     const old = r.rd && r.rd.help; r.rd = { v, c, n: k ? +k : '', t }; if (hp) r.rd.help = { w, text: why, t: old ? old.t : t }; put(r);
     say(id, (hp ? 'Нужна помощь: ' + w.join(', ') + '. ' + why + ' ' : old ? 'Помощь больше не нужна. ' : '') + 'Подготовка: ' + VEN[v] + ', ' + CREW[c] + (k ? ', записалось ' + k + (r.players ? ' из ' + r.players : '') : '') + '.' + (!hp && why ? ' ' + why : ''), ev); }
+  else if (op === 'ck' || op === 'cka' || op === 'ckd') { const r = row(); if (!own(u, r) && !canDec(u, r)) throw new No('Список ведёт организатор турнира', 403); if (!r.owner || !['предварительно', 'утверждён', 'проведён'].includes(r.status)) throw new No('Чек-лист открывается, когда место закреплено');
+    const c = r.ck = r.ck || {}, k = S(b.k, 24); c.done = c.done || {}; c.skip = c.skip || {}; c.own = c.own || [];
+    if (op === 'cka') { const p = Math.round(+b.p); if (!why) throw new No('Напишите, что нужно сделать'); if (!(p >= 0 && p <= 5)) throw new No('Выберите этап'); if (c.own.length >= 30) throw new No('Своих пунктов уже 30'); c.own.push({ k: nid('u'), n: S(why, 90), p }); }
+    else if (op === 'ckd') { if (!c.own.some(x => x.k === k)) throw new No('Убрать можно только свой пункт'); c.own = c.own.filter(x => x.k !== k); delete c.done[k]; }
+    else { const x = D.tpl.find(z => z.k === k) || c.own.find(z => z.k === k); if (!x) throw new No('Такого пункта уже нет, обновите страницу'); if (x.a) throw new No('Этот пункт отмечается сам'); if (b.s === 'skip' && x.r) throw new No('Это обязательный пункт'); delete c.done[k]; delete c.skip[k]; if (b.s === 'done') c.done[k] = own(u, r) ? { t } : { t, by: u.nick, vp: 1 }; else if (b.s === 'skip') c.skip[k] = 1; }
+    put(r); }
+  else if (op === 'tpl') { if (u.role !== 'admin') throw new No('Общий список правит администратор', 403); W.push(['SET', n + 'tpl', JSON.stringify(tplClean(b.items))]); }
+  else if (op === 'tplreset') { if (u.role !== 'admin') throw new No('Общий список правит администратор', 403); W.push(['DEL', n + 'tpl']); }
   else if (op === 'helped') { const r = row(); if (!own(u, r) && !canDec(u, r)) throw new No('Это закрывает ВП региона или сам организатор', 403); if (!r.rd || !r.rd.help) throw new No('Просьбу уже закрыли'); if (!own(u, r) && !why) throw new No('Напишите организатору, чем помогли'); delete r.rd.help; put(r); say(id, 'Вопрос решён.' + (why ? ' ' + why : ''), ev); }
   else if (op === 'msg') { const r = row(), ch = b.ch === 'in' ? 'in' : 'org'; if (!why) throw new No('Пустое сообщение'); if (ch === 'in' ? !isAll(u) : !(own(u, r) || canDec(u, r) || reqs(r).some(q => q.uid === u.uid))) throw new No('Сюда писать нельзя', 403); let to = r.status === 'слот' && !own(u, r) && ch === 'org' ? (canDec(u, r) ? S(b.to, 40) : u.uid) : ''; say(id, why, to ? { ch, to } : { ch }); }
   else if (op === 'seen') { const s = D.seen[u.uid] || {}; row(); s[id] = t; W.push(['HSET', n + 'seen', u.uid, JSON.stringify(s)]); D.quiet = 1; }
