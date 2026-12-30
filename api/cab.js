@@ -1,4 +1,4 @@
-/* DOVOD · api/cab.js · v0.2 · 2026-12-30
+/* DOVOD · api/cab.js · v0.3 · 2026-12-30
    Кабинеты MAFGAME 2027: организатор, ВП региона, совет, администратор (страница mg2027-cab.html).
    Права проверяются здесь, а не на странице: чего человеку не положено видеть, то в ответ не попадает.
 
@@ -11,6 +11,7 @@
         decide, req, slot, drop, change - ВП своего региона и администратор; role, invite - доступы; reset - стенд заново из рабочего плана.
    Полная страница плана для ВП, совета и администратора (mg2027-vp.html): GET ?plan=1 (с версиями; plan=2 - без них) и любой POST с plan:1 отвечают в формате api/grid.js + cab.
         op: batch (правки плана, права на каждую строку), ver (версия, администратор), open (показать слот организаторам), stop (отменить турнир), mdel (своё сообщение совету).
+   Подготовка турнира (rd у строки): ready - организатор отмечает помещение, состав и просит помощь; helped - помощь закрыта (ВП или сам организатор).
    Redis (префикс cab:t: на стенде, cab: в работе): rows, reqs, msgs, users, seen, ver, dec (HASH), lock:all, sv (версия стенда), rl:<uid>. */
 export const config = { runtime: 'edge' };
 
@@ -65,7 +66,7 @@ const own = (u, r) => !!r.owner && r.owner === u.uid;
 const OPEN = ['слот', 'заявка', 'предварительно', 'утверждён', 'проведён'];
 const pick = (r, k) => { const o = {}; for (const x of k) if (r[x] !== undefined && r[x] !== '') o[x] = r[x]; return o; };
 const BASE = ['id', 'start', 'end', 'stars', 'city', 'country', 'region', 'type', 'status'];
-const MINE = BASE.concat(['name', 'club', 'org', 'players', 'mg', 'mgs', 'mis', 'offer', 'wait', 'owner', 'text', 'alt', 'why', 'was']);
+const MINE = BASE.concat(['name', 'club', 'org', 'players', 'mg', 'mgs', 'mis', 'offer', 'wait', 'owner', 'text', 'alt', 'why', 'was', 'rd']);
 /* что из турнира видит человек; null - ничего */
 function view(u, r) {
   if (r.status === 'удалён') return null;
@@ -110,10 +111,10 @@ async function seed(E) {
     { id: 'EX-3', name: 'Кубок Дуная (пример)', start: '2027-08-14', end: '2027-08-15', stars: '2', type: 'опен', city: 'Кишинёв', country: 'Молдова', region: 'Восток', status: 'заявка', owner: 't-o1', org: 'Организатор из Молдовы', players: '30', text: 'Зал на 3 стола, судей двое своих.' }
   ]; ex.forEach(r => { put[r.id] = r; });
   const t = Date.now(), m = [{ row: 'EX-3', ch: 'org', uid: 't-o1', nick: 'Организатор из Молдовы', text: 'Подал заявку: 14-15 авг, 2★', ev: 1, t: t - 7200000 }, { row: 'EX-3', ch: 'org', uid: 't-o1', nick: 'Организатор из Молдовы', text: 'Если август не подходит, могу 21-22.', t: t - 7100000 }, { row: 'EX-3', ch: 'in', uid: 't-sov', nick: 'Член совета', text: 'Август пустой, я за.', t: t - 3600000 }];
-  const cmds = [['DEL', n + 'rows', n + 'reqs', n + 'msgs', n + 'seen', n + 'users', n + 'ver', n + 'dec'], ['SET', n + 'sv', '2'], ['HSET', n + 'users', ...TEST.flatMap(u => [u.uid, JSON.stringify(u)])], ['HSET', n + 'msgs', ...m.flatMap(x => { const c = 'm' + (i++); return [c, JSON.stringify(Object.assign({ c }, x))]; })]];
+  const cmds = [['DEL', n + 'rows', n + 'reqs', n + 'msgs', n + 'seen', n + 'users', n + 'ver', n + 'dec'], ['SET', n + 'sv', '3'], ['HSET', n + 'users', ...TEST.flatMap(u => [u.uid, JSON.stringify(u)])], ['HSET', n + 'msgs', ...m.flatMap(x => { const c = 'm' + (i++); return [c, JSON.stringify(Object.assign({ c }, x))]; })]];
   if ((dc || []).length) cmds.push(['HSET', n + 'dec', ...dc]);
   const K = Object.keys(put); for (let k = 0; k < K.length; k += 40) cmds.push(['HSET', n + 'rows', ...K.slice(k, k + 40).flatMap(q => [q, JSON.stringify(put[q])])]);
-  await redis(E, cmds);
+  cmds.push(...ex4(n, t)); await redis(E, cmds);
 }
 function answer(D, u) {
   const rows = [], vis = {}; for (const k in D.rows) { const v = view(u, D.rows[k]); if (v) { rows.push(v); if (v.id === k) vis[k] = D.rows[k]; } }
@@ -127,6 +128,17 @@ function answer(D, u) {
   msgs.sort((a, b) => a.t - b.t); feed.sort((a, b) => b.t - a.t);
   const open = u.role === 'admin' ? Object.values(D.users) : u.role === 'vp' ? Object.values(D.users).filter(x => ['org', 'new'].includes(x.role)) : [];
   return { test: !LIVE(), me: pick(u, ['uid', 'nick', 'avatar', 'role', 'regions', 'ask']), rows, reqs, msgs, feed: feed.slice(0, 80), seen: D.seen[u.uid] || {}, users: open.map(x => pick(x, ['uid', 'nick', 'avatar', 'role', 'regions', 'ask', 'first', 'last'])), reg: REG, types: TYPES, tests: LIVE() ? undefined : TEST.map(x => pick(D.users[x.uid] || x, ['uid', 'nick', 'role'])) };
+}
+
+/* ---------- подготовка турнира ---------- */
+const VEN = { look: 'помещение ищет', talk: 'о помещении договаривается', ok: 'помещение есть', bad: 'с помещением проблема' };
+const CREW = { no: 'запись ещё не открыта', go: 'состав собирается по плану', slow: 'состав собирается медленно', full: 'состав собран', bad: 'состав не собирается' };
+const HELP = ['помещение', 'игроки', 'судьи', 'реклама', 'бюджет', 'другое'];
+const EX4 = { id: 'EX-4', name: 'Осенний кубок (пример)', start: '2027-10-30', end: '2027-10-31', stars: '2', type: 'опен', city: 'Бухарест', country: 'Румыния', region: 'Восток', status: 'предварительно', owner: 't-o1', org: 'Организатор из Молдовы', players: '30', text: '' };
+function ex4(n, t) {
+  const r = Object.assign({}, EX4, { rd: { v: 'ok', c: 'bad', n: 9, t: t - 5400000, help: { w: ['игроки', 'реклама'], text: 'Записалось 9 человек, местных мало. Кто может позвать игроков из соседних стран?', t: t - 5400000 } } });
+  const m = { c: 'mex4', row: 'EX-4', ch: 'org', uid: 't-o1', nick: r.org, ev: 1, t: t - 5400000, text: 'Нужна помощь: игроки, реклама. ' + r.rd.help.text };
+  return [['HSET', n + 'rows', r.id, JSON.stringify(r)], ['HSET', n + 'msgs', m.c, JSON.stringify(m)], ['SET', n + 'sv', '3']];
 }
 
 /* ---------- действия ---------- */
@@ -167,6 +179,12 @@ async function act(E, D, u, b) {
   else if (op === 'move') { const r = mineR(); if (!['предварительно', 'утверждён'].includes(r.status)) throw new No('Заявку можно изменить самому'); if (reqs(r).some(q => q.kind !== 'claim')) throw new No('Прошлая просьба ещё без ответа'); const d = dates(b, true), s0 = /^[1-4]$/.test(b.stars) ? b.stars : r.stars; if (d.start === r.start && d.end === r.end && s0 === r.stars) throw new No('Выберите новую дату или звёзды'); if (!why) throw new No('Напишите причину переноса'); const q = nid('q'); W.push(['HSET', n + 'reqs', q, JSON.stringify(Object.assign({ q, row: id, kind: 'move', uid: u.uid, nick: u.nick, stars: s0, text: why, st: 'open', t }, d))]); say(id, 'Просит перенос: ' + fr(r.start, r.end) + ' → ' + fr(d.start, d.end) + (s0 !== r.stars ? ', ' + st(r.stars) + ' → ' + st(s0) : '') + '. ' + why, ev); }
   else if (op === 'cancel') { const r = mineR(); if (!['предварительно', 'утверждён'].includes(r.status)) throw new No('Заявку можно просто отозвать'); if (reqs(r).some(q => q.kind !== 'claim')) throw new No('Прошлая просьба ещё без ответа'); if (!why) throw new No('Напишите причину'); const q = nid('q'); W.push(['HSET', n + 'reqs', q, JSON.stringify({ q, row: id, kind: 'cancel', uid: u.uid, nick: u.nick, text: why, st: 'open', t })]); say(id, 'Просит отменить турнир. ' + why, ev); }
   else if (op === 'link') { const r = row(); if (!own(u, r) && !canDec(u, r)) throw new No('Это не ваш турнир', 403); if (!['предварительно', 'утверждён'].includes(r.status)) throw new No('Сначала дождитесь ответа ВП'); const m = S(b.url, 200).match(/^(?:https?:\/\/)?(?:www\.)?mafgame\.org\/(?:[a-z]{2}\/)?tournaments\/(\d{1,7})(?:[/?#]|$)/); if (!m) throw new No('Нужна ссылка вида mafgame.org/tournaments/123'); if (Object.values(D.rows).some(x => x.id !== id && x.mg === m[1] && x.status !== 'удалён')) throw new No('Эта ссылка уже стоит у другого турнира'); r.mg = m[1]; put(r); say(id, 'Создал турнир на mafgame.org: №' + m[1], ev); }
+  else if (op === 'ready') { const r = mineR(); if (!['предварительно', 'утверждён'].includes(r.status)) throw new No('Подготовку отмечают, когда место закреплено');
+    const v = S(b.v, 5), c = S(b.c, 5); if (!VEN[v]) throw new No('Отметьте, что с помещением'); if (!CREW[c]) throw new No('Отметьте, как собирается состав');
+    const k = S(b.n, 3).replace(/\D/g, ''), w = (Array.isArray(b.w) ? b.w : []).filter(x => HELP.includes(x)), hp = !!b.help; if (hp && !w.length) throw new No('Отметьте, с чем нужна помощь'); if (hp && !why) throw new No('Напишите пару слов, чтобы стало понятно, чем помочь');
+    const old = r.rd && r.rd.help; r.rd = { v, c, n: k ? +k : '', t }; if (hp) r.rd.help = { w, text: why, t: old ? old.t : t }; put(r);
+    say(id, (hp ? 'Нужна помощь: ' + w.join(', ') + '. ' + why + ' ' : old ? 'Помощь больше не нужна. ' : '') + 'Подготовка: ' + VEN[v] + ', ' + CREW[c] + (k ? ', записалось ' + k + (r.players ? ' из ' + r.players : '') : '') + '.' + (!hp && why ? ' ' + why : ''), ev); }
+  else if (op === 'helped') { const r = row(); if (!own(u, r) && !canDec(u, r)) throw new No('Это закрывает ВП региона или сам организатор', 403); if (!r.rd || !r.rd.help) throw new No('Просьбу уже закрыли'); if (!own(u, r) && !why) throw new No('Напишите организатору, чем помогли'); delete r.rd.help; put(r); say(id, 'Вопрос решён.' + (why ? ' ' + why : ''), ev); }
   else if (op === 'msg') { const r = row(), ch = b.ch === 'in' ? 'in' : 'org'; if (!why) throw new No('Пустое сообщение'); if (ch === 'in' ? !isAll(u) : !(own(u, r) || canDec(u, r) || reqs(r).some(q => q.uid === u.uid))) throw new No('Сюда писать нельзя', 403); let to = r.status === 'слот' && !own(u, r) && ch === 'org' ? (canDec(u, r) ? S(b.to, 40) : u.uid) : ''; say(id, why, to ? { ch, to } : { ch }); }
   else if (op === 'seen') { const s = D.seen[u.uid] || {}; row(); s[id] = t; W.push(['HSET', n + 'seen', u.uid, JSON.stringify(s)]); D.quiet = 1; }
 
@@ -259,7 +277,8 @@ export default async function handler(req) {
   const E = env(); if (!E) return J({ msg: 'Хранилище не подключено' }, 503);
   try {
     let D = await readAll(E);
-    if (!LIVE() && (!D.users['t-adm'] || D.sv !== '2')) { if (!same(req.headers.get('x-mg-pass') || '', process.env.MG27_PASS || '\u0000')) return J({ msg: 'Войдите', login: !!process.env.MG_OAUTH_ID, test: !LIVE() }, 401); await seed(E); D = await readAll(E); }
+    if (!LIVE() && (!D.users['t-adm'] || !['2', '3'].includes(D.sv))) { if (!same(req.headers.get('x-mg-pass') || '', process.env.MG27_PASS || '\u0000')) return J({ msg: 'Войдите', login: !!process.env.MG_OAUTH_ID, test: !LIVE() }, 401); await seed(E); D = await readAll(E); }
+    if (!LIVE() && D.sv === '2') { await redis(E, ex4(NS(), Date.now())); D = await readAll(E); }
     let u = await who(E, req, D); if (!u) return J({ msg: 'Войдите', login: !!process.env.MG_OAUTH_ID, test: !LIVE() }, 401);
     const full = new URL(req.url).searchParams.get('plan'); if (req.method === 'GET') return J(full ? await planAns(E, D, u, full === '1') : answer(D, u));
     if (req.method !== 'POST' || req.headers.get('x-cab') !== '1') return J({ msg: 'Так нельзя' }, 405);
