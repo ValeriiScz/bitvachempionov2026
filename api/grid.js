@@ -1,4 +1,4 @@
-/* DOVOD · api/grid.js · v1.2 · 2026-12-30 (v1.2: обсуждения турниров cget/cadd/cdel; v1.1: поля «просьба к оргу» и «сообщили оргу»; что заявил орг и что меняем считает мост)
+/* DOVOD · api/grid.js · v1.3 · 2026-12-30 (v1.3: поле alt - другие возможные даты; v1.2: обсуждения турниров cget/cadd/cdel; v1.1: поля «просьба к оргу» и «сообщили оргу»; что заявил орг и что меняем считает мост)
    Закрытый раздел MAFGAME 2027: планирование турнирной сетки (страница mg2027.html).
    Источник правды - Google-таблица «Сетка MAFGAME 2027 - рабочая копия». Сайт ходит в неё через «мост»:
    веб-приложение Apps Script, привязанное к таблице (код - Obsidian, «Федерация MafGame/_scripts/grid_bridge_v1.0.gs»).
@@ -59,6 +59,7 @@ function clean(row) {
   o.club = S(row.club, 80); o.org = S(row.org, 80); o.players = S(row.players, 16);
   o.status = S(row.status, 24) || 'идея'; o.source = S(row.source, 60); o.comment = S(row.comment, 500);
   o.ask = S(row.ask, 300); o.told = S(row.told, 3) === 'да' ? 'да' : '';
+  if (row.alt !== undefined) o.alt = S(row.alt, 700).split(',').filter(d => d && DATE.test(d)).slice(0, 52).join(',');
   return o;
 }
 async function callBridge(B, body) {
