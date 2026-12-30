@@ -1,0 +1,12 @@
+{"snap":"2026-12-30","src":"imafia.org/tournaments (запланированные, офлайн) и emotion.games/ru/tournaments (запланированные, офлайн)","note":"big:0 - у iMafia без рейтинга, на плане не показываем","list":[
+{"id":"IM-2055","fed":"iMafia","name":"iMafia AML Final 2026","start":"2027-01-08","end":"2027-01-10","city":"Чикаго","country":"США","lvl":"Diamond","n":14,"big":1,"url":"https://imafia.org/tournament/2055"},
+{"id":"IM-2000","fed":"iMafia","name":"Капитанский стол 4S","start":"2027-01-14","end":"2027-01-14","city":"","country":"Польша","lvl":"без рейтинга","n":10,"big":0,"url":"https://imafia.org/tournament/2000"},
+{"id":"IM-2051","fed":"iMafia","name":"iMafia EU Final 2026","start":"2027-01-15","end":"2027-01-17","city":"Варшава","country":"Польша","lvl":"Diamond","n":10,"big":1,"url":"https://imafia.org/tournament/2051"},
+{"id":"IM-2044","fed":"iMafia","name":"öMafia Final 2026","start":"2027-01-16","end":"2027-01-16","city":"Вена","country":"Австрия","lvl":"без рейтинга","n":10,"big":0,"url":"https://imafia.org/tournament/2044"},
+{"id":"IM-2054","fed":"iMafia","name":"Coaliccia Seazons Batlle 2027","start":"2027-01-24","end":"2027-01-24","city":"Хмельницкий","country":"Украина","lvl":"без рейтинга","n":10,"big":0,"url":"https://imafia.org/tournament/2054"},
+{"id":"EG-740","fed":"EG","name":"KITCOU Final","start":"2027-01-09","end":"2027-01-10","city":"Бонн","country":"Германия","lvl":"2★","n":10,"big":1,"url":"https://emotion.games/ru/tournament/740"},
+{"id":"EG-748","fed":"EG","name":"TOP-10 EG Ukraine","start":"2027-01-29","end":"2027-01-31","city":"Винница","country":"Украина","lvl":"6★","n":10,"big":1,"url":"https://emotion.games/ru/tournament/748"},
+{"id":"EG-753","fed":"EG","name":"Prague Spring Cup 2027","start":"2027-04-10","end":"2027-04-11","city":"Прага","country":"Чехия","lvl":"2★","n":20,"big":1,"url":"https://emotion.games/ru/tournament/753"},
+{"id":"EG-755","fed":"EG","name":"Invitational 2027","start":"2027-08-06","end":"2027-08-08","city":"Амстердам","country":"Нидерланды","lvl":"3★","n":30,"big":1,"url":"https://emotion.games/ru/tournament/755"},
+{"id":"EG-754","fed":"EG","name":"Prague Autumn Cup 2027","start":"2027-09-04","end":"2027-09-05","city":"Прага","country":"Чехия","lvl":"2★","n":20,"big":1,"url":"https://emotion.games/ru/tournament/754"},
+{"id":"EG-756","fed":"EG","name":"London Unlimited 2027","start":"2027-10-23","end":"2027-10-24","city":"Лондон","country":"Великобритания","lvl":"2★","n":20,"big":1,"url":"https://emotion.games/ru/tournament/756"}]}
