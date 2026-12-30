@@ -103,7 +103,7 @@ async function im() {
   if (!L.length) throw new Error('на странице iMafia не нашёл турниров');
   const items = await each(L.filter(x => x.start.startsWith(Y + '-')), 4, async x => {
     let t = ''; try { t = un2(await get('https://imafia.org/tournament/' + x.id)); } catch (e) {}
-    const m = t.match(/(\d\d)\.(\d\d)\.(20\d\d)\s*-\s*(\d\d)\.(\d\d)\.(20\d\d)/), lvl = (t.match(/Уровень\s+(Bronze|Silver|Gold|Platinum|Diamond)/) || [])[1] || '', c = city(x.loc.split(',')[0]);
+    const m = t.match(/(\d\d)\.(\d\d)\.(20\d\d)\s*-\s*(\d\d)\.(\d\d)\.(20\d\d)/), lvl = ((m ? t.slice(m.index, m.index + 400) : t).match(/\b(Bronze|Silver|Gold|Platinum|Diamond)\b/) || [])[1] || '', c = city(x.loc.split(',')[0]);
     return { id: 'IM-' + x.id, fed: 'iMafia', name: x.name, start: x.start, end: m ? `${m[6]}-${m[5]}-${m[4]}` : x.start, city: c, country: CC[c] || '', lvl: lvl || 'без рейтинга', n: x.n, big: lvl ? 1 : 0, url: 'https://imafia.org/tournament/' + x.id };
   });
   return { items, note: `рейтинговых ${items.filter(x => x.big).length}, без рейтинга ${items.filter(x => !x.big).length} (на план не выводим)` };
