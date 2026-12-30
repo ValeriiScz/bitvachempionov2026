@@ -1,4 +1,4 @@
-/* DOVOD · api/cab.js · v0.1 · 2026-12-30
+/* DOVOD · api/cab.js · v0.2 · 2026-12-30
    Кабинеты MAFGAME 2027: организатор, ВП региона, совет, администратор (страница mg2027-cab.html).
    Права проверяются здесь, а не на странице: чего человеку не положено видеть, то в ответ не попадает.
 
@@ -9,7 +9,9 @@
    GET  /api/cab → {test, me, rows, reqs, msgs, feed, users, seen}
    POST /api/cab {op, ...} → то же, что GET. op: apply, edit, withdraw, claim, move, cancel, link, answer, msg, seen, ask - организатор;
         decide, req, slot, drop, change - ВП своего региона и администратор; role, invite - доступы; reset - стенд заново из рабочего плана.
-   Redis (префикс cab:t: на стенде, cab: в работе): rows, reqs, msgs, users, seen (HASH), lock:<id>, rl:<uid>. */
+   Полная страница плана для ВП, совета и администратора (mg2027-vp.html): GET ?plan=1 (с версиями; plan=2 - без них) и любой POST с plan:1 отвечают в формате api/grid.js + cab.
+        op: batch (правки плана, права на каждую строку), ver (версия, администратор), open (показать слот организаторам), stop (отменить турнир), mdel (своё сообщение совету).
+   Redis (префикс cab:t: на стенде, cab: в работе): rows, reqs, msgs, users, seen, ver, dec (HASH), lock:all, sv (версия стенда), rl:<uid>. */
 export const config = { runtime: 'edge' };
 
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
@@ -58,7 +60,7 @@ const st = n => +n ? n + '★' : 'без звёзд';
 
 /* ---------- права ---------- */
 const isAll = u => ['admin', 'council', 'vp'].includes(u.role);                              // видит план целиком
-const canDec = (u, r) => u.role === 'admin' || (u.role === 'vp' && r.owner !== u.uid && !!r.region && (u.regions || []).includes(r.region)); // решает; свой турнир ВП сам себе не одобряет
+const canDec = (u, r) => u.role === 'admin' || (u.role === 'vp' && !(+r.stars >= 5) && r.owner !== u.uid && !!r.region && (u.regions || []).includes(r.region)); // решает; свой турнир ВП сам себе не одобряет
 const own = (u, r) => !!r.owner && r.owner === u.uid;
 const OPEN = ['слот', 'заявка', 'предварительно', 'утверждён', 'проведён'];
 const pick = (r, k) => { const o = {}; for (const x of k) if (r[x] !== undefined && r[x] !== '') o[x] = r[x]; return o; };
@@ -69,7 +71,7 @@ function view(u, r) {
   if (r.status === 'удалён') return null;
   if (isAll(u)) return Object.assign({}, r, { dec: canDec(u, r) ? 1 : 0, own: own(u, r) ? 1 : 0 });
   if (own(u, r)) return Object.assign(pick(r, MINE), { own: 1 });
-  if (r.status === 'идея') return r.start ? { id: 'x' + r.start + r.region, start: r.start, end: r.end, region: r.region, stars: r.stars, status: 'резерв' } : null;
+  if (r.status === 'идея' || (r.status === 'слот' && !r.open)) return r.start ? { id: 'x' + r.start + r.region, start: r.start, end: r.end, region: r.region, stars: r.stars, status: 'резерв', big: +r.stars >= 5 || /winter cyprus/i.test(r.name || '') ? 1 : undefined } : null;
   if (!OPEN.includes(r.status)) return null;
   if (r.status === 'слот') return pick(r, BASE.concat(['name', 'text', 'alt']));
   if (!r.start) return null;
@@ -78,11 +80,11 @@ function view(u, r) {
 
 /* ---------- данные ---------- */
 async function readAll(E) {
-  const n = NS(), [a, b, c, d, e, src] = await redis(E, [['HGETALL', n + 'rows'], ['HGETALL', n + 'reqs'], ['HGETALL', n + 'msgs'], ['HGETALL', n + 'users'], ['HGETALL', n + 'seen'], ['HMGET', 'mg27:src', 'mg', 'mp']]);
+  const n = NS(), [a, b, c, d, e, src, sv] = await redis(E, [['HGETALL', n + 'rows'], ['HGETALL', n + 'reqs'], ['HGETALL', n + 'msgs'], ['HGETALL', n + 'users'], ['HGETALL', n + 'seen'], ['HMGET', 'mg27:src', 'mg', 'mp'], ['GET', n + 'sv']]);
   const items = k => { try { return JSON.parse((src || [])[k] || '{}').items || []; } catch (x) { return []; } };
   const A = {}, P = {}; items(0).forEach(x => { A[x.mid] = x; }); items(1).forEach(x => { P[x.mid] = x; });
   const rows = hash(a); for (const k in rows) eff(rows[k], A, P);
-  return { rows, reqs: hash(b), msgs: hash(c), users: hash(d), seen: hash(e) };
+  return { sv, rows, reqs: hash(b), msgs: hash(c), users: hash(d), seen: hash(e) };
 }
 /* турнир создан на mafgame.org: одобрен там с той же датой и звёздами - у нас «утверждён» сам */
 function eff(r, A, P) {
@@ -93,22 +95,23 @@ function eff(r, A, P) {
   return r;
 }
 async function seed(E) {
-  const n = NS(), [raw, old] = await redis(E, [['GET', 'mg27:data'], ['HKEYS', n + 'msgs']]);
+  const n = NS(), [raw, xs, dc] = await redis(E, [['GET', 'mg27:data'], ['HGETALL', 'mg27:x'], ['HGETALL', 'mg27:dec']]), X = hash(xs);
   let src = []; try { src = JSON.parse(raw || '{}').rows || []; } catch (e) {}
   const put = {}; let i = 0;
-  for (const x of src) {
+  for (const x0 of src) { const x = Object.assign({}, x0, X[x0.id] || {});
     if (!x.id || x.status === 'удалён') continue;
     const mg = (String(x.comment || '').match(/mafgame #(\d+)/) || String(x.id).match(/^M27-(\d+)$/) || [])[1] || '';
-    const r = Object.assign(pick(x, ['id', 'start', 'end', 'name', 'stars', 'type', 'city', 'country', 'region', 'club', 'org', 'players', 'status', 'alt', 'comment']), { mg, owner: x.country === 'Молдова' && x.status !== 'слот' ? 't-o1' : x.city === 'Дортмунд' ? 't-o2' : '' });
+    const r = Object.assign(pick(x, ['id', 'start', 'end', 'name', 'stars', 'type', 'city', 'country', 'region', 'club', 'org', 'players', 'status', 'alt', 'comment', 'source', 'ask', 'told', 'app', 'ser', 'fact']), { mg, owner: x.country === 'Молдова' && x.status !== 'слот' ? 't-o1' : x.city === 'Дортмунд' ? 't-o2' : '' });
     put[r.id] = r;
   }
   const ex = [
-    { id: 'EX-1', name: 'Опен в Румынии (пример)', start: '2027-04-24', end: '2027-04-25', stars: '3', type: 'опен', city: '', country: 'Румыния', region: 'Восток', status: 'слот', text: 'Нужен весенний турнир в Румынии на 30-40 игроков. Город на выбор организатора.' },
-    { id: 'EX-2', name: 'Опен в Австрии или Словакии (пример)', start: '2027-07-10', end: '2027-07-11', stars: '2', type: 'опен', city: '', country: 'Австрия', region: 'Центр', status: 'слот', text: 'Летом в регионе пусто. Подойдёт небольшой турнир на 20-30 игроков.' },
+    { id: 'EX-1', name: 'Опен в Румынии (пример)', start: '2027-04-24', end: '2027-04-25', stars: '3', type: 'опен', city: '', country: 'Румыния', region: 'Восток', status: 'слот', open: 1, text: 'Нужен весенний турнир в Румынии на 30-40 игроков. Город на выбор организатора.' },
+    { id: 'EX-2', name: 'Опен в Австрии или Словакии (пример)', start: '2027-07-10', end: '2027-07-11', stars: '2', type: 'опен', city: '', country: 'Австрия', region: 'Центр', status: 'слот', open: 1, text: 'Летом в регионе пусто. Подойдёт небольшой турнир на 20-30 игроков.' },
     { id: 'EX-3', name: 'Кубок Дуная (пример)', start: '2027-08-14', end: '2027-08-15', stars: '2', type: 'опен', city: 'Кишинёв', country: 'Молдова', region: 'Восток', status: 'заявка', owner: 't-o1', org: 'Организатор из Молдовы', players: '30', text: 'Зал на 3 стола, судей двое своих.' }
   ]; ex.forEach(r => { put[r.id] = r; });
   const t = Date.now(), m = [{ row: 'EX-3', ch: 'org', uid: 't-o1', nick: 'Организатор из Молдовы', text: 'Подал заявку: 14-15 авг, 2★', ev: 1, t: t - 7200000 }, { row: 'EX-3', ch: 'org', uid: 't-o1', nick: 'Организатор из Молдовы', text: 'Если август не подходит, могу 21-22.', t: t - 7100000 }, { row: 'EX-3', ch: 'in', uid: 't-sov', nick: 'Член совета', text: 'Август пустой, я за.', t: t - 3600000 }];
-  const cmds = [['DEL', n + 'rows', n + 'reqs', n + 'msgs', n + 'seen', n + 'users'], ['HSET', n + 'users', ...TEST.flatMap(u => [u.uid, JSON.stringify(u)])], ['HSET', n + 'msgs', ...m.flatMap(x => { const c = 'm' + (i++); return [c, JSON.stringify(Object.assign({ c }, x))]; })]];
+  const cmds = [['DEL', n + 'rows', n + 'reqs', n + 'msgs', n + 'seen', n + 'users', n + 'ver', n + 'dec'], ['SET', n + 'sv', '2'], ['HSET', n + 'users', ...TEST.flatMap(u => [u.uid, JSON.stringify(u)])], ['HSET', n + 'msgs', ...m.flatMap(x => { const c = 'm' + (i++); return [c, JSON.stringify(Object.assign({ c }, x))]; })]];
+  if ((dc || []).length) cmds.push(['HSET', n + 'dec', ...dc]);
   const K = Object.keys(put); for (let k = 0; k < K.length; k += 40) cmds.push(['HSET', n + 'rows', ...K.slice(k, k + 40).flatMap(q => [q, JSON.stringify(put[q])])]);
   await redis(E, cmds);
 }
@@ -160,7 +163,7 @@ async function act(E, D, u, b) {
   else if (op === 'edit') { const r = mineR(); if (r.status !== 'заявка' || r.wait) throw new No('После ответа ВП дату и звёзды меняют через «Попросить перенос»'); const o = form(b, u), was = fr(r.start, r.end) + ', ' + st(r.stars), now = fr(o.start, o.end) + ', ' + st(o.stars); Object.assign(r, o); delete r.offer; put(r); say(id, was === now ? 'Поправил заявку' : 'Изменил заявку: ' + was + ' → ' + now, ev); }
   else if (op === 'withdraw') { const r = mineR(); if (r.status !== 'заявка') throw new No('Отозвать можно только заявку'); r.status = 'отменён'; r.why = 'Организатор отозвал заявку'; delete r.offer; delete r.wait; put(r); say(id, 'Отозвал заявку', ev); }
   else if (op === 'answer') { const r = mineR(); if (!r.offer) throw new No('Предложения уже нет'); const f = r.offer; delete r.offer; if (b.yes) { const was = fr(r.start, r.end); r.start = f.start; r.end = f.end; if (f.stars) r.stars = f.stars; if (+r.stars >= 4 && !f.adm) r.wait = 'council'; else r.status = 'предварительно'; put(r); say(id, 'Согласился: ' + was + ' → ' + fr(r.start, r.end) + ', ' + st(r.stars), ev); } else { put(r); say(id, 'Предложенная дата не подходит' + (why ? ': ' + why : ''), ev); } }
-  else if (op === 'claim') { org(); const r = row(); if (r.status !== 'слот') throw new No('Организатора уже нашли'); if (reqs(r).some(q => q.uid === u.uid)) throw new No('Вы уже откликнулись'); if (!why) throw new No('Напишите пару слов: где и как проведёте'); const q = nid('q'); W.push(['HSET', n + 'reqs', q, JSON.stringify({ q, row: id, kind: 'claim', uid: u.uid, nick: u.nick, city: S(b.city, 60), text: why, st: 'open', t })]); say(id, 'Хочет провести' + (S(b.city, 60) ? ' (' + S(b.city, 60) + ')' : '') + ': ' + why, { ev: 1, to: u.uid }); }
+  else if (op === 'claim') { org(); const r = row(); if (r.status !== 'слот') throw new No('Организатора уже нашли'); if (!r.open) throw new No('Этот запрос ещё не открыт'); if (reqs(r).some(q => q.uid === u.uid)) throw new No('Вы уже откликнулись'); if (!why) throw new No('Напишите пару слов: где и как проведёте'); const q = nid('q'); W.push(['HSET', n + 'reqs', q, JSON.stringify({ q, row: id, kind: 'claim', uid: u.uid, nick: u.nick, city: S(b.city, 60), text: why, st: 'open', t })]); say(id, 'Хочет провести' + (S(b.city, 60) ? ' (' + S(b.city, 60) + ')' : '') + ': ' + why, { ev: 1, to: u.uid }); }
   else if (op === 'move') { const r = mineR(); if (!['предварительно', 'утверждён'].includes(r.status)) throw new No('Заявку можно изменить самому'); if (reqs(r).some(q => q.kind !== 'claim')) throw new No('Прошлая просьба ещё без ответа'); const d = dates(b, true), s0 = /^[1-4]$/.test(b.stars) ? b.stars : r.stars; if (d.start === r.start && d.end === r.end && s0 === r.stars) throw new No('Выберите новую дату или звёзды'); if (!why) throw new No('Напишите причину переноса'); const q = nid('q'); W.push(['HSET', n + 'reqs', q, JSON.stringify(Object.assign({ q, row: id, kind: 'move', uid: u.uid, nick: u.nick, stars: s0, text: why, st: 'open', t }, d))]); say(id, 'Просит перенос: ' + fr(r.start, r.end) + ' → ' + fr(d.start, d.end) + (s0 !== r.stars ? ', ' + st(r.stars) + ' → ' + st(s0) : '') + '. ' + why, ev); }
   else if (op === 'cancel') { const r = mineR(); if (!['предварительно', 'утверждён'].includes(r.status)) throw new No('Заявку можно просто отозвать'); if (reqs(r).some(q => q.kind !== 'claim')) throw new No('Прошлая просьба ещё без ответа'); if (!why) throw new No('Напишите причину'); const q = nid('q'); W.push(['HSET', n + 'reqs', q, JSON.stringify({ q, row: id, kind: 'cancel', uid: u.uid, nick: u.nick, text: why, st: 'open', t })]); say(id, 'Просит отменить турнир. ' + why, ev); }
   else if (op === 'link') { const r = row(); if (!own(u, r) && !canDec(u, r)) throw new No('Это не ваш турнир', 403); if (!['предварительно', 'утверждён'].includes(r.status)) throw new No('Сначала дождитесь ответа ВП'); const m = S(b.url, 200).match(/^(?:https?:\/\/)?(?:www\.)?mafgame\.org\/(?:[a-z]{2}\/)?tournaments\/(\d{1,7})(?:[/?#]|$)/); if (!m) throw new No('Нужна ссылка вида mafgame.org/tournaments/123'); if (Object.values(D.rows).some(x => x.id !== id && x.mg === m[1] && x.status !== 'удалён')) throw new No('Эта ссылка уже стоит у другого турнира'); r.mg = m[1]; put(r); say(id, 'Создал турнир на mafgame.org: №' + m[1], ev); }
@@ -178,14 +181,71 @@ async function act(E, D, u, b) {
     if (q.kind === 'claim') { if (r.status !== 'слот') throw new No('Организатора уже нашли'); if (yes) { r.status = 'предварительно'; r.owner = q.uid; r.org = q.nick; if (q.city) r.city = q.city; put(r); close(q, 'yes'); say(r.id, 'Проводит ' + q.nick + ': ' + fr(r.start, r.end) + '. Теперь создайте турнир на mafgame.org и вставьте ссылку здесь.', { ev: 1, to: q.uid, pub: 'Нашли организатора: ' + fr(r.start, r.end) }); reqs(r).filter(x => x.q !== q.q).forEach(x => { close(x, 'no', 'Выбрали другого организатора'); say(r.id, 'Выбрали другого организатора', { ev: 1, to: x.uid }); }); } else { close(q, 'no', why); say(r.id, 'Отклик не приняли. ' + why, { ev: 1, to: q.uid }); } }
     else if (q.kind === 'move') { if (yes) { if (+q.stars >= 4 && +r.stars < 4 && u.role !== 'admin') throw new No('Повысить до 4★ может только совет', 403); const was = fr(r.start, r.end), ws = r.stars; r.was = { start: r.start, end: r.end, stars: r.stars }; r.start = q.start; r.end = q.end; r.stars = q.stars; put(r); close(q, 'yes'); say(r.id, 'Перенос согласован: ' + was + ' → ' + fr(r.start, r.end) + (ws !== r.stars ? ', ' + st(ws) + ' → ' + st(r.stars) : '') + (r.mg ? '. Поменяйте дату и на mafgame.org' : ''), { ev: 1, pub: was + ' → ' + fr(r.start, r.end) + (ws !== r.stars ? ', ' + st(ws) + ' → ' + st(r.stars) : '') }); } else { close(q, 'no', why); say(r.id, 'Перенос не согласован. ' + why, ev); } }
     else { if (yes) { const was = fr(r.start, r.end); r.status = 'отменён'; r.why = q.text; put(r); close(q, 'yes'); say(r.id, 'Турнир отменён', { ev: 1, pub: 'Отменён, стоял на ' + was }); } else { close(q, 'no', why); say(r.id, 'Отмена не согласована. ' + why, ev); } } }
-  else if (op === 'slot') { if (!['admin', 'vp'].includes(u.role)) throw new No('Запросы создаёт ВП региона', 403); const c = S(b.country, 40), r = { id: nid('S'), status: 'слот', country: c, region: regOf(c), city: S(b.city, 60), name: S(b.name, 120) || 'Ищем организатора', type: TYPES.includes(b.type) ? b.type : 'опен', stars: /^[1-6]$/.test(b.stars) ? S(b.stars, 1) : '', text: why, owner: '' }; Object.assign(r, dates(b, false)); if (!r.region) throw new No('Выберите страну'); if (!canDec(u, r)) throw new No('Это не ваш регион', 403); if (!r.stars) throw new No('Выберите звёзды'); if (+r.stars > 3 && u.role !== 'admin') throw new No('Запрос на 4★ и выше открывает совет', 403); put(r); say(r.id, 'Открыл запрос: ищем организатора', ev); }
+  else if (op === 'slot') { if (!['admin', 'vp'].includes(u.role)) throw new No('Запросы создаёт ВП региона', 403); const c = S(b.country, 40), r = { id: nid('S'), status: 'слот', country: c, region: regOf(c), city: S(b.city, 60), name: S(b.name, 120) || 'Ищем организатора', type: TYPES.includes(b.type) ? b.type : 'опен', stars: /^[1-6]$/.test(b.stars) ? S(b.stars, 1) : '', text: why, owner: '', open: 1 }; Object.assign(r, dates(b, false)); if (!r.region) throw new No('Выберите страну'); if (!canDec(u, r)) throw new No('Это не ваш регион', 403); if (!r.stars) throw new No('Выберите звёзды'); if (+r.stars > 3 && u.role !== 'admin') throw new No('Запрос на 4★ и выше открывает совет', 403); put(r); say(r.id, 'Открыл запрос: ищем организатора', ev); }
   else if (op === 'drop') { const r = decR(); if (r.status !== 'слот') throw new No('Убрать можно только запрос без организатора'); r.status = 'отменён'; put(r); reqs(r).forEach(q => { close(q, 'no', 'Запрос сняли'); say(id, 'Запрос сняли', { ev: 1, to: q.uid }); }); }
   else if (op === 'change') { const r = decR(); if (!['предварительно', 'утверждён'].includes(r.status)) throw new No('Решите сначала по заявке'); const d = dates(b, true), s0 = /^[1-6]$/.test(b.stars) ? S(b.stars, 1) : r.stars; if (+s0 >= 4 && +s0 > +r.stars && u.role !== 'admin') throw new No('Повысить до ' + st(s0) + ' может только совет', 403); if (d.start === r.start && d.end === r.end && s0 === r.stars) throw new No('Ничего не изменилось'); if (!why) throw new No('Напишите причину, её увидит организатор'); const was = fr(r.start, r.end), ws = r.stars; r.was = { start: r.start, end: r.end, stars: r.stars }; Object.assign(r, d, { stars: s0 }); put(r); const tx = was + ' → ' + fr(r.start, r.end) + (ws !== s0 ? ', ' + st(ws) + ' → ' + st(s0) : ''); reqs(r).forEach(q => close(q, 'no', 'ВП поставил другую дату')); say(id, 'Изменил: ' + tx + '. ' + why + (r.mg ? ' Поменяйте и на mafgame.org.' : ''), { ev: 1, pub: tx }); }
+
+  else if (op === 'open') { const r = decR(); if (r.status !== 'слот') throw new No('Показывать можно только слот'); if (b.on) { if (!r.start) throw new No('Сначала поставьте дату'); if (!why) throw new No('Напишите, какой турнир нужен'); r.open = 1; r.text = why; put(r); say(id, 'Открыл запрос: ищем организатора', ev); } else { delete r.open; put(r); reqs(r).forEach(q => { close(q, 'no', 'Запрос сняли'); say(id, 'Запрос сняли', { ev: 1, to: q.uid }); }); } }
+  else if (op === 'stop') { const r = decR(); if (!['предварительно', 'утверждён'].includes(r.status)) throw new No('Этот турнир не стоит в плане'); if (!why) throw new No('Напишите причину, её увидит организатор'); const was = fr(r.start, r.end); r.status = 'отменён'; r.why = why; put(r); reqs(r).forEach(q => close(q, 'no', 'Турнир отменён')); say(id, 'Турнир отменён. ' + why, { ev: 1, pub: 'Отменён, стоял на ' + was }); }
+  else if (op === 'mdel') { const m = D.msgs[S(b.c, 40)]; if (!m || m.ev || m.ch !== 'in' || m.uid !== u.uid) throw new No('Удалить можно только своё сообщение совету', 403); W.push(['HDEL', n + 'msgs', m.c]); }
+  else if (op === 'ver') { if (u.role !== 'admin') throw new No('Версии сохраняет администратор', 403); verCmd(W, D, u, S(b.name, 80) || 'Версия', S(b.note, 400), b.auto ? 1 : 0); }
+  else if (op === 'batch') {
+    if (!['vp', 'admin'].includes(u.role)) throw new No('План меняет ВП региона или администратор', 403);
+    const list = (Array.isArray(b.rows) ? b.rows : []).slice(0, 12); D.conf = [];
+    for (const q of list) {
+      const x = tidy((q && q.row) || {}), was = q && q.was ? tidy(q.was) : null, k = S(q && q.row && q.row.id, 40).replace(/[^A-Za-z0-9_.:-]/g, ''), cur = D.rows[k]; if (!k || !x.name) throw new No('У турнира нет названия');
+      const nx = Object.assign({}, cur || { id: k, owner: '' }), busy = [], live = cur && cur.status !== 'удалён';
+      for (const f of FK) { const v = x[f], w = was ? was[f] : null, z = S(cur && cur[f], 700); if (live && was && v === w) continue; if (live && z !== v && (!was || z !== w)) busy.push(f); else nx[f] = v; }
+      if (busy.length) { D.conf.push({ id: k, name: cur.name, by: cur.by || '', f: busy }); continue; }
+      if (nx.start && !DATE.test(nx.start)) throw new No('Дата должна быть в 2027 году');
+      const no = deny(u, live ? cur : null, nx); if (no) throw new No(no, 403);
+      if (!nx.mg) { const m = (String(nx.comment || '').match(/mafgame #(\d+)/) || k.match(/^M27-(\d+)$/) || [])[1]; if (m && !Object.values(D.rows).some(r => r.id !== k && r.mg === m && r.status !== 'удалён')) nx.mg = m; }
+      if (nx.status !== 'слот') delete nx.open; nx.by = u.nick;
+      const a = live ? cur : {}, moved = a.start && nx.start && (a.start !== nx.start || a.end !== nx.end), star = a.id && S(a.stars, 1) !== S(nx.stars, 1), on = PLAN.includes(a.status), now = PLAN.includes(nx.status), T0 = [];
+      if (moved) T0.push(fr(a.start, a.end) + ' → ' + fr(nx.start, nx.end)); if (star) T0.push(st(a.stars) + ' → ' + st(nx.stars));
+      if (moved && on) nx.was = { start: a.start, end: a.end, stars: a.stars };
+      const pub = on && nx.status === 'отменён' ? 'Отменён, стоял на ' + fr(a.start, a.end) : !on && now && nx.status !== 'проведён' && nx.start ? 'Новый турнир в плане: ' + fr(nx.start, nx.end) + ', ' + st(nx.stars) : on && now && T0.length ? T0.join(', ') : '';
+      if (a.id && a.status !== nx.status) T0.push('статус ' + a.status + ' → ' + nx.status);
+      put(nx); if (T0.length || !a.id) say(k, a.id ? 'Изменил: ' + T0.join(', ') : 'Добавил в план', Object.assign({ ev: 1 }, pub ? { pub } : {}));
+      if (a.status === 'слот' && nx.status !== 'слот') reqs(nx).forEach(z => { close(z, 'no', 'Запрос сняли'); say(k, 'Запрос сняли', { ev: 1, to: z.uid }); });
+    }
+    const dc = b.dec && typeof b.dec === 'object' ? Object.keys(b.dec).slice(0, 200) : []; for (const k of dc) { const v = b.dec[k], key = S(k, 90); W.push(v ? ['HSET', n + 'dec', key, JSON.stringify({ sig: S(v.sig, 60), by: u.nick, t })] : ['HDEL', n + 'dec', key]); }
+    if (list.length) { const day = new Date(t).toISOString().slice(0, 10), [first] = await redis(E, [['SET', n + 'auto:' + day, '1', 'NX', 'EX', 172800]]); if (first) verCmd(W, D, u, 'Автокопия ' + day.split('-').reverse().join('.'), 'План до первой правки этого дня', 1); }
+  }
 
   else if (op === 'role') { const x = D.users[S(b.uid, 40)]; if (!x) throw new No('Человек не найден', 404); const role = S(b.role, 10); if (!ROLES.includes(role)) throw new No('Нет такой роли'); if (u.role === 'vp') { if (!['new', 'org'].includes(x.role) || !['new', 'org'].includes(role)) throw new No('ВП открывает и закрывает доступ только организаторам', 403); if (x.role === 'new' && x.ask && x.ask.region && !(u.regions || []).includes(x.ask.region)) throw new No('Этот организатор из другого региона', 403); if (x.role === 'org' && role === 'new' && Object.values(D.rows).some(r => r.owner === x.uid && !canDec(u, r) && OPEN.includes(r.status))) throw new No('У организатора есть турниры в другом регионе, решает администратор', 403); } else if (u.role !== 'admin') throw new No('Доступы выдаёт администратор', 403); if (x.uid === u.uid && role !== 'admin') throw new No('Себя лишить прав нельзя'); const o = Object.assign({}, x, { role, by: u.nick }); if (u.role === 'admin') o.regions = role === 'vp' ? (Array.isArray(b.regions) ? b.regions : []).filter(r => REG[r]) : []; if (role !== 'new') delete o.ask; W.push(['HSET', n + 'users', x.uid, JSON.stringify(o)]); }
   else if (op === 'invite') { if (u.role !== 'admin' && u.role !== 'vp') throw new No('Нет прав', 403); const m = S(b.url, 200).match(/^(?:https?:\/\/)?(?:www\.)?mafgame\.org\/(?:[a-z]{2}\/)?user\/(\d{1,8})(?:[/?#]|$)/); if (!m) throw new No('Нужна ссылка на профиль: mafgame.org/user/123/view'); if (D.users['mg' + m[1]]) throw new No('Этот человек уже в списке'); W.push(['HSET', n + 'users', 'mg' + m[1], JSON.stringify({ uid: 'mg' + m[1], nick: S(b.nick, 40) || 'Профиль ' + m[1], role: 'org', regions: [], by: u.nick })]); }
   else throw new No('Неизвестное действие');
-  await redis(E, W);
+  if (W.length) await redis(E, W);
+}
+
+/* ---------- полная страница плана: ВП, совет, администратор ---------- */
+const FK = ['start', 'end', 'name', 'stars', 'type', 'city', 'country', 'region', 'club', 'org', 'players', 'status', 'source', 'comment', 'ask', 'told', 'alt', 'app', 'ser', 'fact'];
+const LEN = { start: 10, end: 10, stars: 1, name: 120, comment: 500, ask: 300, alt: 700, app: 90, status: 24, players: 16, fact: 6 }, PLAN = ['предварительно', 'утверждён', 'проведён'];
+const STAT = ['слот', 'идея', 'заявка', 'предварительно', 'утверждён', 'проведён', 'отменён', 'отклонён', 'удалён'];
+function tidy(r) { const o = {}; for (const f of FK) o[f] = S(r[f], LEN[f] || 80); if (o.start && !o.end) o.end = o.start; if (!STAT.includes(o.status)) o.status = 'идея'; return o; }
+/* почему человек не может записать такую строку; пусто - может */
+function deny(u, a, b) {
+  if (a && a.owner && (a.start !== b.start || a.end !== b.end || S(a.stars, 1) !== S(b.stars, 1) || (a.status !== b.status && b.status !== 'проведён'))) return 'У турнира есть организатор: дату, звёзды и статус меняют кнопками в карточке, чтобы он увидел причину';
+  if (u.role === 'admin') return '';
+  if (+b.stars >= 5 || (a && +a.stars >= 5)) return 'Турниры 5★ и 6★ ставит федерация, это делает администратор';
+  if (a && !canDec(u, a)) return a.region ? 'Это решает ВП региона ' + a.region : 'У турнира нет региона, решает администратор';
+  if (!b.region) return 'Выберите регион'; if (!(u.regions || []).includes(b.region)) return 'Регион ' + b.region + ' не ваш';
+  if (+b.stars >= 4 && !['идея', 'заявка', 'отменён', 'отклонён', 'удалён'].includes(b.status) && !(a && +a.stars >= 4 && (a.status === b.status || PLAN.includes(a.status)))) return 'Турнир 4★ ставит в план совет. Оставьте статус «заявка» и нажмите «Я за, передать совету»';
+  return '';
+}
+function verCmd(W, D, u, name, note, auto) {
+  const t = Date.now(), id = 'v' + t.toString(36) + nid('').slice(-3);
+  W.push(['HSET', NS() + 'ver', id, JSON.stringify({ id, name, note, by: u.nick, t, auto, rows: Object.values(D.rows).filter(r => r.status !== 'удалён').map(r => Object.assign(tidy(r), { id: r.id })) })]);
+}
+async function planAns(E, D, u, vers) {
+  if (!isAll(u)) throw new No('Полный план видят ВП, совет и администратор', 403);
+  const n = NS(), [raw, dc, v0, v1] = await redis(E, [['GET', 'mg27:data'], ['HGETALL', n + 'dec']].concat(vers ? [['HGETALL', 'mg27:ver'], ['HGETALL', n + 'ver']] : []));
+  let d = {}; try { d = JSON.parse(raw || '{}'); } catch (e) {}
+  const cab = answer(D, u), rows = cab.rows; delete cab.rows;
+  const o = { rows, dec: hash(dc), ref: d.ref || [], ext: d.ext || [], cfg: {}, src: 'cab', bridge: { on: false, sheet: '' }, t: Date.now(), cab }; if (D.conf) o.conf = D.conf;
+  if (vers) o.vers = Object.values(hash(v0)).concat(Object.values(hash(v1))).sort((a, b) => a.t - b.t);
+  return o;
 }
 
 /* ---------- кто пришёл ---------- */
@@ -199,18 +259,18 @@ export default async function handler(req) {
   const E = env(); if (!E) return J({ msg: 'Хранилище не подключено' }, 503);
   try {
     let D = await readAll(E);
-    if (!LIVE() && !D.users['t-adm']) { if (!same(req.headers.get('x-mg-pass') || '', process.env.MG27_PASS || '\u0000')) return J({ msg: 'Войдите', login: !!process.env.MG_OAUTH_ID, test: !LIVE() }, 401); await seed(E); D = await readAll(E); }
+    if (!LIVE() && (!D.users['t-adm'] || D.sv !== '2')) { if (!same(req.headers.get('x-mg-pass') || '', process.env.MG27_PASS || '\u0000')) return J({ msg: 'Войдите', login: !!process.env.MG_OAUTH_ID, test: !LIVE() }, 401); await seed(E); D = await readAll(E); }
     let u = await who(E, req, D); if (!u) return J({ msg: 'Войдите', login: !!process.env.MG_OAUTH_ID, test: !LIVE() }, 401);
-    if (req.method === 'GET') return J(answer(D, u));
+    const full = new URL(req.url).searchParams.get('plan'); if (req.method === 'GET') return J(full ? await planAns(E, D, u, full === '1') : answer(D, u));
     if (req.method !== 'POST' || req.headers.get('x-cab') !== '1') return J({ msg: 'Так нельзя' }, 405);
-    const raw = await req.text(); if (raw.length > 12000) return J({ msg: 'Слишком длинно' }, 413); let b; try { b = JSON.parse(raw); } catch (e) { return J({ msg: 'Плохой запрос' }, 400); }
+    const raw = await req.text(); if (raw.length > 90000) return J({ msg: 'Слишком длинно' }, 413); let b; try { b = JSON.parse(raw); } catch (e) { return J({ msg: 'Плохой запрос' }, 400); }
     const [n, , ] = await redis(E, [['INCR', NS() + 'rl:' + u.uid], ['EXPIRE', NS() + 'rl:' + u.uid, 60]]); if (n > 90) return J({ msg: 'Слишком часто. Подождите минуту' }, 429);
-    if (b.op === 'reset') { if (LIVE() || u.role !== 'admin') return J({ msg: 'Нет прав' }, 403); await seed(E); return J(answer(await readAll(E), u)); }
-    /* один турнир одновременно меняет один человек */
-    const q = b.q && D.reqs[b.q], lk = NS() + 'lock:' + (S(q ? q.row : b.id || b.uid || u.uid, 40) || 'x'), tok = nid('k'); let got = null;
-    for (let i = 0; i < 6 && !got; i++) { [got] = await redis(E, [['SET', lk, tok, 'NX', 'PX', 6000]]); if (!got) await new Promise(r => setTimeout(r, 250)); }
-    if (!got) return J({ msg: 'Этот турнир сейчас меняет другой человек. Повторите' }, 409);
-    try { D = await readAll(E); u = D.users[u.uid] || u; await act(E, D, u, b); } finally { const [cur] = await redis(E, [['GET', lk]]); if (cur === tok) await redis(E, [['DEL', lk]]); }
-    D = await readAll(E); return J(answer(D, D.users[u.uid] || u));
+    if (b.op === 'reset') { if (LIVE() || u.role !== 'admin') return J({ msg: 'Нет прав' }, 403); await seed(E); D = await readAll(E); return J(b.plan ? await planAns(E, D, u, 1) : answer(D, u)); }
+    /* план одновременно меняет один человек: запись занимает доли секунды, остальные ждут */
+    const lk = NS() + 'lock:all', tok = nid('k'), quick = b.op === 'seen'; let got = quick;
+    for (let i = 0; i < 24 && !got; i++) { [got] = await redis(E, [['SET', lk, tok, 'NX', 'PX', 6000]]); if (!got) await new Promise(r => setTimeout(r, 90 + Math.random() * 90)); }
+    if (!got) return J({ msg: 'План сейчас меняет другой человек. Повторите' }, 409);
+    let conf; try { if (!quick) { D = await readAll(E); u = D.users[u.uid] || u; } await act(E, D, u, b); conf = D.conf; } finally { if (!quick) { const [cur] = await redis(E, [['GET', lk]]); if (cur === tok) await redis(E, [['DEL', lk]]); } }
+    D = await readAll(E); u = D.users[u.uid] || u; D.conf = conf; return J(b.plan ? await planAns(E, D, u, b.op === 'ver') : answer(D, u));
   } catch (e) { return e instanceof No ? J({ msg: e.message }, e.s) : J({ msg: 'Сервер не ответил, попробуйте ещё раз' }, 500); }
 }
