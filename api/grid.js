@@ -1,4 +1,4 @@
-/* DOVOD · api/grid.js · v1.4 · 2026-12-30 (v1.4: batch - правки пачкой с защитой от затирания, общие решения по заявкам, версии плана, автокопия раз в день; v1.3: поле alt - другие возможные даты; v1.2: обсуждения турниров cget/cadd/cdel; v1.1: поля «просьба к оргу» и «сообщили оргу»; что заявил орг и что меняем считает мост)
+/* DOVOD · api/grid.js · v1.5 · 2026-12-30 (v1.5: fast=1 - вход без ожидания таблицы; v1.4: batch - правки пачкой с защитой от затирания, общие решения по заявкам, версии плана, автокопия раз в день; v1.3: поле alt - другие возможные даты; v1.2: обсуждения турниров cget/cadd/cdel; v1.1: поля «просьба к оргу» и «сообщили оргу»; что заявил орг и что меняем считает мост)
    Закрытый раздел MAFGAME 2027: планирование турнирной сетки (страница mg2027.html).
    Источник правды - Google-таблица «Сетка MAFGAME 2027 - рабочая копия». Сайт ходит в неё через «мост»:
    веб-приложение Apps Script, привязанное к таблице (код - Obsidian, «Федерация MafGame/_scripts/grid_bridge_v1.0.gs»).
@@ -8,6 +8,7 @@
    Пароль раздела - переменная окружения MG27_PASS (в репо паролей нет). Приходит в заголовке x-mg-pass.
 
    GET  /api/grid                         → {rows, ref, ext, cfg, src:'sheet'|'cache'|'draft', bridge, t, err?}
+   GET  /api/grid?fast=1                  → то же из кэша, без обращения к таблице (fast:1)
    POST /api/grid {op:'upsert', row, who} → то же, что GET, после записи
    POST /api/grid {op:'delete', id, who}  → строка получает статус «удалён» (из таблицы ничего не стираем)
    POST /api/grid {op:'cfg', cfg, who}    → параметры (лимиты, пороги)
@@ -152,6 +153,8 @@ export default async function handler(req) {
 
     if (req.method === 'GET') {
       if (!B) return J(await plus(E, pack(D, 'draft', B)));
+      /* быстрый вход: последний сохранённый план без ожидания таблицы; страница сразу после этого сверяется */
+      if ((D.rows || []).length && new URL(req.url).searchParams.get('fast')) return J(await plus(E, pack(D, 'cache', B, { fast: 1 })));
       try { return J(await plus(E, pack(await fromSheet(await callBridge(B, { op: 'all' })), 'sheet', B))); }
       catch (e) { return J(await plus(E, pack(D, 'cache', B, { err: String(e.message || e) }))); }
     }
