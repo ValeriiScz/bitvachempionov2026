@@ -52,13 +52,17 @@ const page = h => { const m = h.match(/data-page="([^"]+)"/); if (!m) throw new 
 async function mg() {
   let L = [], last = 1;
   for (let p = 1; p <= last && p <= 30; p++) { const r = page(await get(`https://mafgame.org/tournaments?s=all&y=${Y}&page=${p}`)).search_results; if (!r || !Array.isArray(r.data)) throw new Error('в ответе mafgame.org нет списка'); last = r.last_page || 1; L.push(...r.data); }
-  const all = L.length; L = L.filter(x => x.no_of_stars > 0 && !x.online && !x.serial && String(x.start_date).startsWith(Y + '-'));
+  const all = L.length, SL = L.filter(x => x.serial && !x.online && String(x.start_date).startsWith(Y + '-')).slice(0, 400), names = {}; L.forEach(x => { if (x.serial && !x.parent_tournament_id) names[x.id] = S(x.name, 120); }); L = L.filter(x => x.no_of_stars > 0 && !x.online && !x.serial && String(x.start_date).startsWith(Y + '-'));
   const items = await each(L, 5, async x => {
     let v = {}; try { v = page(await get(`https://mafgame.org/tournaments/${x.id}/view`)).tournament || {}; } catch (e) {}
     const start = S(v.start_date || x.start_date, 10), co = country(x.country);
     return { k: 'm_' + x.id, src: 'site', mid: x.id, start, end: addD(start, Math.max(1, v.days || 2) - 1), name: S(x.name, 120), stars: String(x.no_of_stars), st: 'approved', city: city(x.city), country: co, region: region(co), row: '', type: x.no_of_stars >= 6 ? 'финал года' : kind(x.name, x.teams), org: S(v.organizer && (v.organizer.nickname || v.organizer.display_name), 80), players: S(x.expected_participants, 8) };
   });
-  return { items, note: `всего в списке сайта ${all}, со звёздами офлайн ${items.length}` };
+  /* серии: запись без parent_tournament_id - сама серия, её дата = финал; с ним - этап этой серии */
+  for (const id of [...new Set(SL.map(x => x.parent_tournament_id).filter(i => i && !names[i]))].slice(0, 40)) try { names[id] = S(page(await get(`https://mafgame.org/tournaments/${id}/view`)).tournament.name, 120); } catch (e) { names[id] = 'Серия ' + id; }
+  const series = SL.map(x => { const par = x.parent_tournament_id, start = S(x.start_date, 10), co = country(x.country); return { k: 'm_' + x.id, mid: x.id, start, end: par ? start : addD(start, 1), name: S(x.name, 120), stars: x.no_of_stars ? String(x.no_of_stars) : '', type: par ? 'серия' : 'финал серии', ser: names[par || x.id], sid: par || x.id, city: city(x.city), country: co, region: region(co), players: S(x.expected_participants, 8) }; });
+  const fin = series.filter(x => x.type !== 'серия').length;
+  return { items, series, note: `всего в списке сайта ${all}, со звёздами офлайн ${items.length}, серий ${new Set(series.map(x => x.sid)).size}: этапов ${series.length - fin}, финалов ${fin}` };
 }
 /* таблица заявок организаторов */
 const MM = ['январ', 'феврал', 'март', 'апрел', 'ма', 'июн', 'июл', 'август', 'сентябр', 'октябр', 'ноябр', 'декабр'];
@@ -130,7 +134,7 @@ export default async function handler(req) {
     if (!free) return J(Object.assign({ busy: 1 }, await state()));
     let old = null; try { old = raw ? JSON.parse(raw) : null; } catch (e) {}
     const t = Date.now(); let rec, lg;
-    try { const r = await PULL[k](E), ch = old && old.items ? diff(old.items, r.items) : null; rec = { t, by: who, n: r.items.length, note: r.note, ch, items: r.items, err: '' }; lg = { t, by: who, src: k, n: r.items.length, ch: ch ? { add: ch.add.length, mod: ch.mod.length, del: ch.del.length } : null }; }
+    try { const r = await PULL[k](E), ch = old && old.items ? diff(old.items, r.items) : null; rec = { t, by: who, n: r.items.length, note: r.note, ch, items: r.items, series: r.series, err: '' }; lg = { t, by: who, src: k, n: r.items.length, ch: ch ? { add: ch.add.length, mod: ch.mod.length, del: ch.del.length } : null }; }
     catch (e) { const er = S(e.message || e, 160); rec = Object.assign({}, old || {}, { err: er, te: t }); lg = { t, by: who, src: k, err: er }; }
     await redis(E, [['HSET', 'mg27:src', k, JSON.stringify(rec)], ['LPUSH', 'mg27:srclog', JSON.stringify(lg)], ['LTRIM', 'mg27:srclog', 0, 59]]);
     return J(await state());
