@@ -1,694 +1,443 @@
 <!doctype html>
-<!-- DOVOD · mg2027.html · v1.2 · 2026-12-28 (v1.2: что меняем против заявки орга, просьба к оргу, вкладка «Оргам») (v1.1: цвет по статусу - заявка серая, предварительно жёлтая, утверждён зелёная; полоса года по статусу)
-     Закрытый раздел MAFGAME 2027 (пароль проверяет сервер, api/grid.js). Сейчас внутри один инструмент: планирование турниров.
-     Данные: Google-таблица «Сетка MAFGAME 2027 - рабочая копия» через api/grid.js (мост Apps Script) или черновик на сайте.
-     Оглавление скрипта: 1) константы 2) даты 3) данные и API 4) расчёт пересечений 5) отрисовка вкладок 6) редактор 7) запуск -->
+<!-- DOVOD · mg2027.html · v2.0 · 2026-12-30 · план турниров MAFGAME 2027 (макет mg2027-new.html v0.7 стал рабочей страницей; прежняя - mg2027-old.html).
+     План живёт в Google-таблице: читаем и пишем через api/grid.js (batch, ver). Решения по заявкам, версии и обсуждения - на сервере, общие. Источники - api/sources.js.
+     Оглавление скрипта: 1) справочники 2) даты 3) данные и сохранение 4) проверки 5) заявки 6) версии 7) экраны 8) карточка турнира 9) запуск -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>MAFGAME 2027 - рабочий раздел</title>
+<title>MAFGAME 2027 - план турниров</title>
 <link rel="icon" href="assets/icons/icon-32.png" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f1f1ef;--panel:#fff;--ink:#22252b;--dim:#6a707c;--line:#e2e3e1;--head:#3a3e47;--gold:#f0c23a;
---s0:#e6e6e3;--s12:#c3c8d0;--s3:#8790a0;--s4:#d99a06;--s5:#a3271f;--err:#b3261e;--warn:#b25e00;--note:#5b6170;--ok:#12715b;--blue:#1f4fd8;--over:#6d28d9;--zay:#9aa1ad;--zayB:#eef0f3;--pre:#e3b505;--preB:#fff6cf;--utv:#2f9e6e;--utvB:#e2f5ea}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 Inter,-apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-.top{background:var(--head);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.top .brand{font-weight:700;letter-spacing:.14em;color:var(--gold);font-size:15px}
-.top .crumb{color:#cfd2d8;font-size:13px}
-.top .sp{flex:1}
-.top a,.top button.lnk{color:#e8eaee;background:none;border:0;font-size:13px;text-decoration:underline;padding:0}
-.wrap{max-width:1500px;margin:0 auto;padding:16px 20px 60px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
-h1{font-size:22px;margin:0 0 4px;font-weight:700}
-h2{font-size:16px;margin:0 0 10px;font-weight:700}
-h3{font-size:14px;margin:14px 0 6px;font-weight:700}
-.sub{color:var(--dim);font-size:13px}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-.btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:8px 12px;min-height:38px}
-.btn.pri{background:var(--head);color:#fff;border-color:var(--head);font-weight:600}
-.btn.gold{background:var(--gold);border-color:var(--gold);font-weight:700}
-.btn.small{padding:4px 9px;min-height:30px;font-size:13px}
-.btn:disabled{opacity:.5;cursor:default}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.chip{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 10px;font-size:13px;min-height:34px}
-.chip.on{background:var(--head);color:#fff;border-color:var(--head)}
-.lbl{font-weight:600;font-size:13px;min-width:92px}
-.sync{font-size:13px;padding:6px 10px;border-radius:7px;border:1px solid var(--line);background:#fff}
-.sync.sheet{border-color:#b7dccf;background:#edf7f3;color:var(--ok)}
-.sync.draft,.sync.cache{border-color:#edd2a4;background:#fdf5e6;color:var(--warn)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-align:left}
-.kpi b{display:block;font-size:26px;line-height:1.1;margin:4px 0}
-.kpi .t{font-size:13px;color:var(--dim)} .kpi .d{font-size:12px;color:var(--dim)}
-.kpi.err b{color:var(--err)} .kpi.warn b{color:var(--warn)} .kpi.over b{color:var(--over)} .kpi.ok b{color:var(--ok)} .kpi.blue b{color:var(--blue)}
-.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px}
-.tab{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 14px;font-weight:600;min-height:40px}
-.tab.on{background:var(--head);color:#fff;border-color:var(--head)}
-.tab i{font-style:normal;font-weight:400;opacity:.75;margin-left:4px}
-/* год */
-.strip{overflow-x:auto}
-.strip table{border-collapse:separate;border-spacing:2px}
-.strip th{font-size:12px;font-weight:600;text-align:left;padding-right:10px;white-space:nowrap}
-.strip thead td{font-size:11px;color:var(--dim);padding:0}
-.cell{width:19px;height:22px;border-radius:4px;background:var(--s0);border:2px solid transparent;padding:0;display:block;position:relative}
-.cell.s12{background:var(--s12)}.cell.s3{background:var(--s3)}.cell.s4{background:var(--s4)}.cell.s5{background:var(--s5)}
-.cell.over{border-color:var(--over)}
-.cell.bad:after,.cell.att:after{content:"";position:absolute;left:1px;right:1px;bottom:-6px;height:3px;border-radius:2px;background:var(--err)}
-.cell.att:after{background:var(--warn)}
-.cell.ext{background:#c9d6f5}.cell.ref{background:#d9d9d4}
-.cell.cur{outline:2px solid var(--ink);outline-offset:1px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin:12px 0 0}
-.legend span{display:inline-flex;align-items:center;gap:5px}
-.legend i{width:13px;height:13px;border-radius:3px;display:inline-block;background:var(--s0)}
-.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
-.mcard{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;text-align:left;display:block;width:100%}
-.mcard:hover{border-color:#9aa0ab}
-.mcard h4{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between}
-.mcard h4 span{font-weight:400;color:var(--dim);font-size:12px}
-.ev{display:flex;gap:6px;align-items:baseline;font-size:12.5px;margin:2px 0}
-.ev .dt{color:var(--dim);min-width:44px;font-family:"JetBrains Mono",monospace;font-size:11.5px}
-.st{display:inline-block;min-width:26px;text-align:center;border-radius:4px;padding:0 4px;font-weight:700;font-size:12px;background:var(--s12);color:#22252b}
-.st.s3{background:var(--s3);color:#fff}.st.s4{background:var(--s4);color:#fff}.st.s5{background:var(--s5);color:#fff}.st.s0{background:#eee;color:var(--dim)}
-/* месяц */
-.mgrid{overflow-x:auto}
-.mgrid table{border-collapse:collapse;width:100%;min-width:980px;table-layout:fixed}
-.mgrid th{font-size:13px;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);color:var(--dim)}
-.mgrid td{vertical-align:top;padding:8px;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
-.mgrid td:first-child{border-left:0;width:150px}
-.mgrid tr.hl td{background:#fbf7e9}
-.wk{font-weight:600;font-size:13px}.wk small{display:block;font-weight:400;color:var(--dim)}
-.wkn{font-size:12px;margin-top:4px}
-.tc{border:1.5px solid #cfd3d9;border-radius:8px;padding:7px 9px;margin-bottom:6px;background:#fff;text-align:left;display:block;width:100%;position:relative}
-.tc:hover{box-shadow:0 2px 8px rgba(0,0,0,.10)}
-.tc .h{font-weight:700;font-size:13px;padding-right:34px;line-height:1.25}
-.tc .h em{font-style:normal;font-weight:500}
-.tc .m{font-size:12px;color:var(--dim)}
-.tc .st{position:absolute;right:7px;top:7px}
-.tc .is{font-size:12px;margin-top:3px;line-height:1.3}
-.is.err{color:var(--err)}.is.warn{color:var(--warn)}.is.note{color:var(--note)}
-.tc.zay{background:var(--zayB);border-color:var(--zay)}.tc.pre{background:var(--preB);border-color:var(--pre)}.tc.utv{background:var(--utvB);border-color:var(--utv)}
-.tc.slot,.tc.idea{border-style:dotted;background:#fff}.tc.otk{opacity:.55;text-decoration:line-through}
-.tc.e-err{box-shadow:0 0 0 2px var(--err)}.tc.e-warn{box-shadow:0 0 0 2px var(--warn)}
-.sd{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid #b9bec7;background:#fff;flex:none;margin-right:2px;vertical-align:-1px}
-.sd.zay{background:var(--zay);border-color:var(--zay)}.sd.pre{background:var(--pre);border-color:var(--pre)}.sd.utv{background:var(--utv);border-color:var(--utv)}.sd.otk{background:#e9b3ae;border-color:#e9b3ae}
-.cell.c-zay{background:var(--zay)}.cell.c-pre{background:var(--pre)}.cell.c-utv{background:var(--utv)}.cell.c-idea{background:#fff;border:2px dotted #a7adb8}
-.pill{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12px;border:1px solid var(--line)}
-.pill.zay{background:var(--zayB);border-color:var(--zay)}.pill.pre{background:var(--preB);border-color:var(--pre)}.pill.utv{background:var(--utvB);border-color:var(--utv)}
-.tc.ghost{border:1px dashed #c9c9c3;background:transparent;color:var(--dim);cursor:default}.tc.ghost .h{font-weight:500}
-.tc.move{border:1.5px dotted var(--blue);color:var(--blue);background:#f4f7ff}
-.xt{font-size:12px;color:var(--blue);border:1px dashed #9db4ee;border-radius:6px;padding:3px 6px;margin-top:4px;background:#f4f7ff}
-.add{border:1px dashed #c5c8ce;background:transparent;border-radius:7px;color:var(--dim);width:100%;padding:4px;font-size:13px;min-height:30px}
-.add:hover{color:var(--ink);border-color:var(--ink)}
-.stat{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}
-/* таблицы */
-.tbl{overflow-x:auto}
-.tbl table{border-collapse:collapse;width:100%}
-.tbl th,.tbl td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;white-space:nowrap}
-.tbl th{color:var(--dim);font-weight:600;cursor:default}
-.tbl th.srt{cursor:pointer}
-.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
-.tbl td.wrap{white-space:normal;min-width:180px}
-.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#f7f7f5}
-.tbl tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
-.tbl td.zero{color:#b9bcc3}
-.over-t{color:var(--err);font-weight:700}.under-t{color:var(--dim)}.hit-t{color:var(--ok);font-weight:700}
-.iss{border-left:4px solid var(--note);padding:8px 12px;margin:6px 0;background:#fff;border-radius:0 8px 8px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.iss.err{border-left-color:var(--err)}.iss.warn{border-left-color:var(--warn)}
-.iss b{display:block}.iss a{color:inherit}
-.iss .go{background:none;border:0;padding:0;text-decoration:underline;color:var(--ink);font-size:13px;margin-right:10px}
-/* формы */
-dialog{border:0;border-radius:12px;padding:0;width:min(760px,96vw);max-height:94vh;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(20,22,28,.55)}
-.dlg{padding:18px 20px}
-.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.fg label{display:block;font-size:12px;color:var(--dim);font-weight:600}
-.fg input,.fg select,.fg textarea,.inp{width:100%;border:1px solid #cdd0d6;border-radius:7px;padding:8px 9px;margin-top:3px;background:#fff;min-height:38px;font-weight:400;color:var(--ink)}
-.fg .c2{grid-column:span 2}.fg .c4{grid-column:span 4}
-.prev{background:#f6f6f3;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:13px}
-.gate{max-width:420px;margin:9vh auto;text-align:left}
-.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;text-align:left;min-height:130px}
-.tile:hover{border-color:var(--head);box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.tile b{font-size:17px;display:block;margin-bottom:6px}
-.msg{padding:9px 12px;border-radius:8px;font-size:13px;margin-bottom:12px}
-.msg.err{background:#fdecea;color:var(--err)}.msg.info{background:#fdf5e6;color:#6b4a00}
-.hide{display:none!important}
-ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:4px 0}
-@media(max-width:720px){.wrap{padding:12px}.fg{grid-template-columns:1fr 1fr}.fg .c4{grid-column:span 2}.lbl{min-width:100%}h1{font-size:19px}}
+/* v0.5: вид v0.3 «афиша сезона» без ИИ-штампов: нет световых пятен, неоновых теней, бликов, стекла, прыжков при наведении и ряда «цифра + подпись» */
+:root{color-scheme:dark;--bg:#0f1017;--paper:#1a1c27;--pap2:#262938;--mo:#181a25;--we:#212433;--card:#2e3246;--ink:#f5f6fa;--dim:#a9aebf;--n:#cbcfdc;--line:#333849;--ln2:#2a2e3e;--bd:#454b61;--soft:#222533;--cell:#262938;--mut:#888ea3;--hl:#3a3414;--hlb:#f9d627;--link:#a5c2ff;--sun:#f9d627;--bad:#ff8b91;--warn:#f7bd6a;--sh:0 1px 2px #0006,0 8px 18px -12px #000c;--disp:Unbounded,Onest,system-ui,sans-serif}
+:root[data-th=day]{color-scheme:light;--bg:#ecebf1;--paper:#fff;--pap2:#f4f4f8;--mo:#fff;--we:#f0f0f6;--card:#fff;--ink:#171923;--dim:#5d6273;--n:#444959;--line:#dfe0e8;--ln2:#ebecf2;--bd:#c6c9d6;--soft:#f5f5f9;--cell:#e6e7ee;--mut:#8b90a3;--hl:#fff6c7;--hlb:#c29f00;--link:#2350b8;--bad:#b3131f;--warn:#8a4b00;--sh:0 1px 2px #1719231f,0 6px 14px -8px #17192333}
+/* цвета типов: --a и --b заливка, --t текст на ней, --s звёзды на обычной карточке */
+.t-final{--a:#fbd834;--b:#f3c012;--t:#1c1600;--s:#f9d627}.t-s5{--a:#db2645;--b:#b3163a;--t:#fff;--s:#ff6b84}.t-o4{--a:#c94a10;--b:#a63a0c;--t:#fff;--s:#ff9a5c}.t-fs{--a:#0b7f78;--b:#076066;--t:#fff;--s:#3fd0c4}.t-o3{--a:#3a68e6;--b:#2c54c8;--t:#fff;--s:#83a8ff}.t-team{--a:#7c42e0;--b:#6630c2;--t:#fff;--s:#b993ff}.t-closed{--a:#5b6178;--b:#3c4154;--t:#fff;--s:#b4bad0}.t-sf{--a:#c92f8c;--b:#7f1660;--t:#fff;--s:#ff82c8}.t-ser{--a:#a8447e;--b:#6c2551;--t:#fff;--s:#ec9bcb}
+[data-th=day] .t-final{--s:#8a6800}[data-th=day] .t-s5{--s:#c01c3e}[data-th=day] .t-o4{--s:#b2430c}[data-th=day] .t-fs{--s:#08726b}[data-th=day] .t-o3{--s:#2f5bd6}[data-th=day] .t-team{--s:#7038cf}[data-th=day] .t-closed{--s:#50566c}[data-th=day] .t-sf{--s:#b02277}[data-th=day] .t-ser{--s:#93376c}
+.z-slot{--sc:#3a3f52;--sx:#d8dbe6;--hc:#59607a}.z-idea{--sc:#40336d;--sx:#dccfff;--hc:#6f4bd1}.z-zay{--sc:#22396f;--sx:#cfe0ff;--hc:#2f62d9}.z-pre{--sc:#ffc53d;--sx:#2e2000;--hc:#ffc53d;--ht:#2e2000}.z-utv{--sc:#1f9d5b;--sx:#fff;--hc:#1d8a50}.z-held{--sc:#0e5a3c;--sx:#d5f5e4;--hc:#0e5a3c}.z-off{--sc:#c9233f;--sx:#fff;--hc:#c9233f}.z-rej{--sc:#55212c;--sx:#ffc4cc;--hc:#8f2438}
+[data-th=day] .z-slot,.ev.big .z-slot{--sc:#e4e6ed;--sx:#4a5063}[data-th=day] .z-idea,.ev.big .z-idea,.top .z-idea{--sc:#e9e1fb;--sx:#53349f}[data-th=day] .z-zay,.ev.big .z-zay,.top .z-zay{--sc:#dbe6ff;--sx:#1d4aa8}[data-th=day] .z-held,.ev.big .z-held{--sc:#0e5a3c;--sx:#fff}[data-th=day] .z-rej,.ev.big .z-rej{--sc:#f9dde1;--sx:#9c1930}[data-th=day] .z-utv{--sc:#1d8a50}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Onest,system-ui,sans-serif;-webkit-text-size-adjust:100%;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,p{margin:0}h2{font:700 19px/1.3 var(--disp);letter-spacing:-.02em}h3{font-size:16px;font-weight:600}
+:focus-visible{outline:3px solid var(--hlb);outline-offset:2px}
+.hide{display:none!important}.dim{color:var(--dim)}.sm{font-size:13px}.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sp{flex:1}
+.try{background:#171923;color:#c9cddb;font-size:13px;padding:5px 32px;display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center}#sav{min-height:26px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}#sav.er{color:#ffd0d0}#sav button{color:#fff;background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:4px 0}.try>button,.try a{color:#fff;background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.thm{display:inline-flex;align-items:center;gap:8px}.thm span{display:inline-flex;border:1px solid #565c6e;border-radius:6px;overflow:hidden}.thm button{border:0;background:none;color:#c9cddb;padding:4px 11px;min-height:28px}.thm button[aria-pressed=true]{background:#fff;color:#171923;font-weight:600}
+header{position:sticky;top:0;z-index:20;padding:12px 32px;background:var(--bg)}
+.hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px;font:700 16px/1 var(--disp);white-space:nowrap}.logo img{width:42px;height:42px;display:block}.logo b{font-weight:700}
+.btn{border:0;background:var(--pap2);border-radius:12px;padding:9px 16px;min-height:42px;font-weight:500;box-shadow:var(--sh);transition:background .15s}[data-th=day] .btn{background:#fff}.btn:hover{background:var(--line)}.btn:disabled{opacity:.45}
+.btn.p{background:var(--sun)!important;color:#1c1600;font-weight:600}.btn.p:hover{background:#ffe75e!important}.btn.k{background:var(--ink)!important;color:var(--bg)}.btn.t{background:none!important;box-shadow:none;color:var(--link);padding:8px 6px}.btn.s{min-height:38px;padding:6px 13px;font-size:14px}
+nav{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;margin-left:14px}nav::-webkit-scrollbar{display:none}
+nav button{border:0;background:none;padding:9px 14px;min-height:42px;font-weight:500;border-radius:12px;white-space:nowrap;color:var(--dim)}nav button:hover{color:var(--ink)}nav button[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+nav i{font-style:normal;font-size:12.5px;font-weight:600;background:var(--line);color:var(--ink);border-radius:9px;padding:1px 7px;margin-left:7px}nav i.hot{background:var(--sun);color:#1c1600}
+main{padding:8px 32px 28px;max-width:1880px;margin:0 auto}
+select.f,input.f{border:0;border-radius:12px;background:var(--pap2);min-height:42px;padding:8px 13px;box-shadow:var(--sh)}[data-th=day] :is(select.f,input.f){background:#fff}input.f{width:210px}
+.seg{display:inline-flex;border-radius:14px;padding:4px;background:var(--pap2);box-shadow:var(--sh)}[data-th=day] .seg{background:#fff}.seg button{border:0;background:none;padding:6px 15px;min-height:36px;border-radius:10px;color:var(--dim);font-weight:500}.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* верх плана */
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 60px;align-items:end;padding:14px 0 22px}.hero h1{font:700 clamp(46px,6vw,96px)/.95 var(--disp);letter-spacing:-.055em}.hero h1 span{display:flex;align-items:center}.hero h1 img{width:.86em;height:.86em;margin:0 .035em 0 .06em;flex:none}[data-th=night] .hero h1 img{background:none;padding:0}.hero p{font-size:17px;line-height:1.45;margin-top:16px;max-width:27em}.hero .lnk{padding:0}.lnk.rd{color:var(--bad);font-weight:600}
+.bars{display:grid;gap:4px;height:120px;align-items:end}.sea button{border:0;background:none;padding:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;min-width:0;border-radius:6px}.sea button:hover{background:var(--line)}.sea i{display:block;border-radius:5px;background:linear-gradient(var(--a),var(--b))}.sea button.e:after{content:"";height:5px;background:var(--line);border-radius:3px}.sea button.nw:after{content:"";height:5px;background:var(--sun);border-radius:3px}
+.sea .ms{display:flex;font-size:12.5px;margin-top:9px;color:var(--dim)}.sea .ms span{overflow:hidden}
+/* фильтры */
+.lg{display:grid;gap:5px;margin:12px 0 16px}.lg>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.lg b{font-weight:500;font-size:13.5px;color:var(--dim);margin-right:6px}.lg .g2{margin-left:22px}
+.types{display:contents}.types button{border:0;background:none;border-radius:10px;padding:4px 10px 4px 7px;min-height:34px;font-size:14px;display:flex;align-items:center;gap:8px;color:var(--n)}.types button:hover{background:var(--pap2)}[data-th=day] .types button:hover{background:#fff}.types button u{text-decoration:none;color:var(--dim);font-variant-numeric:tabular-nums}
+.types.rg0 button{background:var(--pap2);padding:4px 13px;margin-right:3px;box-shadow:var(--sh)}[data-th=day] .types.rg0 button{background:#fff}.types button[aria-pressed=true],.types.rg0 button[aria-pressed=true],[data-th=day] .types.rg0 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.types button[aria-pressed=true] u{color:inherit}
+.chip{width:22px;height:22px;border-radius:7px;background:linear-gradient(160deg,var(--a),var(--b));color:var(--t);display:grid;place-items:center;flex:none;font-size:12px}.chip .ic{width:13px;height:13px}
+.sw,.dot{width:11px;height:11px;border-radius:50%;background:var(--sc);flex:none;display:inline-block}
+.tg{display:inline-flex;align-items:center;gap:10px;min-height:42px;cursor:pointer;font-weight:500;padding:0 6px}.tg input{appearance:none;width:44px;height:26px;border-radius:13px;background:var(--mut);margin:0;position:relative;transition:background .18s;cursor:pointer;flex:none}.tg input:after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .18s}.tg input:checked{background:#e0304c}.tg input:checked:after{transform:translateX(18px)}
+/* год: ряд = месяц, колонка = выходные */
+.year{display:grid;gap:12px}.mo{display:grid;grid-template-columns:148px minmax(0,1fr);gap:8px;background:var(--mo);border-radius:20px;padding:12px 12px 12px 22px;scroll-margin:90px}
+.mo>h3{padding-top:7px}.mo>h3 button{border:0;background:none;padding:0;font:700 19px/1.15 var(--disp);letter-spacing:-.035em;text-align:left}.mo>h3 button:hover{color:var(--sun)}[data-th=day] .mo>h3 button:hover{color:#8a6800}.mo>h3>span{display:block;font:400 13.5px/1.4 Onest,sans-serif;color:var(--dim);margin-top:5px}
+.wks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.we{min-width:0;border-radius:14px;padding:0 8px 8px;display:flex;flex-direction:column;gap:8px;background:var(--we)}
+.dh{display:grid;grid-template-columns:32px 1fr 32px;align-items:center;min-height:34px;margin:0 -8px -6px}.d{grid-column:2;justify-self:center;font-size:14px;font-weight:600;color:var(--n);font-variant-numeric:tabular-nums;white-space:nowrap}.we.now .d{background:var(--sun);color:#1c1600;border-radius:8px;padding:1px 10px}.we.past{opacity:.6}.we.drop,.mt td.drop{background:var(--hl);box-shadow:0 0 0 2px var(--hlb)}
+.pl{grid-column:3;border:0;background:none;color:var(--mut);font-size:19px;line-height:1;width:32px;height:34px;padding:0;border-radius:10px}.pl:hover,.we:hover .pl{color:var(--ink)}.pl:hover{background:var(--line)}
+.free{border:0;background:none;color:var(--mut);font-size:14px;font-weight:500;width:100%;flex:1;min-height:30px;padding:0;border-radius:11px}.we:hover .free,.mt td:hover .free{color:var(--n)}.free:hover,.free:focus-visible{background:var(--card);color:var(--ink)!important;box-shadow:var(--sh)}
+/* карточка */
+.ev{position:relative;display:block;width:100%;text-align:left;border:0;border-radius:12px;padding:10px 11px;background:var(--card);box-shadow:var(--sh);line-height:1.28;overflow:hidden}.ev:hover{box-shadow:0 0 0 2px var(--ink)}
+.ev .c{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}.ev .c span{overflow-wrap:anywhere;min-width:0}.fg0{width:22px;height:22px;border-radius:50%;flex:none;display:block;object-fit:cover}.fg0.no{background:var(--bd)}
+.ev .n{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:var(--n);margin:5px 0 9px}
+.ev .f{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.st{color:var(--s);font-size:13px;letter-spacing:1px;white-space:nowrap}.ic{width:15px;height:15px;flex:none;vertical-align:-2.5px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ev .f>.ic{color:var(--s)}
+.pill{display:inline-block;background:var(--sc);color:var(--sx);border-radius:7px;padding:2px 8px;font-size:12px;font-weight:600;white-space:nowrap;line-height:1.4}.ev .pill{margin-left:auto}
+.ev.big{background:linear-gradient(160deg,var(--a),var(--b));color:var(--t);padding:12px 12px 11px;--s:var(--t)}.ev.big .c{font:700 14.5px/1.25 var(--disp);letter-spacing:-.03em}.ev.big .n{color:var(--t)}.ev.big .st,.ev.big .f>.ic{color:inherit}.ev.big .fg0{box-shadow:0 0 0 2px #ffffff90}
+
+.ev .w{display:inline-block;margin-top:8px;background:#ffffff;color:#b3131f;font-size:12.5px;font-weight:600;border-radius:7px;padding:3px 8px}.ev:not(.big) .w{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.ev.z-off .c,.ev.z-off .n{text-decoration:line-through;opacity:.65}.ev.dragging{opacity:.35}.ev[draggable=true]{cursor:grab}
+.ext{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;font-size:12.5px;line-height:1.35;color:var(--dim);padding:2px 5px;text-decoration:none}.ext b,.ln.xf b{align-self:start;color:#fff;border-radius:5px;padding:1px 6px;font-size:11.5px;font-weight:700;background:#cf1230}.ext.EG b,.ln.xf.EG b{background:#b84c08}.ext span{color:var(--n)}.ext small{grid-column:2;font-size:12.5px}a.ext:hover span{text-decoration:underline;text-underline-offset:3px}.ext.se{display:block}
+.stl{display:none}
+.cm0{display:inline-flex;align-items:center;gap:3px;font-size:12.5px;font-weight:600;color:var(--n)}.ev .cm0 .ic{color:inherit}.cm0.nw{background:var(--sun);color:#1c1600;border-radius:6px;padding:0 5px}.ev.big .cm0:not(.nw){color:inherit}
+/* обзор: весь год на одном экране */
+.ov{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto repeat(5,auto);gap:5px 6px;background:var(--mo);border-radius:18px;padding:10px}.om{display:grid;grid-row:span 6;grid-template-rows:subgrid;min-width:0}.om h3{display:flex;justify-content:space-between;align-items:baseline;padding:2px 4px 3px}.om h3 button{border:0;background:none;padding:0;font:700 12px/1.3 var(--disp);letter-spacing:-.04em}.om h3 button:hover{text-decoration:underline;text-underline-offset:3px}.om h3 span{font-size:12.5px;font-weight:400;color:var(--dim)}.ov .we{padding:0 3px 3px;gap:3px;border-radius:9px;min-height:58px}.ov .dh{min-height:0;margin:0 -3px -1px;grid-template-columns:18px 1fr 18px}.ov .d{font-size:12.5px}.ov .pl{width:18px;height:20px;font-size:15px}.ov .ln{font-size:12.5px;padding:2px 5px 2px 4px;gap:4px;letter-spacing:-.015em}
+.ln{display:flex;align-items:center;gap:5px;width:100%;border:0;border-radius:6px;background:linear-gradient(160deg,var(--a),var(--b));color:var(--t);padding:2px 6px 2px 5px;min-height:22px;font-size:12.5px;font-weight:600;text-align:left}.ln .fg0{width:14px;height:14px}.ln span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ln:hover{box-shadow:0 0 0 2px var(--ink)}.ln.z-soft{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--a)}.ln.xf{background:none;box-shadow:none;color:var(--dim);font-weight:500;padding:0 4px;min-height:19px}.ln.dragging{opacity:.35}
+/* остальные экраны */
+.pan{background:var(--paper);border-radius:20px;padding:18px 22px;margin-bottom:14px}
+.scr{overflow-x:auto}.mt{border-collapse:separate;border-spacing:6px;width:calc(100% + 12px);margin:-6px;min-width:1040px;table-layout:fixed}.mt th{font-weight:600;font-size:14px;padding:2px 4px;text-align:center;color:var(--n)}.mt td{vertical-align:top;padding:5px;background:var(--we);border-radius:14px}.mt td{padding:4px}.mt td:first-child,.mt th:first-child{width:92px;background:none;text-align:left;padding:8px 0}.mt .ev{margin-bottom:4px}
+.rg{border-collapse:separate;border-spacing:2px;width:100%}.rg th{text-align:left;font-size:14px;font-weight:600;padding-right:14px;white-space:nowrap;position:sticky;left:0;background:var(--paper)}.rg thead td{font-size:13px;color:var(--dim)}
+.cl{width:100%;min-width:16px;min-height:42px;border-radius:7px;background:var(--cell);border:0;padding:0;display:flex;flex-direction:column;gap:2px;align-items:stretch}.cl:hover{box-shadow:0 0 0 2px var(--ink)}.cl i{display:grid;place-items:center;flex:1;min-height:17px;border-radius:6px;font-style:normal;background:linear-gradient(160deg,var(--a),var(--b));color:var(--t);font-size:12.5px;font-weight:700}
+.tb{width:100%;border-collapse:collapse}.tb th,.tb td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--ln2);font-size:14.5px;vertical-align:middle}.tb th{font-weight:500;font-size:13.5px;color:var(--dim);white-space:nowrap}.tb th button{border:0;background:none;padding:0;color:var(--dim)}.tb .num{text-align:right;font-variant-numeric:tabular-nums}.tb tr.go{cursor:pointer}.tb tr.go:hover td{background:var(--soft)}.tb .nw{white-space:nowrap}.tb .z{color:var(--mut)}.tb tr.tot td{font-weight:700;border:0}
+.it{display:grid;grid-template-columns:112px 1fr auto;gap:6px 18px;padding:11px 0;border-top:1px solid var(--ln2);align-items:center}.it .dt{font-weight:600;font-variant-numeric:tabular-nums}.it .nm{font-weight:600}.it .q{font-size:14.5px}.it .q b{color:var(--ink);background:var(--hl);border-radius:5px;padding:1px 6px}.it .r{justify-content:flex-end}.note{font-size:13.5px;color:var(--warn)}
+.vr{border-top:1px solid var(--ln2);padding:16px 0;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center}
+.lay{display:none}.vb{background:var(--hl);border-radius:16px;padding:12px 18px;margin-bottom:14px}
+.iss{padding:12px 0;border-top:1px solid var(--ln2)}.iss .r{margin-top:3px;gap:14px}.lnk{border:0;background:none;color:var(--link);padding:4px 0;text-decoration:underline;text-underline-offset:3px;text-align:left}.empty{padding:26px 6px;color:var(--dim)}
+dialog{background:var(--paper);color:var(--ink);border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(500px,100vw);max-width:none;border-radius:26px 0 0 26px;box-shadow:-20px 0 60px #0008}dialog::backdrop{background:#07091099}
+.dr{padding:20px 24px 0}.dr h2{margin:8px 0 3px;overflow-wrap:anywhere}.top{margin:-20px -24px 0;padding:20px 24px 24px;background:linear-gradient(160deg,var(--a),var(--b));color:var(--t)}.top h2{font-size:24px;line-height:1.15;margin:26px 0 8px}.top .st{color:inherit;font-size:16px}.top .btn{background:#0000003d!important;color:#fff;box-shadow:none}.top .fg0{width:26px;height:26px;box-shadow:0 0 0 2px #ffffff70}
+.dr section{border-top:1px solid var(--ln2);padding:16px 0}.dr .top+section{border:0}.dr section>h3{margin-bottom:9px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 10px}.kv dt{color:var(--dim)}.kv dd{margin:0}
+.stp{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stp button{border:0;background:var(--pap2);border-radius:13px;min-height:54px;padding:8px 11px 8px 9px;text-align:left;color:var(--ink);display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 10px;align-items:center;line-height:1.3}.stp i{grid-row:1/3;width:32px;height:32px;border-radius:10px;background:var(--sc);color:var(--sx);display:grid;place-items:center}.stp .ic{width:18px;height:18px}.stp b{font-weight:600;align-self:end}.stp .sm{align-self:start;font-size:12.5px}.stp button:hover{box-shadow:0 0 0 2px var(--hc)}.stp button[aria-pressed=true]{background:var(--hc);color:var(--ht,#fff)}.stp button[aria-pressed=true] i{background:#ffffff;color:var(--hc)}.stp button.z-pre[aria-pressed=true] i{color:#7a5600}.stp button[aria-pressed=true] .dim{color:inherit}
+.sw{width:20px;height:20px;border-radius:7px;background:var(--sc);color:var(--sx);flex:none;display:grid;place-items:center}.sw .ic{width:13px;height:13px}.pill{display:inline-flex;align-items:center;gap:4px}.pill .ic{width:12px;height:12px;stroke-width:2;vertical-align:0}.src a.btn{color:var(--ink)}.opt+.r,#pkh{margin-top:10px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:13px}.fg label{font-size:13.5px;color:var(--dim)}.fg label.w{grid-column:span 2}.fg input,.fg select,.fg textarea{width:100%;border:0;border-radius:12px;padding:10px 12px;min-height:46px;background:var(--pap2);margin-top:4px;font-size:16px;color:var(--ink)}
+.msg{padding:10px 0;border-top:1px solid var(--ln2)}.msg:first-child{border:0;padding-top:0}.msg p{white-space:pre-line;overflow-wrap:anywhere;margin-top:2px}.msg .r{gap:8px}.cf{margin-top:8px}.cf textarea{width:100%;border:0;border-radius:12px;background:var(--pap2);padding:11px 13px;font-size:16px;color:var(--ink);min-height:72px;display:block;resize:vertical;margin-bottom:9px}
+.bar{position:sticky;bottom:0;background:var(--paper);padding:14px 0 20px;display:flex;gap:9px;flex-wrap:wrap}
+#toast{position:fixed;inset:auto auto 26px 50%;margin:0;border:0;width:max-content;transform:translateX(-50%);background:#f5f6fa;color:#171923;border-radius:15px;padding:13px 20px;display:flex;gap:18px;align-items:center;max-width:calc(100vw - 28px);font-weight:500;box-shadow:0 6px 20px #0006}[data-th=day] #toast{background:#171923;color:#fff}#toast button{background:none;border:0;color:#a5203a;font-weight:700;padding:4px}[data-th=day] #toast button{color:var(--sun)}#toast:not(:popover-open){display:none}
+.gate{max-width:420px;margin:9vh auto;background:var(--paper);border-radius:26px;padding:34px;box-shadow:0 40px 80px -30px #000a}.gate img{width:76px;height:76px;padding:7px!important;background:#171923;border-radius:50%;padding:5px;margin:0 0 16px -5px}.gate h2{font-size:28px;margin-bottom:6px}.gate label{display:block;margin-top:14px;font-size:14px;color:var(--dim)}.gate input{width:100%;border:0;background:var(--pap2);border-radius:12px;padding:12px;font-size:16px;margin-top:5px;color:var(--ink)}
+#pfl{display:contents}.mob{display:none}
+/* источники */
+.from{display:inline-block;background:#3b4047;color:#fff;border-radius:6px;padding:1px 8px;font-size:12.5px;font-weight:600;text-decoration:none}a.from:hover{text-decoration:underline}.from.f{background:#1b7a43}[data-th=night] .from{background:#59606c}[data-th=night] .from.f{background:#1b7a43}
+.srcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}.src{background:var(--paper);border-radius:20px;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start}.src h3{font-size:16.5px}.src .btn{align-self:center;grid-row:1/4;grid-column:2;min-width:112px}.src p{font-size:14px}.src .wh{font-weight:500}.src .old{color:var(--warn)}.src .er{color:var(--bad)}@media(max-width:1000px){.srcs{grid-template-columns:1fr}}@media(max-width:560px){.src{grid-template-columns:1fr}.src .btn{grid-row:auto;grid-column:1;justify-self:start;margin-top:6px}}
+/* возможные даты */
+.ev.gh{background:none;box-shadow:inset 0 0 0 1.5px var(--a);color:var(--ink);padding:7px 10px}.ev.gh .c{font:600 14px/1.3 Onest,sans-serif;letter-spacing:0;opacity:.75}.ev.gh .fg0{width:17px;height:17px;opacity:.75}.ev.gh .n{margin:2px 0 0;color:var(--dim)}.ev.gh:hover,.ev.pair,.ln.pair{box-shadow:0 0 0 2.5px var(--ink)}.ln.gh{background:none;box-shadow:inset 0 0 0 1.5px var(--a);color:var(--dim)}.ln.gh .fg0{opacity:.7}.alt0{font-size:12.5px;font-weight:600;color:var(--n)}.ev.big .alt0{color:inherit}
+.opt{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--ln2)}.opt:first-child{border:0}.opt b{min-width:104px}.opt .sm{flex:1;min-width:150px}
+.pk{display:grid;gap:3px;margin-top:8px}.pk>div{display:grid;grid-template-columns:86px repeat(5,minmax(0,1fr));gap:4px}.pk button{border:0;background:var(--pap2);border-radius:8px;min-height:34px;padding:2px;font-size:13.5px;font-variant-numeric:tabular-nums;position:relative}.pk button:hover{box-shadow:0 0 0 2px var(--ink)}.pk button.mn{background:none;text-align:left;font-weight:600;padding-left:2px}.pk button[data-n]:after{content:"";position:absolute;right:5px;top:5px;width:5px;height:5px;border-radius:50%;background:var(--mut)}.pk button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}.pk button.main{background:var(--sun);color:#1c1600;font-weight:700}
+@media(max-width:1620px){.hd{gap:7px}.logo{font-size:14px;gap:8px}nav{margin-left:0;gap:0}nav button{padding:8px 10px}nav i{margin-left:5px}.hd .btn{padding:8px 11px}#ver{width:158px}}
+@media(max-width:1410px){nav{order:9;width:100%;margin:0}}
+@media(max-width:1180px){.ov{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:none;row-gap:5px}.om+.om{margin:0}.om:nth-child(n+7){margin-top:12px}.mo{grid-template-columns:104px minmax(0,1fr)}.hero{grid-template-columns:1fr}}
+@media(max-width:1000px){.year .mo{grid-template-columns:1fr;gap:6px;padding:12px}.mo>h3{display:flex;gap:12px;align-items:baseline}.mo>h3>span{margin:0}.year .wks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.try{padding:6px 16px}header{padding:10px 16px;position:static}main{padding:12px 12px 70px}#fix{display:none}.hd .sp{display:none}.logo img{width:36px;height:36px}.logo{width:100%}#ver{flex:1 1 40%;width:auto;min-width:0}#add{flex:1 1 40%}nav{margin:0 -16px;padding:0 16px;width:auto}nav button{padding:8px 11px}
+.mob{display:inline-block}#pfl{display:none}#pfl.on{display:contents}#pfl.on .f{flex:1}.lg{display:none}.lg.on{display:grid;gap:10px}.lg.on b{width:100%;margin:0!important}.seg{width:100%}.tl .seg button{flex:1;padding:6px 2px;font-size:14px}.tl .sp{display:none}
+.hero{padding:6px 0 14px;gap:16px}.hero h1{font-size:52px}.hero p{font-size:16px;margin-top:12px}.bars{gap:2px;height:76px}.sea i{border-radius:2px}.sea button{gap:1px}.year .wks{grid-template-columns:minmax(0,1fr);gap:6px}.year .we{display:grid;grid-template-columns:52px minmax(0,1fr);padding:6px;gap:6px}.year .we>*{grid-column:2}.year .free{text-align:left;padding-left:6px}.year .dh{grid-column:1;grid-row:1;display:block;margin:0}.year .dh .d{display:inline-block;font-size:13.5px;margin-top:6px}.year .we.now .d{padding:0 5px}.year .pl{display:block;height:30px}.year .we:not(:has(>:nth-child(2))) .dh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}.year .we:not(:has(>:nth-child(2))) .d{margin:0}
+.ov{grid-template-columns:repeat(2,minmax(0,1fr))}.om:nth-child(n+3){margin-top:12px}
+.pan{padding:14px 12px}.it,.vr{grid-template-columns:1fr}.it .r{justify-content:flex-start}dialog{width:100vw;border-radius:0}}
+.hero.lo{grid-template-columns:auto minmax(0,1fr);gap:34px;padding:2px 0 12px;align-items:end}.hero.lo h1{font-size:44px;display:flex;align-items:center;gap:.28em}.hero.lo h1>span{display:flex;align-items:center}.hero.lo p{font-size:14.5px;margin-top:7px;max-width:none}.hero.lo p br{display:none}.hero.lo .bars{height:74px}.hero.lo .sea i{border-radius:4px}.hero.lo .sea button{gap:2px}
+@media(max-width:1000px){.hero.lo{grid-template-columns:1fr;gap:10px}}
+/* окно турнира другой федерации */
+dialog.mini{margin:auto;height:fit-content;width:min(400px,calc(100vw - 28px));border-radius:22px;max-height:calc(100dvh - 28px)}dialog.mini .dr{padding:20px 22px 22px;display:grid;gap:11px;min-height:0}dialog.mini h2{margin:2px 0 0;font-size:21px;overflow-wrap:anywhere}dialog.mini a.btn,dialog .bar a.btn{text-decoration:none}dialog.mini a.btn{text-align:center;margin-top:3px}
+button.ext{border:0;background:none;text-align:left;width:100%;border-radius:8px;min-height:30px}button.ext:hover{background:var(--card);box-shadow:var(--sh)}.ln.xf{cursor:pointer}.ln.xf:hover{color:var(--ink)}
+/* серии */
+.shw button{white-space:nowrap}.lg>div>.sp{flex:1}.lg .tg{min-height:34px}[hidden]{display:none!important}
+.ln.sl{background:color-mix(in srgb,var(--a) 13%,var(--card));color:var(--ink);box-shadow:none;font-weight:500}.ln.sl .ic{width:14px;height:14px;color:var(--a)}[data-th=night] .ln.sl .ic{color:var(--n)}.ln.sl:hover{box-shadow:0 0 0 2px var(--ink)}
+.rib .ln.sl,.year .ln.sl,.mt .ln.sl{min-height:30px;border-radius:9px;padding:3px 9px 3px 7px;font-size:13px}.mt .ln.sl{margin-bottom:4px}
+/* месяцы: второе направление */
+[data-th=day] .logo img,[data-th=day] .hero h1 img{filter:saturate(1.3) brightness(.92)}
+.ax{gap:8px;flex-wrap:nowrap}.ax .seg button{white-space:nowrap}
+.rib{display:flex;gap:10px;overflow-x:auto;padding:0 0 10px;border-radius:20px;align-items:stretch;overscroll-behavior-x:contain}.rib .mo{display:flex;flex-direction:column;flex:none;padding:12px;scroll-margin:0}.rib .mo>h3{position:sticky;left:12px;align-self:flex-start;display:flex;gap:10px;align-items:baseline;padding:2px 4px 4px}.rib .mo>h3>span{margin:0}
+.rib .mo{width:262px}.rib .wks{flex:1;display:flex;flex-direction:column;gap:8px}.rib .we{flex:none}.rib .free{flex:none}.rib{align-items:flex-start}.rib .free{min-height:34px}.rib .ext.se{display:none}
+.rbb{width:42px;padding:0;font-size:20px;line-height:1}.rbb:disabled{opacity:.4;cursor:default}
+.ovr{display:grid;gap:3px;background:var(--mo);border-radius:18px;padding:10px}.ovr .om{display:grid;grid-row:auto;grid-template-rows:none;grid-template-columns:100px repeat(5,minmax(0,1fr));gap:5px}.ovr .om h3{display:block;padding:3px 4px}.ovr .om h3 button{font-size:13px}.ovr .om h3 span{margin-left:6px}
+.ovr .we{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:3px;padding:3px 3px 3px 66px;border-radius:9px;min-height:27px}.ovr .we>.ln:nth-child(even):last-child{grid-column:1/-1}.ovr .dh{position:absolute;left:0;top:3px;width:64px;display:flex;justify-content:space-between;align-items:center;margin:0;padding:0 2px 0 5px;min-height:21px}.ovr .we.now .d{padding:0 4px}.ovr .d{font-size:12.5px;letter-spacing:-.02em}.ovr .pl{width:18px;height:20px;font-size:15px}.ovr .ln{padding:1px 6px 1px 4px;min-height:21px;gap:4px}
+@media(max-width:1000px){.ovr{overflow-x:auto}.ovr .om{min-width:900px}.ovr .om h3{position:sticky;left:0;background:var(--mo);z-index:1}}
+@media(max-width:760px){.ax{width:100%}.rib .mo{width:78vw}.rib{scroll-snap-type:x proximity}.rib .mo{scroll-snap-align:start}.rbb{display:none}.ax .seg{width:auto;flex:1}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:sl .15s ease-out}@keyframes sl{from{transform:translateX(24px);opacity:.4}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="top">
-  <span class="brand">MAFGAME</span>
-  <span class="crumb" id="crumb">рабочий раздел 2027</span>
-  <span class="sp"></span>
-  <button class="lnk hide" id="toHub">Все разделы</button>
-  <button class="lnk hide" id="logout">Выйти</button>
-</div>
-
-<div class="wrap" id="gate">
-  <div class="card gate">
-    <h1>MAFGAME 2027</h1>
-    <p class="sub">Рабочий раздел совета. Вход по паролю раздела.</p>
-    <div id="gateMsg"></div>
-    <form id="gateForm">
-      <label class="sub">Пароль<input class="inp" type="password" id="gPass" autocomplete="current-password" required></label>
-      <label class="sub" style="display:block;margin-top:10px">Как вас подписывать в журнале правок<input class="inp" type="text" id="gWho" maxlength="40" placeholder="ник" required></label>
-      <label class="sub" style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="gKeep" checked> запомнить на этом устройстве</label>
-      <button class="btn pri" id="gBtn">Войти</button>
-    </form>
-  </div>
-</div>
-
-<div class="wrap hide" id="hub">
-  <div class="card"><h1>MAFGAME 2027 - рабочий раздел</h1><div class="sub">Инструменты совета федерации. Раздел закрыт паролем.</div></div>
-  <div class="hub">
-    <button class="tile" id="goPlan"><b>Планирование турниров</b><span class="sub">Сетка 2027: заявки, слоты, звёзды, города и регионы, пересечения по месяцам. Правки пишутся в общую таблицу.</span></button>
-  </div>
-</div>
-
-<div class="wrap hide" id="plan">
-  <div class="card">
-    <div class="row" style="justify-content:space-between;align-items:flex-start">
-      <div><h1>Сетка турниров 2027</h1><div class="sub" id="headSub"></div></div>
-      <div class="row">
-        <span class="sync" id="sync"></span>
-        <button class="btn small" id="reload">Обновить</button>
-        <a class="btn small hide" id="sheetLink" target="_blank" rel="noopener" style="text-decoration:none">Открыть таблицу</a>
-        <button class="btn gold" id="addTop">+ Турнир</button>
-      </div>
-    </div>
-    <div id="planMsg" style="margin-top:10px"></div>
-    <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
-      <div class="row" style="margin-bottom:8px"><span class="lbl">Статус</span><div class="chips" id="fStatus"></div></div>
-      <div class="row" style="margin-bottom:8px"><span class="lbl">Звёзды</span><div class="chips" id="fStars"></div></div>
-      <div class="row" style="margin-bottom:8px"><span class="lbl">Регион</span><div class="chips" id="fRegion"></div></div>
-      <div class="row"><span class="lbl">Показать</span><div class="chips" id="fLayers"></div></div>
-      <div class="sub" style="margin-top:8px" id="setNote"></div>
-    </div>
-  </div>
-  <div class="kpis" id="kpis"></div>
-  <div class="tabs" id="tabs"></div>
-  <div id="view"></div>
-</div>
-
-<dialog id="dlg"><form class="dlg" id="edForm" method="dialog">
-  <h2 id="edTitle">Турнир</h2>
-  <div class="fg">
-    <label class="c4">Название<input id="e_name" maxlength="120" required></label>
-    <label>Начало<input id="e_start" type="date"></label>
-    <label>Конец<input id="e_end" type="date"></label>
-    <label>Звёзды<select id="e_stars"></select></label>
-    <label>Игроков<input id="e_players" maxlength="16" placeholder="30-40"></label>
-    <label class="c2">Вид<select id="e_type"></select></label>
-    <label class="c2">Статус<select id="e_status"></select></label>
-    <label class="c2">Город<input id="e_city" list="cities" maxlength="60"></label>
-    <label>Страна<input id="e_country" maxlength="40"></label>
-    <label>Регион<select id="e_region"></select></label>
-    <label class="c2">Клуб<input id="e_club" maxlength="80"></label>
-    <label class="c2">Организатор<input id="e_org" maxlength="80"></label>
-    <label>Перенос: начало<input id="e_mstart" type="date"></label>
-    <label>Перенос: конец<input id="e_mend" type="date"></label>
-    <label class="c2">Источник<input id="e_source" maxlength="60" placeholder="заявка орга, совет, слот"></label>
-    <label class="c4">Комментарий<textarea id="e_comment" rows="2" maxlength="500"></textarea></label>
-    <label class="c4">Просьба к оргу (что просим сверх смены дат и звёзд)<input id="e_ask" maxlength="300" placeholder="например: поднять поле до 40, сменить площадку"></label>
-    <label class="c4" style="display:flex;gap:8px;align-items:center;font-weight:400;color:var(--ink)"><input id="e_told" type="checkbox" style="width:auto;min-height:0;margin:0"> оргу уже сообщили</label>
-  </div>
-  <datalist id="cities"></datalist>
-  <div class="prev" id="edPre"></div>
-  <div class="row" style="margin-top:14px;justify-content:space-between">
-    <div class="row"><button class="btn pri" id="edSave" value="save">Сохранить</button><button class="btn" id="edCancel" value="cancel" formnovalidate>Отмена</button></div>
-    <button class="btn" id="edDel" value="del" formnovalidate style="color:var(--err)">Убрать из сетки</button>
-  </div>
-</form></dialog>
-
+<div class="gate" id="gate"><img src="assets/mafgame-sun.svg" alt=""><h2>MAFGAME 2027</h2><p class="dim">План турниров. Вход по паролю раздела.</p>
+<form id="gf"><label>Пароль<input type="password" id="gp" required autocomplete="current-password"></label><label>Ваш ник<input id="gw" maxlength="40" required></label><p id="gm" style="color:var(--bad);margin-top:10px" role="alert"></p><button class="btn p" style="margin-top:12px;width:100%" id="gb">Войти</button></form></div>
+<div id="app" class="hide">
+<div class="try"><span id="sav" role="status" aria-live="polite"></span><span class="sp"></span><span class="thm" role="group" aria-label="Тема">Тема <span><button data-th0="day">Светлая</button><button data-th0="night">Тёмная</button></span></span><a id="shl" href="#" target="_blank" rel="noopener" hidden>Google-таблица</a><a href="mg2027-old.html">Прежняя страница</a></div>
+<header><div class="hd"><span class="logo"><img src="assets/mafgame-sun.svg" alt=""><span><b>MAFGAME</b> 2027</span></span><nav id="nav" aria-label="Разделы"></nav><span class="sp"></span><select class="f vsel" id="ver" aria-label="Версия плана"></select><button class="btn" id="fix">Сохранить версию</button><button class="btn p" id="add">Добавить турнир</button></div></header>
+<main id="m"></main></div>
+<dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" popover="manual" role="status"></div>
 <script>
-/* ===== 1) константы ===== */
-var REG=['Центр','Запад','Юг','Средиземноморье','Восток'], REG_OUT=['Америка','Прочее'];
-var REG_HINT={'Центр':'PL, CZ, SK, HU, AT, SI, Прибалтика','Запад':'DE, NL, BE, FR, UK, IE, CH','Юг':'ES, PT, IT','Средиземноморье':'CY, IL, TR, GR','Восток':'MD, RS, RO, ME, BG','Америка':'США, Канада','Прочее':'Грузия, Армения, Казахстан, Азия'};
-var STATUS=['слот','идея','заявка','предварительно','утверждён','отклонён'];
-var STATUS_HINT={'слот':'место в сетке без организатора','идея':'обсуждается, решения нет','заявка':'организатор подал','предварительно':'согласовано, ждём подтверждения','утверждён':'стоит в сетке','отклонён':'не берём'};
-var TYPES=['опен','этап Four Seasons','финал серии','закрытый','командный / парный','титульный','финал года'];
-var MON=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
-var MON_S=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
-var CFG_DEF={'лимит_4плюс':'14','пауза_дней':'14','окно_дней':'21','порог_звёзд':'8','цель_Центр':'2/3/7','цель_Запад':'1/3/6','цель_Юг':'0/1/3','цель_Средиземноморье':'1/2/2','цель_Восток':'0/1/4'};
-var CITY={'Прага':['Чехия','Центр'],'Краков':['Польша','Центр'],'Варшава':['Польша','Центр'],'Вроцлав':['Польша','Центр'],'Лодзь':['Польша','Центр'],'Гданьск':['Польша','Центр'],'Братислава':['Словакия','Центр'],'Вена':['Австрия','Центр'],'Вильнюс':['Литва','Центр'],'Рига':['Латвия','Центр'],'Будапешт':['Венгрия','Центр'],'Любляна':['Словения','Центр'],
-'Франкфурт':['Германия','Запад'],'Берлин':['Германия','Запад'],'Кёльн':['Германия','Запад'],'Бонн':['Германия','Запад'],'Дортмунд':['Германия','Запад'],'Мюнхен':['Германия','Запад'],'Бамберг':['Германия','Запад'],'Амстердам':['Нидерланды','Запад'],'Утрехт':['Нидерланды','Запад'],'Брюссель':['Бельгия','Запад'],'Цюрих':['Швейцария','Запад'],'Базель':['Швейцария','Запад'],'Берн':['Швейцария','Запад'],'Лондон':['Великобритания','Запад'],'Париж':['Франция','Запад'],
-'Валенсия':['Испания','Юг'],'Торревьеха':['Испания','Юг'],'Мадрид':['Испания','Юг'],'Барселона':['Испания','Юг'],'Лиссабон':['Португалия','Юг'],'Порту':['Португалия','Юг'],
-'Лимассол':['Кипр','Средиземноморье'],'Пафос':['Кипр','Средиземноморье'],'Тель-Авив':['Израиль','Средиземноморье'],'Ришон-ле-Цион':['Израиль','Средиземноморье'],'Хайфа':['Израиль','Средиземноморье'],
-'Кишинёв':['Молдова','Восток'],'Белград':['Сербия','Восток'],'Нови-Сад':['Сербия','Восток'],'Бухарест':['Румыния','Восток'],'София':['Болгария','Восток'],
-'Тбилиси':['Грузия','Прочее'],'Монреаль':['Канада','Америка']};
-var W0='2026-12-28', NW=53, SHIFT26=364;
+/* ===== 1) справочники ===== */
+const TY={final:['Финал года',2],s5:['Турнир 5★',2],o4:['Опен 4★',1],fs:['Этап Four Seasons',1],o3:['Опен 1-3★',0],team:['Командный',0],closed:['Закрытый',0],sf:['Финал серии',0],ser:['Серия',0]};
+/* тип = цвет карточки и знак, статус = слово на цветной метке */
+const IC={final:'<path d="M2 12.5h12M2.5 10 2 4l3.500 2.500L8 2.500l2.500 4L14 4l-.5 6z"/>',fs:'<path d="M8 1.500v13M2.400 4.700l11.200 6.600M13.600 4.700 2.400 11.300"/>',team:'<circle cx="5.500" cy="5" r="2.500"/><path d="M1 13.500c0-3 2-4.500 4.500-4.500s4.500 1.500 4.500 4.500M10.500 2.700a2.500 2.500 0 0 1 0 4.600M12 9.300c1.900.6 3 2 3 4.200"/>',closed:'<rect x="3" y="7" width="10" height="7" rx="1.500"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/>',ser:'<circle cx="3" cy="8" r="1.700"/><circle cx="8" cy="8" r="1.700"/><circle cx="13" cy="8" r="1.700"/>',sf:'<circle cx="3" cy="12" r="1.500"/><circle cx="7.500" cy="12" r="1.500"/><path d="M12 13.500V2l-5 2.500 5 2.500"/>'};
+const ic=k=>IC[k]?`<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${IC[k]}</svg>`:'';
+const FMT={fs:'Four Seasons',team:'командный',closed:'закрытый',sf:'финал серии',ser:'серия',final:'финал года'};
+const FORM=['опен','этап Four Seasons','командный','закрытый','серия','финал серии','титульный','финал года'];
+const ST={'слот':['slot','место без организатора'],'идея':['idea','обсуждаем'],'заявка':['zay','организатор подал'],'предварительно':['pre','согласовано, ждём деталей'],'утверждён':['utv','стоит в плане'],'проведён':['held','турнир сыгран'],'отменён':['off','не состоится'],'отклонён':['rej','в план не взяли']};
+const SI={slot:'<circle cx="8" cy="8" r="5.500"/>',idea:'<path d="M5.800 11.200C4.500 10.300 3.800 9 3.800 7.300a4.200 4.200 0 0 1 8.400 0c0 1.700-.7 3-2 3.900v1.300H5.800zM6.500 14.700h3"/>',zay:'<path d="M2.500 9.500 4.300 3h7.400l1.800 6.500V13h-11zM2.500 9.500H6l.8 1.500h2.400L10 9.500h3.500"/>',pre:'<circle cx="8" cy="8" r="5.800"/><path d="M8 4.800V8l2.300 1.500"/>',utv:'<path d="m3 8.500 3.300 3.300L13 4.800"/>',held:'<path d="M4 14.500V2M4 2.800h8.500L10.300 6l2.200 3.200H4"/>',off:'<path d="m4 4 8 8M12 4l-8 8"/>',rej:'<circle cx="8" cy="8" r="5.800"/><path d="M4.500 8h7"/>'},si=s=>`<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${SI[(ST[s]||ST['идея'])[0]]}</svg>`,soft=r=>r.status==='слот'||r.status==='идея';
+const DEAD={'отменён':1,'отклонён':1,'удалён':1};
+const REG=['Центр','Запад','Юг','Средиземноморье','Восток'],RALL=REG.concat(['Америка','Прочее']);
+const RH={'Центр':'Польша, Чехия, Словакия, Венгрия, Австрия, Прибалтика','Запад':'Германия, Бенилюкс, Франция, Швейцария, Британия','Юг':'Испания, Португалия, Италия','Средиземноморье':'Кипр, Израиль, Турция, Греция','Восток':'Молдова, Румыния, Сербия, Болгария','Америка':'США, Канада','Прочее':'Грузия и другие'};
+const MON=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],MS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const SITE={approved:'одобрен',regional:'ждёт решения региона',final:'ждёт финального решения'};
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),cp=o=>JSON.parse(JSON.stringify(o));
+function pl(n,a,b,c){const d=n%10,h=n%100;return n+' '+(d===1&&h!==11?a:d>1&&d<5&&(h<12||h>14)?b:c);}
+/* ===== 2) даты: неделя с понедельника, у уикенда месяц субботы ===== */
+const W0='2026-12-28',NW=53,D=s=>{const p=s.split('-');return new Date(Date.UTC(+p[0],p[1]-1,+p[2]));},iso=d=>d.toISOString().slice(0,10),add=(s,n)=>{const d=D(s);d.setUTCDate(d.getUTCDate()+n);return iso(d);},diff=(a,b)=>Math.round((D(b)-D(a))/864e5),wk=s=>Math.floor(diff(W0,s)/7),sat=w=>add(W0,w*7+5),wm=w=>D(sat(w)).getUTCMonth(),inY=w=>w>=0&&w<NW&&D(sat(w)).getUTCFullYear()===2027;
+function fr(s,e){if(!s)return'без даты';e=e||s;const a=D(s),b=D(e);if(s===e)return a.getUTCDate()+' '+MS[a.getUTCMonth()];return a.getUTCMonth()===b.getUTCMonth()?a.getUTCDate()+'-'+b.getUTCDate()+' '+MS[a.getUTCMonth()]:a.getUTCDate()+' '+MS[a.getUTCMonth()]+' - '+b.getUTCDate()+' '+MS[b.getUTCMonth()];}
+const shD=w=>{const a=D(sat(w)),b=D(add(sat(w),1));return a.getUTCDate()+'-'+b.getUTCDate();};
+/* ===== 3) данные ===== */
+const LS={g(k){try{return localStorage.getItem(k);}catch(e){return null;}},s(k,v){try{localStorage.setItem(k,v);}catch(e){}},d(k){try{localStorage.removeItem(k);}catch(e){}}};
+let S={rows:[],ext:[],ref:[],apps:[],vers:[],dec:{},appT:'',told:{}},U={tab:'plan',view:['over','year','month','regs','list'].includes(LS.g('mg27n_view'))?LS.g('mg27n_view'):'year',mon:0,ty:{},reg:{},st:{},q:'',ver:'',sub:'new',cmp:'',sort:['start',1],who:'',pass:'',fl:false,ext:LS.g('mg27n_ext')!=='0',show:['t','s','a'].includes(LS.g('mg27n_show'))?LS.g('mg27n_show'):'t',sr:{},ax:{over:LS.g('mg27n_ax_over')||'h',year:LS.g('mg27n_ax_year')||'h'}},UNDO=null;
+const sn=r=>parseInt(r.stars,10)||0;
+function ty(r){const t=(r.type||'').toLowerCase(),n=sn(r);if(t==='финал года')return'final';if(n>=5||t==='титульный')return's5';if(/four seasons/.test(t)||/^FS\b|four seasons/i.test(r.name))return'fs';if(/финал серии/.test(t))return'sf';if(/серия/.test(t))return'ser';if(/команд|парн/.test(t))return'team';if(/закрыт/.test(t))return'closed';return n===4?'o4':'o3';}
+const bw=r=>Math.max(TY[ty(r)][1],sn(r)>=5?2:sn(r)===4?1:0),fk=r=>{const k=ty(r);return IC[k]?k:/команд|парн/i.test(r.type)?'team':/закрыт/i.test(r.type)?'closed':'';},bx=r=>`<span class="st t-${ty(r)}" title="${TY[ty(r)][0]}" aria-label="${sn(r)?sn(r)+' звёзд':'без звёзд'}">${sn(r)?'★'.repeat(sn(r)):'без звёзд'}</span>`,
+CC={'Германия':'de','Испания':'es','Кипр':'cy','Португалия':'pt','Польша':'pl','Нидерланды':'nl','Бельгия':'be','Молдова':'md','Чехия':'cz','Сербия':'rs','Грузия':'ge','Швейцария':'ch','Израиль':'il','США':'us','Великобритания':'gb','Украина':'ua','Австрия':'at','Италия':'it','Франция':'fr','Румыния':'ro','Болгария':'bg','Греция':'gr','Турция':'tr','Канада':'ca','Литва':'lt','Латвия':'lv','Эстония':'ee','Словакия':'sk','Венгрия':'hu','Швеция':'se','Черногория':'me','Хорватия':'hr'},flag=r=>CC[r.country]?`<img class="fg0" src="assets/flags/${CC[r.country]}.svg" alt="${r.country}" title="${r.country}">`:'',zc=s=>'z-'+(ST[s]||ST['идея'])[0];
+const cur=()=>U.ver?(S.vers.find(v=>v.id===U.ver)||{rows:[]}).rows:S.rows,RO=()=>!!U.ver;
+/* серии: этапы и финалы с mafgame.org + строки плана вида «серия» / «финал серии»; слой включается отдельно, в план и проверки сам не попадает */
+const isS=r=>ty(r)==='ser'||ty(r)==='sf',serN=r=>r.ser||r.name,siteS=()=>RO()?[]:((SR.src.mg||{}).series||[]).filter(x=>!S.rows.some(r=>r.status!=='удалён'&&(r.app===x.k||r.id==='M27-'+x.mid))).map(x=>Object.assign({id:'s_'+x.mid,site:1,status:'утверждён',org:'',club:'',comment:'',alt:''},x)),
+pool=()=>{const P=cur().filter(r=>r.status!=='удалён');return U.show==='t'?P.filter(r=>ty(r)!=='ser'):(U.show==='s'?P.filter(isS):P).concat(siteS());},
+serL=()=>{const o={};pool().filter(r=>isS(r)&&!DEAD[r.status]).forEach(r=>{const k=serN(r);o[k]=(o[k]||0)+1;});return o;},nEv=n=>U.show==='t'?pl(n,'турнир','турнира','турниров'):pl(n,'событие','события','событий');
+const has=o=>Object.keys(o).length>0,tog=(o,k)=>{o[k]?delete o[k]:o[k]=1;};
+const vis=()=>pool().filter(r=>r.status!=='отклонён'&&(U.show==='t'||!has(U.sr)||!isS(r)&&U.show==='a'||U.sr[serN(r)])&&(!Object.keys(U.ty).length||U.ty[ty(r)])&&(!has(U.reg)||U.reg[r.region||'Прочее'])&&(!has(U.st)||U.st[r.status])&&(!U.q||(r.name+' '+(r.ser||'')+' '+r.city+' '+r.org+' '+r.club+' '+r.country).toLowerCase().includes(U.q.toLowerCase())));
+/* B0 - план, каким его видел сервер в последний раз. Всё, чем S.rows отличается от B0, уходит на сервер пачками по 8 строк.
+   Вместе с правкой идёт строка «как было» (was): чужие правки других полей сервер сохранит, спор об одном поле вернёт в conf. */
+let B0={},D0={},PUSH=0,PERR='',PT1=0,SHEET='';
+const FK=['start','end','name','stars','type','city','country','region','club','org','players','status','source','comment','ask','told','alt','app','ser','fact'],sj=r=>FK.map(k=>String(r&&r[k]!=null?r[k]:'').trim()).join('\u0001'),idx=L=>{const o={};L.forEach(r=>{o[r.id]=cp(r);});return o;};
+function wait(){const L=[],m={};S.rows.forEach(r=>{m[r.id]=1;if(!B0[r.id]||sj(r)!==sj(B0[r.id]))L.push({row:r,was:B0[r.id]||null});});for(const i in B0)if(!m[i]&&B0[i].status!=='удалён')L.push({row:Object.assign({},B0[i],{status:'удалён'}),was:B0[i]});return L;}
+const decW=()=>{const o={};for(const k in S.dec)if(!D0[k]||D0[k].sig!==S.dec[k].sig)o[k]={sig:S.dec[k].sig};for(const k in D0)if(!S.dec[k])o[k]=null;return o;};
+function gApi(o){return fetch('/api/grid',o?{method:'POST',headers:{'content-type':'application/json','x-mg-pass':LS.g('mg27_p')||''},body:JSON.stringify(Object.assign({who:U.who},o))}:{cache:'no-store',headers:{'x-mg-pass':LS.g('mg27_p')||''}}).then(r=>r.json().catch(()=>({})).then(x=>r.ok&&x.rows?x:Promise.reject(new Error(x.msg||(r.status===401?'пароль раздела изменился, войдите заново':'сервер ответил '+r.status)))));}
+/* принять свежий план: строки, которые ещё не ушли на сервер, остаются как у автора */
+function adopt(o,keepIds,keepDec,sent){const K=keepIds||{},Z=sent||{},mine=S.rows.filter(r=>K[r.id]),N=idx(o.rows);for(const i in B0)if(K[i]&&!Z[i])N[i]=B0[i];for(const r of mine)if(!B0[r.id]&&!Z[r.id])delete N[r.id];B0=N;
+  S.rows=o.rows.filter(r=>!K[r.id]).map(cp).concat(mine);if(!keepDec){D0=o.dec||{};S.dec=cp(D0);}S.vers=o.vers||S.vers;S.ref=o.ref||S.ref;EXT0=o.ext||EXT0;PLN=o;SHEET=(o.bridge&&o.bridge.sheet)||SHEET;PT1=Date.now();merge();}
+function sav(){const e=$('sav'),n=wait().length+Object.keys(decW()).length;e.className=PERR?'er':'';e.innerHTML=PERR?`Не сохранилось: ${esc(PERR)}. <button id="svr">Повторить</button>`:PUSH||n?'Сохраняю в таблицу...':PLN.err?'Таблица сейчас не отвечает, показан план на '+cT(PLN.t)+'.':'План общий: правки сразу видны всем. Обновлено '+cT(PT1)+'.';if($('svr'))$('svr').onclick=()=>{PERR='';push();};if(SHEET){$('shl').href=SHEET;$('shl').hidden=false;}}
+function push(){if(PUSH||PERR)return sav();const all=wait(),dc=decW(),nd=Object.keys(dc).length;if(!all.length&&!nd)return sav();const part=all.slice(0,8),sent={};part.forEach(q=>{sent[q.row.id]=sj(q.row);});const sd=JSON.stringify(S.dec);PUSH=1;sav();
+  gApi({op:'batch',rows:part,dec:nd?dc:undefined}).then(o=>{const K={};wait().forEach(q=>{if(sent[q.row.id]!==sj(q.row))K[q.row.id]=1;});PUSH=0;adopt(o,K,JSON.stringify(S.dec)!==sd,sent);if((o.conf||[]).length)toast('Не записали: '+o.conf.map(c=>'«'+c.name+'» только что изменил '+(c.by||'другой человек')).join('; ')+'. Показан свежий вариант.');if((o.conf||[]).some(c=>E&&c.id===E.id)&&$('dlg').open&&!$('ff')){const r=S.rows.find(x=>x.id===E.id);if(r){E=cp(r);card();tUp();}}ref();push();},e=>{PUSH=0;PERR=e.message&&!/fetch/i.test(e.message)?e.message:'нет связи';sav();});}
+/* перерисовать, не мешая тому, кто пишет в поле или открыл карточку */
+function ref(){const a=document.activeElement;if(a&&(a.id==='q'||/^(TEXTAREA|SELECT)$/.test(a.tagName))&&!$('dlg').open)return sav();render();}
+function load(){if(PUSH||PERR||wait().length)return Promise.resolve();return gApi().then(o=>{if(PUSH||wait().length)return;const d=dif(Object.values(B0),o.rows);adopt(o);if(d.n)ref();else sav();return d;});}
+addEventListener('beforeunload',e=>{if(PUSH||wait().length)e.preventDefault();});
+/* сообщение внизу: при открытой карточке живёт внутри неё, иначе браузер не даёт нажать «Отменить» */
+const TN=$('toast');let TON=0;const offT=()=>{TON=0;try{TN.hidePopover();}catch(e){}},tUp=()=>{const h=$('dlg').open?$('dlg'):document.body;if(TN.parentNode!==h)h.append(TN);if(TON)try{TN.showPopover();}catch(e){}};
+function toast(t,undo){UNDO=undo||null;try{TN.hidePopover();}catch(e){}TN.innerHTML='<span>'+esc(t)+'</span>'+(undo?'<button id="un">Отменить</button>':'');TON=1;tUp();clearTimeout(toast.t);toast.t=setTimeout(offT,undo?8000:3200);if(undo)TN.querySelector('#un').onclick=()=>{const u=UNDO;offT();if($('dlg').open)$('dlg').close();u();push();render();};}
+$('dlg').addEventListener('close',()=>setTimeout(tUp,0));
+/* отмена возвращает только те строки и решения, которые тронула эта правка */
+function change(text,fn){const a=idx(S.rows),d=cp(S.dec);PERR='';fn();const b=idx(S.rows),ids=[...new Set(Object.keys(a).concat(Object.keys(b)))].filter(i=>!a[i]||!b[i]||sj(a[i])!==sj(b[i])),ks=[...new Set(Object.keys(d).concat(Object.keys(S.dec)))].filter(k=>JSON.stringify(d[k])!==JSON.stringify(S.dec[k]));push();render();
+  toast(text,()=>{ids.forEach(i=>{const n=S.rows.findIndex(r=>r.id===i);if(a[i]){if(n<0)S.rows.push(cp(a[i]));else S.rows[n]=cp(a[i]);}else if(n>=0)S.rows.splice(n,1);});ks.forEach(k=>{if(d[k])S.dec[k]=d[k];else delete S.dec[k];});});}
+/* ===== 4) проверки ===== */
+/* у турнира одна основная дата (start) и сколько угодно возможных: alt = 'гггг-мм-дд,...' (первый день) */
+const altA=r=>String(r.alt||'').split(',').filter(Boolean),len=r=>r.start?diff(r.start,r.end||r.start):1,altW=r=>altA(r).map(wk);
+function setD(x,main,alts){const l=len(x);x.start=main||'';x.end=main?add(main,l):'';x.alt=[...new Set(alts)].filter(d=>d&&d!==main).sort().join(',');}
+/* подряд идущие выходные читаем как диапазон, остальное - через «или» */
+function whenT(r){const a=altA(r);if(!r.start||!a.length)return fr(r.start,r.end);const L=[r.start].concat(a).sort(),W=L.map(wk),run=W.every((w,i)=>!i||w===W[i-1]+1);if(run&&L.length>2)return'одни из выходных '+fr(L[0],add(L[L.length-1],len(r)));return L.slice(0,4).map(d=>fr(d,add(d,len(r)))).join(' или ')+(L.length>4?' и ещё '+(L.length-4):'');}
+function check(rows){
+  const L=[],by={},push=(sev,text,ids,s)=>{const o={sev,text,ids,s};L.push(o);ids.forEach(i=>(by[i]=by[i]||[]).push(o));};
+  const A=rows.filter(r=>r.start&&!DEAD[r.status]&&ty(r)!=='ser').sort((a,b)=>a.start<b.start?-1:1),nm=r=>(r.city||'город?')+', '+r.name;
+  for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){const a=A[i],b=A[j],g=diff(a.start,b.start);if(g>20)break;const w=wk(a.start)===wk(b.start),big=r=>sn(r)>=4,anc=r=>['s5','final'].includes(ty(r))||/winter cyprus/i.test(r.name);
+    if(w){if(a.city&&a.city===b.city)push('bad','Один город в одни выходные: '+nm(a)+' и '+b.name,[a.id,b.id],a.start);
+      else if(anc(a)||anc(b)){const m=anc(a)?a:b,o=m===a?b:a;push(sn(o)>=3?'bad':'warn','Рядом с главным турниром «'+m.name+'» стоит '+nm(o),[a.id,b.id],a.start);}
+      else if(big(a)&&big(b))push('bad','Два турнира 4★ в одни выходные: '+nm(a)+' и '+nm(b),[a.id,b.id],a.start);
+      else if(a.region&&a.region===b.region&&(sn(a)>=3||sn(b)>=3))push('warn','Два турнира в регионе '+a.region+' в одни выходные: '+nm(a)+' и '+nm(b),[a.id,b.id],a.start);}
+    else if(big(a)&&big(b)&&g<14)push('warn','Между крупными турнирами меньше двух недель: '+nm(a)+' ('+fr(a.start,a.end)+') и '+nm(b)+' ('+fr(b.start,b.end)+')',[a.id,b.id],b.start);}
+  A.forEach(r=>{if(diff(r.start,r.end||r.start)>2&&ty(r)!=='ser')push('warn','Проверьте даты: '+nm(r)+' длится '+(diff(r.start,r.end)+1)+' дня',[r.id],r.start);if(sn(r)>=4)S.ext.forEach(e=>{if(e.start&&e.big!==0&&wk(e.start)===wk(r.start))push('warn','В те же выходные турнир '+e.fed+' «'+e.name+'»'+(e.prec&&e.prec!=='точно'?' (дата ориентировочная)':'')+': '+nm(r),[r.id],r.start);});});
+  L.sort((a,b)=>a.sev===b.sev?(a.s<b.s?-1:1):a.sev==='bad'?-1:1);return{L,by,bad:L.filter(x=>x.sev==='bad'),warn:L.filter(x=>x.sev==='warn')};
+}
+let C,PLN={},SR={src:{},log:[]},BUSY={},EXT0=[],EXTF=[];
+/* ===== 5) заявки: отдельный слой, план сам не меняют ===== */
+const sig=a=>[a.start,a.end,a.stars,a.st].join('|');
+function inbox(){const N=[],H=[],G=[],K=[];S.apps.forEach(a=>{const r=a.row?S.rows.find(x=>x.id===a.row&&x.status!=='удалён'):S.rows.find(x=>x.app===a.k&&x.status!=='удалён'),d=S.dec[a.k],done=d&&d.sig===sig(a);
+    if(!r){(done?K:N).push({a,d});return;}
+    const df=[];if(r.start!==a.start||(r.end||r.start)!==a.end)df.push(['даты',fr(r.start,r.end),fr(a.start,a.end)]);if(String(r.stars||'')!==String(a.stars))df.push(['звёзды',sn(r)?sn(r)+'★':'нет',a.stars+'★']);
+    if(df.length)(done?K:H).push({a,r,df,d});else if(a.st==='approved'&&['заявка','слот','идея','предварительно'].includes(r.status)&&!done)G.push({a,r});});
+  const f=(x,y)=>x.a.start<y.a.start?-1:1;return{N:N.sort(f),H:H.sort(f),G:G.sort(f),K:K.sort(f)};}
+function near(a,self){const w=wk(a.start),o=S.rows.filter(r=>r.start&&!DEAD[r.status]&&r.id!==self&&wk(r.start)===w);return o.length?'В эти выходные уже стоит: '+o.map(r=>(r.city||'?')+(sn(r)?' '+sn(r)+'★':'')).join(', '):'';}
+function take(a,st){const id=a.mid?'M27-'+a.mid:'T27-'+Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*36).toString(36).toUpperCase();S.rows=S.rows.filter(r=>r.id!==id);S.rows.push({id,app:a.k,start:a.start,end:a.end,name:a.name,stars:a.stars,type:a.type,ser:a.ser||'',city:a.city,country:a.country,region:a.region,club:a.club||'',org:a.org,players:a.players,status:st||(a.st==='approved'?'утверждён':'заявка'),source:a.src==='site'?'mafgame.org':'файл заявок',comment:a.mid?'mafgame #'+a.mid:'',ask:'',alt:''});}
+/* ===== 6) версии: снимки плана, заявок в них нет ===== */
+function dif(A,B){const a={},b={},o={add:[],del:[],mov:[],oth:[]};A.forEach(r=>{if(!DEAD[r.status])a[r.id]=r;});B.forEach(r=>{if(!DEAD[r.status])b[r.id]=r;});
+  for(const i in b){const x=a[i],y=b[i];if(!x){o.add.push({y});continue;}if((x.start||'')!==(y.start||'')||(x.end||'')!==(y.end||''))o.mov.push({x,y});const t=[];[['stars','звёзды',v=>v?v+'★':'нет'],['city','город'],['name','название'],['type','вид'],['status','статус'],['org','организатор'],['alt','возможные даты',v=>v?v.split(',').map(d=>fr(d,add(d,1))).join(', '):'нет']].forEach(([k,l,f])=>{if(String(x[k]||'')!==String(y[k]||''))t.push([l,(f||(v=>v||'пусто'))(x[k]),(f||(v=>v||'пусто'))(y[k])]);});if(t.length)o.oth.push({x,y,t});}
+  for(const i in a)if(!b[i])o.del.push({x:a[i]});o.n=o.add.length+o.del.length+o.mov.length+o.oth.length;return o;}
+const dtx=d=>d.n?[d.add.length&&'добавлено '+d.add.length,d.mov.length&&'перенесено '+d.mov.length,d.del.length&&'убрано '+d.del.length,d.oth.length&&'другие правки '+d.oth.length].filter(Boolean).join(', '):'отличий нет';
+const vT=v=>typeof v.t==='number'?new Date(v.t).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):v.t;
+function snap(name,note,auto,rows){return gApi({op:'ver',name,note,auto:auto?1:0,rows}).then(o=>{const K={};wait().forEach(q=>{K[q.row.id]=1;});adopt(o,K,Object.keys(decW()).length>0);return o;});}
+/* ===== 7) экраны ===== */
+function render(){sav();
+  C=check(cur());const I=inbox(),nI=I.N.length+I.H.length+I.G.length;
+  $('ver').innerHTML='<option value="">Рабочий план</option>'+S.vers.slice().reverse().map(v=>`<option value="${v.id}"${U.ver===v.id?' selected':''}>${esc(v.name)}</option>`).join('');
+  $('fix').disabled=$('add').disabled=RO();
+  $('nav').innerHTML=[['plan','План'],['inbox','Заявки',nI,1],['vers','Версии',S.vers.length],['talk','Обсуждения',CM.length,CM.some(m=>cNew(m.id))],['check','Проверка',C.bad.length,C.bad.length],['sum','Итоги'],['src','Источники']].map(t=>`<button data-t="${t[0]}"${U.tab===t[0]?' aria-current="page"':''}>${t[1]}${t[2]?`<i class="${t[3]?'hot':''}">${t[2]}</i>`:''}</button>`).join('');
+  $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{U.tab=b.dataset.t;render();scrollTo(0,0);});
+  const foc=document.activeElement&&document.activeElement.id==='q';
+  $('m').innerHTML=(RO()&&U.tab!=='vers'?vban():'')+({plan:sPlan,inbox:()=>sInbox(I),vers:sVers,check:sCheck,sum:sSum,talk:sTalk,src:sSrc})[U.tab]();
+  bind(I);if(foc){const q=$('q');q.focus();q.setSelectionRange(q.value.length,q.value.length);}
+}
+function vban(){const v=S.vers.find(x=>x.id===U.ver);return`<div class="vb r"><span><b>Вы смотрите версию «${esc(v.name)}»</b>, ${esc(vT(v))}. Она заморожена, менять её нельзя.</span><span class="sp"></span><button class="btn s" data-cmp="${v.id}">Сравнить с рабочим планом</button><button class="btn s k" id="back">Вернуться к рабочему плану</button></div>`;}
+function ev(r,o){o=o||{};const p=C.by[r.id]||[],b=p.some(x=>x.sev==='bad'),dr=!RO()&&!r.site&&!['проведён'].includes(r.status);const K=fk(r);
+  return`<button class="ev t-${ty(r)}${bw(r)?' big':''}${DEAD[r.status]?' z-off':''}" data-id="${esc(r.id)}"${dr?' draggable="true"':''} title="${esc(TY[ty(r)][0]+', '+r.status)}"><span class="c">${flag(r)}<span>${esc(r.city||'Город не выбран')}</span></span><span class="n">${esc(r.name)}${K&&!new RegExp(FMT[K].slice(0,6),'i').test(r.name)?', '+FMT[K]:''}</span><span class="f">${bx(r)}${ic(K)}${cB(r.id)}${altA(r).length&&r.status!=='проведён'?`<span class="alt0" title="${esc(whenT(r))}">+${pl(altA(r).length,'дата','даты','дат')}</span>`:''}<span class="pill ${zc(r.status)}">${si(r.status)}${esc(r.status)}${r.status==='проведён'&&r.fact?', '+esc(r.fact):''}</span></span>${b?'<span class="w">Пересечение</span>':''}</button>`;}
+/* турниры других федераций: снимок сайтов + строки со слов из таблицы */
+const xs=w=>U.ext?S.ext.filter(e=>e.start&&e.big!==0&&wk(e.start)===w):[],xh=e=>{const ap=e.prec&&e.prec!=='точно',b=`<b>${esc(e.fed)}</b><span>${esc(e.name)}</span><small>${ap?'дата примерная':esc([e.city,fr(e.start,e.end),e.lvl].filter(Boolean).join(', '))}</small>`;return`<button class="ext ${esc(e.fed)}" data-x="${esc(e.id)}">${b}</button>`;};
+function tools(){const cnt={};pool().filter(r=>!DEAD[r.status]).forEach(r=>cnt[ty(r)]=(cnt[ty(r)]||0)+1);const any=Object.keys(U.ty).length,cR={},fn=(any?1:0)+(has(U.reg)?1:0)+(has(U.st)?1:0)+(U.q?1:0)+(U.show!=='t'&&has(U.sr)?1:0);pool().filter(r=>!DEAD[r.status]).forEach(r=>{const k=r.region||'Прочее';cR[k]=(cR[k]||0)+1;});
+  return`<div class="r tl"><div class="seg" role="group" aria-label="Вид">${[['over','Обзор'],['year','Год'],['month','Месяц'],['regs','Регионы'],['list','Список']].map(v=>`<button data-v="${v[0]}" aria-pressed="${U.view===v[0]}">${v[1]}</button>`).join('')}</div><div class="seg shw" role="group" aria-label="Что показывать">${[['t','Турниры'],['s','Серии'],['a','Всё']].map(v=>`<button data-sh="${v[0]}" aria-pressed="${U.show===v[0]}">${v[1]}</button>`).join('')}</div>${U.ax[U.view]?`<div class="r ax"><span class="dim">Месяцы</span><div class="seg" role="group" aria-label="Как идут месяцы">${[['h','слева направо'],['v','сверху вниз']].map(x=>`<button data-ax="${x[0]}" aria-pressed="${U.ax[U.view]===x[0]}">${x[1]}</button>`).join('')}</div>${U.view==='year'&&U.ax.year==='h'?'<button class="btn rbb" data-rb="-1" aria-label="Листать назад">‹</button><button class="btn rbb" data-rb="1" aria-label="Листать вперёд">›</button>':''}</div>`:''}<button class="btn mob" id="fl">Фильтры${fn?' ('+fn+')':''}</button><div id="pfl" class="${U.fl?'on':''}"><input class="f" id="q" type="search" placeholder="Город, турнир, орг" aria-label="Поиск" value="${esc(U.q)}">${fn?'<button class="btn t" id="fx">Сбросить фильтры</button>':''}</div></div>
+  <div class="lg ${U.fl?'on':''}"><div><b>Регион</b><div class="types rg0" role="group" aria-label="Регион, можно выбрать несколько">${RALL.filter(k=>cR[k]||U.reg[k]).map(k=>`<button data-rg="${k}" aria-pressed="${!!U.reg[k]}" title="${RH[k]}">${k} <u>${cR[k]||0}</u></button>`).join('')}</div><b class="g2">Статус</b><div class="types" role="group" aria-label="Статус, можно выбрать несколько">${Object.keys(ST).map(s=>[s,pool().filter(r=>r.status===s).length]).filter(x=>x[1]&&x[0]!=='отклонён'||U.st[x[0]]).map(([s,n])=>`<button data-ss="${s}" aria-pressed="${!!U.st[s]}" title="${ST[s][1]}"><span class="sw ${zc(s)}">${si(s)}</span>${s} <u>${n}</u></button>`).join('')}</div></div>
+  <div><b>Тип</b><div class="types" role="group" aria-label="Тип турнира, можно выбрать несколько">${Object.keys(TY).filter(k=>cnt[k]||U.ty[k]).map(k=>`<button data-ty="${k}" aria-pressed="${!!U.ty[k]}"><span class="chip t-${k}">${ic(k)||'★'}</span>${TY[k][0]} <u>${cnt[k]||0}</u></button>`).join('')}</div><span class="sp"></span><label class="tg"><input type="checkbox" role="switch" id="xt"${U.ext?' checked':''}>Крупные турниры других федераций</label></div>${U.show==='t'?'':sTool()}</div>`;}
+function sTool(){const o=serL(),k=Object.keys(o).sort((a,b)=>o[b]-o[a]||a.localeCompare(b));return`<div><b>Серия</b><div class="types rg0" role="group" aria-label="Серия, можно выбрать несколько">${k.length?k.map(x=>`<button data-sr="${esc(x)}" aria-pressed="${!!U.sr[x]}">${esc(x)} <u>${o[x]}</u></button>`).join(''):'<span class="dim">Серий пока нет. Обновите mafgame.org во вкладке «Источники».</span>'}</div></div>`;}
+/* линия сезона: столбик = выходные, высота = сумма звёзд, цвет = тип */
 
-/* ===== 2) даты ===== */
-function D(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
-function iso(d){return d.toISOString().slice(0,10);}
-function add(s,n){var d=D(s);d.setUTCDate(d.getUTCDate()+n);return iso(d);}
-function diff(a,b){return Math.round((D(b)-D(a))/864e5);}
-function monday(s){var d=D(s),w=(d.getUTCDay()+6)%7;return add(s,-w);}
-function wkIdx(s){return Math.floor(diff(W0,s)/7);}
-function wkMonth(wi){return D(add(W0,wi*7+5)).getUTCMonth();}   /* неделя относится к месяцу своей субботы */
-function wkInYear(wi){return D(add(W0,wi*7+5)).getUTCFullYear()===2027;}
-function fmtR(s,e){if(!s)return'без даты';var a=D(s),b=D(e||s);if(s===(e||s))return a.getUTCDate()+' '+MON_S[a.getUTCMonth()];
-  if(a.getUTCMonth()===b.getUTCMonth())return a.getUTCDate()+'-'+b.getUTCDate()+' '+MON_S[a.getUTCMonth()];
-  return a.getUTCDate()+' '+MON_S[a.getUTCMonth()]+' - '+b.getUTCDate()+' '+MON_S[b.getUTCMonth()];}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function season(V){const lw={},wt=r=>ty(r)==='ser'?.35:sn(r)||1;V.forEach(r=>{if(r.start&&!DEAD[r.status]){const w=wk(r.start);lw[w]=(lw[w]||0)+wt(r)+(ty(r)==='ser'?.1:.35);}});const H=U.view==='over'?72:innerWidth<760?74:118,px=Math.min(U.view==='over'?6.5:innerWidth<760?6:9,H/Math.max(1,...Object.values(lw)));const td=iso(new Date()),nw=wk(td),mc=[];let h='';for(let w=0;w<NW;w++)if(inY(w)){const E=V.filter(r=>r.start&&!DEAD[r.status]&&wk(r.start)===w).sort((a,b)=>sn(a)-sn(b)),m=wm(w);mc[m]=(mc[m]||0)+1;const t=fr(sat(w),add(sat(w),1))+': '+(E.map(r=>(r.city||'?')+(sn(r)?' '+sn(r)+'★':'')).join(', ')||'свободно');
+    h+=`<button data-jump="${m}" class="${E.length?'':'e'}${w===nw?' nw':''}" title="${esc(t)}" aria-label="${esc(t)}">${E.map(r=>`<i class="t-${ty(r)}" style="height:${(wt(r)*px).toFixed(1)}px${ty(r)==='ser'?';border-radius:2px;margin-bottom:-2px':''}"></i>`).join('')}</button>`;}
+  const N=mc.reduce((a,b)=>a+b,0);return`<div class="sea"><div class="bars" style="grid-template-columns:repeat(${N},1fr)">${h}</div><div class="ms" aria-hidden="true">${mc.map((n,i)=>`<span style="flex:${n} 0 0">${MS[i].replace('мая','май')}</span>`).join('')}</div></div>`;}
+const serT=L=>{const e=L.filter(r=>ty(r)==='ser').length,f=L.filter(r=>ty(r)==='sf').length;return [e||!f?pl(e,'этап серий','этапа серий','этапов серий'):'',f?pl(f,'финал','финала','финалов')+(e?'':' серий'):''].filter(Boolean).join(' и ');};
+function sPlan(){const V=vis(),live=V.filter(r=>!DEAD[r.status]),T0=live.filter(r=>!isS(r)),und=live.filter(r=>!r.start),n=new Set(live.map(r=>r.city).filter(Boolean)).size;
+  const t=`<p id="sm0">${U.show==='s'?serT(live):U.show==='a'?pl(T0.length,'турнир','турнира','турниров')+', '+serT(live):pl(live.length,'турнир','турнира','турниров')} в ${n} ${n%10===1&&n%100!==11?'городе':'городах'}${U.show==='s'?'':', утверждено '+live.filter(r=>!r.site&&r.status==='утверждён').length}${U.show!=='s'&&(C.bad.length||und.length)?U.view==='over'?', ':'<br>':''}${U.show!=='s'&&C.bad.length?`<button class="lnk rd" data-go="check">${pl(C.bad.length,'пересечение','пересечения','пересечений')}</button>`:''}${U.show!=='s'&&C.bad.length&&und.length?', ':''}${und.length?und.length+' без даты':''}</p>`;
+  let h=`<div class="hero${U.view==='over'?' lo':''}"><div><h1 aria-label="Сезон 2027">Сезон<span aria-hidden="true">2<img src="assets/mafgame-sun.svg" alt="">27</span></h1>${t}</div>${season(V)}</div>`+tools();
+  h+=({over:vOver,year:vYear,month:vMonth,regs:vRegs,list:vList})[U.view](V);
+  if(U.view!=='list'&&U.view!=='over'&&und.length)h+=`<div class="pan" id="und" style="margin-top:12px"><div class="r" style="margin-bottom:8px;gap:12px"><h3>Без даты</h3><span class="dim sm">Перетащите на нужные выходные или нажмите и укажите дату.</span></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px">${und.map(r=>U.view==='year'?ev(r):ln(r)).join('')}</div></div>`;
+  return h;}
+const fb=(w,a)=>RO()?'':`<button class="free" data-new="${sat(w)}"${a||''} aria-label="Добавить турнир на ${fr(sat(w),add(sat(w),1))}"><span>+ добавить</span></button>`,dh=(w,p)=>`<div class="dh"><span class="d">${shD(w)}</span>${RO()||!p?'':`<button class="pl" data-new="${sat(w)}" title="Добавить турнир" aria-label="Добавить турнир на ${fr(sat(w),add(sat(w),1))}">+</button>`}</div>`;
+const gN=(r,w)=>{const W=[r.start].concat(altA(r)).sort().map(wk);return(W.indexOf(w)+1)+' из '+W.length;};
+const gh=(r,w)=>`<button class="ev gh t-${ty(r)}" data-id="${esc(r.id)}" title="${esc(r.name+': возможная дата')}"><span class="c">${flag(r)}<span>${esc(r.city||r.name)}</span></span><span class="n">возможная дата, ${gN(r,w)}</span></button>`;
+const gl=r=>`<button class="ln gh t-${ty(r)}" data-id="${esc(r.id)}" title="${esc((r.city||'')+', '+r.name+': возможная дата')}">${flag(r)}<span>${esc(r.city||r.name)}</span>?</button>`;
+const gW=(V,w)=>V.filter(r=>r.start&&!DEAD[r.status]&&r.status!=='проведён'&&altW(r).includes(w)&&wk(r.start)!==w);
+/* обзор: год на одном экране, месяцы слева направо, как на полосе сезона; строка = турнир */
+const ln=r=>`<button class="ln t-${ty(r)}${soft(r)?' z-soft':''}" data-id="${esc(r.id)}"${RO()||r.site?'':' draggable="true"'} title="${esc((r.city||'Город не выбран')+', '+r.name+', '+TY[ty(r)][0]+', '+r.status)}">${flag(r)}<span>${esc(r.city||r.name)}</span>${sn(r)?`<em style="font-style:normal">${sn(r)}</em>`:ic(fk(r))}</button>`;
+/* этап серии - узкая строка; если с турнирами вместе и этапов на выходных больше одного, сворачиваем в одну */
+const sl=r=>`<button class="ln sl t-ser" data-id="${esc(r.id)}"${RO()||r.site?'':' draggable="true"'} title="${esc((r.city||'Город не выбран')+', '+r.name+', этап серии «'+serN(r)+'», '+fr(r.start,r.end))}">${ic('ser')}<span>${esc(r.city||r.name)}${U.view==='over'?'':', '+esc(serN(r))}</span></button>`,
+cS=(E,one,all)=>{const s=E.filter(r=>ty(r)==='ser'),o=E.filter(r=>ty(r)!=='ser').sort((a,b)=>sn(b)-sn(a));return o.map(one).join('')+(s.length>1&&U.show==='a'&&!has(U.sr)&&!all?`<button class="ln sl t-ser" data-sw title="${esc(s.map(r=>(r.city||'?')+', '+serN(r)).join('; '))}">${ic('ser')}<span>${pl(s.length,'серия','серии','серий')}</span></button>`:s.map(sl).join(''));};
+function vOver(V){const nw=wk(iso(new Date()));let h=`<div class="${U.ax.over==='v'?'ovr':'ov'}">`;
+  for(let m=0;m<12;m++){const ws=[];for(let w=0;w<NW;w++)if(inY(w)&&wm(w)===m)ws.push(w);const n=V.filter(r=>r.start&&!DEAD[r.status]&&ws.includes(wk(r.start))).length;h+=`<section class="om"><h3><button data-mon="${m}">${MON[m]}</button><span>${n||''}</span></h3>${ws.map(w=>`<div class="we${w===nw?' now':''}${w<nw?' past':''}" data-w="${w}">${dh(w,1)}${cS(V.filter(r=>r.start&&wk(r.start)===w&&!DEAD[r.status]),ln)}${gW(V,w).map(gl).join('')}${xs(w).map(e=>`<button class="ln xf ${esc(e.fed)}" data-x="${esc(e.id)}" title="${esc(e.fed+' «'+e.name+'», '+(e.prec&&e.prec!=='точно'?'дата примерная':fr(e.start,e.end)))}"><b>${esc(e.fed)}</b><span>${esc(e.city||e.name)}</span></button>`).join('')}</div>`).join('')}${ws.length<5?'<div></div>':''}</section>`;}
+  const u=V.filter(r=>!r.start&&!DEAD[r.status]);return h+'</div><div class="r" style="margin-top:9px">'+(u.length?`<span class="dim">Без даты</span>${u.map(r=>`<span style="width:230px">${ln(r)}</span>`).join('')}`:'')+'<span class="dim sm">Заливка - заявка и выше, контур - слот или идея.</span></div>';}
+function vYear(V){const td=iso(new Date()),nw=wk(td);const rb=U.ax.year==='h';let h=rb?'<div class="rib" id="rib" tabindex="0" aria-label="Лента сезона">':'<div class="year">';for(let m=0;m<12;m++){const ws=[];for(let w=0;w<NW;w++)if(inY(w)&&wm(w)===m)ws.push(w);const all=V.filter(r=>r.start&&ws.includes(wk(r.start)));
+    const long=V.filter(r=>r.start&&ty(r)==='ser'&&diff(r.start,r.end||r.start)>6&&D(r.start).getUTCMonth()<=m&&D(r.end).getUTCMonth()>=m);
+    h+=`<section class="mo" id="mo${m}"><h3><button data-mon="${m}">${MON[m]}</button><span>${all.length?nEv(all.length):'свободен'}</span></h3><div class="wks">${long.map(r=>`<div class="ext se" style="grid-column:1/-1">Идёт серия: ${esc(r.name)}, ${fr(r.start,r.end)}</div>`).join('')}`;
+    ws.forEach(w=>{const E=all.filter(r=>wk(r.start)===w),X=xs(w);h+=`<div class="we${w===nw?' now':''}${w<nw?' past':''}" data-w="${w}">${dh(w)}${cS(E,r=>ev(r))}${gW(V,w).map(r=>gh(r,w)).join('')}${X.map(xh).join('')}${fb(w)}</div>`;});h+='</div></section>';}
+  return h+'</div>';}
+function vMonth(V){const rs=REG.filter(g=>!has(U.reg)||U.reg[g]).concat(V.some(r=>!REG.includes(r.region)&&r.start&&wm(wk(r.start))===U.mon)||U.reg['Америка']||U.reg['Прочее']?['Вне Европы']:[]),of=r=>REG.includes(r.region)?r.region:'Вне Европы';let h=`<div class="pan"><div class="r" style="margin-bottom:10px"><button class="btn s" data-mon="${(U.mon+11)%12}" aria-label="Предыдущий месяц">‹</button><h2 style="min-width:120px;text-align:center">${MON[U.mon]}</h2><button class="btn s" data-mon="${(U.mon+1)%12}" aria-label="Следующий месяц">›</button><span class="sp"></span><select class="f" id="ms" aria-label="Месяц">${MON.map((x,i)=>`<option value="${i}"${i===U.mon?' selected':''}>${x}</option>`).join('')}</select></div><div class="scr"><table class="mt"><thead><tr><th>Выходные</th>${rs.map(r=>`<th title="${RH[r]||''}">${r}</th>`).join('')}${U.ext?'<th>Другие федерации</th>':''}</tr></thead><tbody>`;
+  for(let w=0;w<NW;w++)if(inY(w)&&wm(w)===U.mon){const X=xs(w);h+=`<tr><td><b>${fr(sat(w),add(sat(w),1))}</b></td>${rs.map(g=>`<td data-w="${w}">${V.filter(r=>r.start&&wk(r.start)===w&&of(r)===g).sort((a,b)=>(ty(a)==='ser')-(ty(b)==='ser')).map(r=>ty(r)==='ser'?sl(r):ev(r)).join('')}${gW(V,w).filter(r=>of(r)===g).map(r=>gh(r,w)).join('')}${RO()?'':`<button class="free" data-new="${sat(w)}" data-r="${REG.includes(g)?g:''}" aria-label="Добавить, ${g}, ${fr(sat(w))}"><span>+ добавить</span></button>`}</td>`).join('')}${U.ext?`<td>${X.map(xh).join('')}</td>`:''}</tr>`;}
+  return h+'</tbody></table></div></div>';}
+function vRegs(V){const rs=REG.concat(['Вне Европы']).filter(g=>!has(U.reg)||U.reg[g]||g==='Вне Европы'&&(U.reg['Америка']||U.reg['Прочее'])),of=r=>REG.includes(r.region)?r.region:'Вне Европы';let h='<div class="pan scr"><table class="rg"><thead><tr><td></td>',p=-1;for(let w=0;w<NW;w++)if(inY(w)){h+='<td>'+(wm(w)!==p?MS[wm(w)].replace('мая','май'):'')+'</td>';p=wm(w);}h+='</tr></thead><tbody>';
+  rs.forEach(g=>{h+=`<tr><th title="${RH[g]||''}">${g}</th>`;for(let w=0;w<NW;w++)if(inY(w)){const E=V.filter(r=>r.start&&!DEAD[r.status]&&of(r)===g&&wk(r.start)===w),t=fr(sat(w),add(sat(w),1))+': '+(E.map(r=>(r.city||'?')+', '+r.name).join('; ')||'свободно');h+=`<td><button class="cl" data-mon="${wm(w)}" title="${esc(t)}" aria-label="${esc(g+', '+t)}">${E.map(r=>`<i class="t-${ty(r)}">${sn(r)||'·'}</i>`).join('')}</button></td>`;}h+='</tr>';});
+  return h+'</tbody></table><p class="dim sm" style="margin-top:10px">Цифра - звёзды, цвет - тип турнира. Нажмите клетку, чтобы открыть месяц.</p></div>';}
+function vList(V){const c=[['start','Даты'],['name','Турнир'],['ty','Тип'],['city','Город'],['region','Регион'],['org','Организатор'],['players','Игроков'],['status','Статус']],[k,d]=U.sort,g=r=>k==='ty'?Object.keys(TY).indexOf(ty(r))+10:(r[k]||(k==='start'?'9':'я'));
+  return`<div class="pan scr"><table class="tb"><thead><tr>${c.map(x=>`<th${k===x[0]?` aria-sort="${d>0?'ascending':'descending'}"`:''}><button data-s="${x[0]}">${x[1]}${k===x[0]?(d>0?' ↑':' ↓'):''}</button></th>`).join('')}</tr></thead><tbody>${V.slice().sort((a,b)=>(g(a)<g(b)?-1:g(a)>g(b)?1:0)*d).map(r=>`<tr class="go" data-id="${esc(r.id)}"><td>${esc(whenT(r))}</td><td><button class="lnk" style="color:var(--ink);text-decoration:none;font-weight:600">${esc(r.name)}</button><br>${bx(r)}</td><td class="nw"><span class="chip t-${ty(r)}" style="display:inline-grid;vertical-align:middle;margin-right:8px">${ic(fk(r))||'★'}</span>${TY[ty(r)][0]}</td><td class="nw"><span class="r" style="flex-wrap:nowrap;gap:8px">${flag(r)}${esc(r.city||'не выбран')}</span></td><td>${esc(r.region)}</td><td>${esc(r.org)}</td><td class="nw">${esc(r.players)}${r.fact?' / было '+esc(r.fact):''}</td><td><span class="pill ${zc(r.status)}">${si(r.status)}${esc(r.status)}</span></td></tr>`).join('')}</tbody></table>${V.length?'':'<p class="empty">По этим фильтрам турниров нет.</p>'}</div>`;}
+const fO=a=>`<span class="from f">Excel организаторов</span>${a.org?' '+esc(a.org):''}`,srcT=a=>a.src==='site'?`<a class="from" href="https://mafgame.org/tournaments/${a.mid}/view" target="_blank" rel="noopener">Сайт mafgame.org</a> ${SITE[a.st]}${a.both?' '+fO({org:a.bo}):''}`:fO(a);
+function sInbox(I){const head=(t,n,p)=>`<div class="pan"><h2>${t} <span class="dim" style="font-weight:400">${n}</span></h2><p class="dim" style="margin:3px 0 10px">${p}</p>`;
+  let h=`<div class="r" style="margin-bottom:12px"><div class="seg"><button data-sub="new" aria-pressed="${U.sub==='new'}">Разобрать</button><button data-sub="org" aria-pressed="${U.sub==='org'}">Ответить организаторам</button></div><span class="sp"></span><span class="dim sm">Сверено ${esc(S.appT)}</span><button class="btn" id="sync">Сверить с заявками</button></div>`;
+  if(U.sub==='org')return h+sOrg(I);
+  h+=`<div class="lay"><div><b>Заявка</b><span class="dim sm">Чего хочет организатор: файл заявок и mafgame.org</span></div><div><b>Ваше решение</b><span class="dim sm">Взять в план или оставить как у нас</span></div><div><b>План</b><span class="dim sm">Меняется только после решения</span></div></div>`;
+  if(I.H.length){h+=head('Заявка отличается от плана',I.H.length,'Турнир в плане уже есть, но в заявке теперь другие даты или звёзды.');I.H.forEach(x=>{h+=`<div class="it"><span class="dt">${fr(x.a.start,x.a.end)}</span><div><div class="nm">${esc(x.r.city||x.a.city)}, ${esc(x.r.name)}</div>${x.df.map(d=>`<div class="q">${d[0]}: в плане ${d[1]}, в заявке <b>${d[2]}</b></div>`).join('')}<div class="sm dim">${srcT(x.a)}</div>${x.df[0][0]==='даты'&&near(x.a,x.r.id)?`<div class="note">${esc(near(x.a,x.r.id))}</div>`:''}</div><div class="r"><button class="btn s k" data-acc="${esc(x.a.k)}">Принять</button><button class="btn s" data-no="${esc(x.a.k)}">Оставить как у нас</button></div></div>`;});h+='</div>';}
+  if(I.G.length){h+=head('Одобрены на mafgame.org',I.G.length,'На сайте турнир уже одобрен, даты и звёзды совпадают с планом. Осталось утвердить его у нас.')+`<button class="btn s" id="okall">Утвердить все</button>`;I.G.forEach(x=>{h+=`<div class="it"><span class="dt">${fr(x.a.start,x.a.end)}</span><div><span class="nm">${esc(x.r.city)}, ${esc(x.r.name)}</span> <span class="pill ${zc(x.r.status)}">${si(x.r.status)}${x.r.status}</span></div><div class="r"><button class="btn s" data-acc="${esc(x.a.k)}">Утвердить</button></div></div>`;});h+='</div>';}
+  if(I.N.length){h+=head('Новые',I.N.length,'Организаторы подали заявку, а в нашем плане этих турниров ещё нет. Метка показывает, откуда заявка: с сайта или из Excel организаторов.');I.N.forEach(x=>{const n=near(x.a);h+=`<div class="it"><span class="dt">${fr(x.a.start,x.a.end)}</span><div><div class="nm">${bx(x.a)} ${esc(x.a.city)}, ${esc(x.a.name)}</div><div class="sm dim">${TY[ty(x.a)][0]}, ${srcT(x.a)}</div>${n?`<div class="note">${esc(n)}</div>`:''}</div><div class="r"><button class="btn s k" data-new2="${esc(x.a.k)}">Взять в план</button><button class="btn s" data-no="${esc(x.a.k)}">Не брать</button></div></div>`;});h+='</div>';}
+  if(!I.H.length&&!I.G.length&&!I.N.length)h+='<div class="pan empty">Всё разобрано. Новые заявки появятся после сверки.</div>';
+  if(I.K.length){h+=head('Решили иначе',I.K.length,'Заявка осталась как есть, в плане ваше решение. Можно передумать.');I.K.forEach(x=>{h+=`<div class="it"><span class="dt">${fr(x.a.start,x.a.end)}</span><div class="nm">${esc(x.a.city)}, ${esc(x.a.name)}<div class="sm dim" style="font-weight:400">${x.r?'в плане '+fr(x.r.start,x.r.end)+(sn(x.r)?', '+sn(x.r)+'★':''):'в план не взяли'}</div></div><div class="r"><button class="btn t" data-re="${esc(x.a.k)}">Вернуть в разбор</button></div></div>`;});h+='</div>';}
+  return h;}
+function sOrg(I){const G={};I.K.forEach(x=>{const o=(x.r&&x.r.org)||x.a.org||'организатор с mafgame.org';(G[o]=G[o]||[]).push('- '+x.a.name+' ('+x.a.city+'): '+(x.r?x.df.map(d=>d[0]+' '+d[1]+' вместо '+d[2]).join(', '):'в план 2027 не взяли, '+fr(x.a.start,x.a.end)));});const k=Object.keys(G);
+  if(!k.length)return'<div class="pan empty">Отвечать пока нечего. Сюда попадут турниры, где вы решили иначе, чем просил организатор, вместе с готовым текстом.</div>';
+  return k.map(o=>{const t=o+', по плану MAFGAME 2027:\n'+G[o].join('\n');return`<div class="pan"><div class="r"><h3>${esc(o)}</h3><span class="sp"></span><button class="btn s" data-copy="${esc(t)}">Скопировать текст</button></div><p style="white-space:pre-line;margin-top:8px">${esc(G[o].join('\n'))}</p></div>`;}).join('');}
+function dlist(d){const s=(t,L,f)=>L.length?`<h3 style="margin:14px 0 2px">${t} ${L.length}</h3>${L.map(x=>`<div class="iss">${f(x)}</div>`).join('')}`:'',n=r=>`${bx(r)} <b>${esc(r.city||'Город не выбран')}</b>, ${esc(r.name)}`;return s('Добавлены',d.add,x=>n(x.y)+', '+fr(x.y.start,x.y.end))+s('Перенесены',d.mov,x=>n(x.y)+': было '+fr(x.x.start,x.x.end)+', стало <b>'+fr(x.y.start,x.y.end)+'</b>')+s('Убраны или отменены',d.del,x=>n(x.x)+', '+fr(x.x.start,x.x.end))+s('Другие правки',d.oth,x=>n(x.y)+': '+x.t.map(t=>t[0]+' '+esc(t[1])+' → '+esc(t[2])).join('; '))||'<p class="empty">Отличий нет.</p>';}
+function sVers(){let h='';if(U.cmp){const v=S.vers.find(x=>x.id===U.cmp);if(v){const d=dif(v.rows,S.rows);h+=`<div class="pan"><div class="r"><h2>Что изменилось с версии «${esc(v.name)}»</h2><span class="sp"></span><button class="btn s" id="cx">Закрыть сравнение</button></div><p class="dim">${esc(vT(v))} и рабочий план сейчас: ${dtx(d)}.</p>${dlist(d)}</div>`;}}
+  const last=S.vers.filter(v=>!v.auto).slice(-1)[0],d=last&&dif(last.rows,S.rows);
+  h+=`<div class="pan"><div class="r"><div><h2>Рабочий план</h2><p class="dim">${last?'После версии «'+esc(last.name)+'»: '+dtx(d):''}</p></div><span class="sp"></span><button class="btn p" id="fix2">Сохранить версию</button></div></div><div class="pan"><h2>Сохранённые версии</h2><p class="dim" style="margin-bottom:8px">Версия - замороженный снимок плана, её видят все. Возврат сначала сохраняет копию нынешнего плана. Раз в день перед первой правкой копия делается сама.</p>`;
+  S.vers.slice().reverse().forEach(v=>{const d=dif(v.rows,S.rows),n=v.rows.filter(r=>!DEAD[r.status]).length;h+=`<div class="vr"><div><b>${esc(v.name)}</b> <span class="dim">${esc(vT(v))}, ${esc(v.by)}, ${pl(n,'турнир','турнира','турниров')}</span>${v.note?`<div class="sm">${esc(v.note)}</div>`:''}<div class="sm dim">До рабочего плана: ${dtx(d)}</div></div><div class="r"><button class="btn s" data-see="${v.id}">Посмотреть</button><button class="btn s" data-cmp="${v.id}">Сравнить</button><button class="btn s" data-ret="${v.id}">Вернуть</button></div></div>`;});
+  return h+'</div>';}
+function sCheck(){const f=(t,L,p)=>`<div class="pan"><h2>${t} <span class="dim" style="font-weight:400">${L.length}</span></h2><p class="dim" style="margin:3px 0 8px">${p}</p>${L.map(x=>`<div class="iss"><div>${esc(x.text)}</div><div class="r"><b class="sm">${fr(x.s)}</b>${x.ids.map(i=>{const r=cur().find(q=>q.id===i);return r?`<button class="lnk sm" data-id="${esc(i)}">${esc(r.name)}</button>`:'';}).join('')}</div></div>`).join('')||'<p class="empty">Замечаний нет.</p>'}</div>`;
+  return f('Развести',C.bad,'Турнир 3★ и выше рядом с главным, два 4★ в одни выходные или один город дважды.')+f('Обратить внимание',C.warn,'Малые турниры рядом с главными, паузы меньше двух недель, турниры других федераций.')+`<div class="pan"><h2>По каким правилам проверяем</h2><p style="margin-top:6px;max-width:75ch">Рядом с турнирами 5★, финалами года и зимним Кипром не ставим турниры 3★ и выше. Два турнира 4★ в одни выходные разводим. Между крупными держим две недели. Правило про зимний Кипр совет принял 28.12, остальные пороги предложены по разбору сеток 2024-2026 и советом не утверждены.</p></div>`;}
+function sSum(){const R=cur().filter(r=>r.status!=='удалён'&&r.status!=='отклонён'),k=Object.keys(TY),L=R.filter(r=>!DEAD[r.status]);const c=n=>`<td class="num${n?'':' z'}">${n}</td>`;
+  let h=`<div class="pan scr"><h2>План и факт по месяцам</h2><p class="dim" style="margin:3px 0 8px">Факт заполняется, когда турнир отмечен проведённым.</p><table class="tb"><thead><tr><th>Месяц</th><th class="num">В плане</th><th class="num">Утверждено</th><th class="num">Проведено</th><th class="num">Отменено</th><th class="num">Игроков ждём</th><th class="num">Игроков было</th></tr></thead><tbody>`,T=[0,0,0,0,0,0];
+  for(let m=0;m<12;m++){const r=R.filter(x=>x.start&&inY(wk(x.start))&&wm(wk(x.start))===m),v=[r.filter(x=>!DEAD[x.status]).length,r.filter(x=>x.status==='утверждён').length,r.filter(x=>x.status==='проведён').length,r.filter(x=>x.status==='отменён').length,r.filter(x=>!DEAD[x.status]).reduce((s,x)=>s+(parseInt(x.players,10)||0),0),r.reduce((s,x)=>s+(parseInt(x.fact,10)||0),0)];v.forEach((x,i)=>T[i]+=x);h+=`<tr><td>${MON[m]}</td>${v.map(c).join('')}</tr>`;}
+  h+=`<tr class="tot"><td>Год</td>${T.map(c).join('')}</tr></tbody></table></div><div class="pan scr"><h2>Типы по регионам</h2><table class="tb" style="margin-top:8px"><thead><tr><th>Регион</th>${k.map(x=>`<th class="num">${TY[x][0]}</th>`).join('')}<th class="num">Всего</th></tr></thead><tbody>${RALL.map(g=>{const a=L.filter(r=>(r.region||'Прочее')===g);return`<tr><td title="${RH[g]}">${g}</td>${k.map(x=>c(a.filter(r=>ty(r)===x).length)).join('')}<td class="num"><b>${a.length}</b></td></tr>`;}).join('')}<tr class="tot"><td>Итого</td>${k.map(x=>c(L.filter(r=>ty(r)===x).length)).join('')}<td class="num">${L.length}</td></tr></tbody></table></div>`;
+  const ci={};L.forEach(r=>{if(r.city)(ci[r.city]=ci[r.city]||[0,0,r.region])[0]++;});S.ref.forEach(r=>{if(r.city&&r.status!=='отменён')(ci[r.city]=ci[r.city]||[0,0,r.region])[1]++;});
+  h+=`<div class="pan scr"><h2>Города против плана 2026</h2><table class="tb" style="margin-top:8px"><thead><tr><th>Город</th><th>Регион</th><th class="num">План 2027</th><th class="num">План 2026</th></tr></thead><tbody>${Object.keys(ci).sort((a,b)=>ci[b][0]-ci[a][0]||ci[b][1]-ci[a][1]).map(x=>`<tr><td>${esc(x)}</td><td>${esc(ci[x][2]||'')}</td>${c(ci[x][0])}${c(ci[x][1])}</tr>`).join('')}</tbody></table></div>`;return h;}
+/* ===== 8) карточка турнира ===== */
+let E=null;
+/* турнир другой федерации: маленькое окно и ссылка на первоисточник */
+const XF={EG:['Emotion Games','https://emotion.games/ru/tournaments','emotion.games'],iMafia:['iMafia','https://imafia.org/tournaments','imafia.org']};
+function xCard(id){const e=S.ext.find(x=>x.id===id);if(!e)return;const F=XF[e.fed]||[e.fed,'',''],ap=e.prec&&e.prec!=='точно',o=near({start:e.start});
+  $('dlg').className='mini';$('dlg').innerHTML=`<div class="dr"><div class="r"><span class="ext ${esc(e.fed)}" style="padding:0"><b style="font-size:13px;padding:2px 8px">${esc(F[0])}</b></span><span class="sp"></span><button class="btn s" id="cl">Закрыть</button></div><h2 id="dt">${esc(e.name)}</h2><p class="r" style="gap:9px">${flag(e)}<span>${esc([e.city,e.country].filter(Boolean).join(', ')||'Город не указан')}</span></p><p><b>${fr(e.start,e.end)}</b>${ap?', дата примерная':''}</p>${e.lvl||e.n?`<p class="dim">${esc([e.lvl&&(e.fed==='iMafia'?'уровень ':'')+e.lvl,e.n&&pl(+e.n,'игрок','игрока','игроков')].filter(Boolean).join(', '))}</p>`:''}${o?`<p class="note">${esc(o.replace('В эти выходные уже стоит','У нас в эти выходные'))}</p>`:''}<p class="dim sm">${e.url?'Взято с '+F[2]+(SR.src[e.fed==='EG'?'eg':'im']&&SR.src[e.fed==='EG'?'eg':'im'].t?', обновлено '+cT(SR.src[e.fed==='EG'?'eg':'im'].t):''):'Записано со слов, своей страницы у турнира ещё нет.'}</p>${e.url||F[1]?`<a class="btn p" href="${esc(e.url||F[1])}" target="_blank" rel="noopener">${e.url?'Открыть на '+F[2]:'Все турниры на '+F[2]}</a>`:''}</div>`;
+  $('cl').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',()=>{$('dlg').className='';},{once:true});$('dlg').showModal();}
+function siteCard(r){const L=siteS().filter(x=>x.sid===r.sid).sort((a,b)=>a.start<b.start?-1:1),f=ty(r)==='sf';
+  $('dlg').innerHTML=`<div class="dr"><div class="top t-${ty(r)}"><div class="r">${ic(ty(r))}<b class="sm">${f?'Финал серии':'Этап серии'}</b><span class="sp"></span><button class="btn s" id="cl">Закрыть</button></div><h2 id="dt">${esc(r.name)}</h2><p class="r" style="gap:9px">${flag(r)}${esc([r.city,r.country].filter(Boolean).join(', '))}, ${fr(r.start,r.end)}</p><p style="margin-top:8px">${bx(r)}</p></div><section><h3>Серия «${esc(serN(r))}»</h3>${L.map(x=>`<div class="opt"><b>${fr(x.start,x.end)}</b><span class="sm">${ty(x)==='sf'?'финал':'этап'}, ${esc(x.city)}${x.id===r.id?', открыт сейчас':''}</span></div>`).join('')}<p class="dim sm" style="margin-top:8px">Из списка mafgame.org. Дата меняется там, здесь обновится кнопкой во вкладке «Источники».</p></section><div class="bar"><a class="btn" href="https://mafgame.org/tournaments/${r.mid}/view" target="_blank" rel="noopener">Открыть на mafgame.org</a>${f?'<button class="btn p" id="sfa">Добавить финал в план</button>':''}</div></div>`;
+  $('cl').onclick=()=>$('dlg').close();if(f)$('sfa').onclick=()=>{$('dlg').close();change('Добавили в план: '+r.name,()=>{S.rows.push({id:'M27-'+r.mid,app:r.k,ser:serN(r),start:r.start,end:r.end,name:r.name,stars:r.stars,type:'финал серии',city:r.city,country:r.country,region:r.region,club:'',org:'',players:r.players,status:'утверждён',source:'mafgame.org',comment:'',ask:''});});};}
+function open(id,preset){const sx=id&&/^s_/.test(id)?siteS().find(x=>x.id===id):null;if(sx){siteCard(sx);if(!$('dlg').open)$('dlg').showModal();return;}const r=id?cur().find(x=>x.id===id):null;E=r?cp(r):Object.assign({id:'N27-'+Date.now().toString(36).toUpperCase(),name:'',start:'',end:'',stars:'3',type:'опен',city:'',country:'',region:'',org:'',club:'',players:'',status:'слот',comment:'',ask:'',_n:1},preset||{});E._n?form():card();if(!$('dlg').open)$('dlg').showModal();}
+function card(){const r=E,p=C.by[r.id]||[],A=S.apps.filter(a=>a.row===r.id||a.k===r.app),ro=RO();
+  $('dlg').innerHTML=`<div class="dr"><div class="top t-${ty(r)}"><div class="r">${ic(fk(r))}<b class="sm">${TY[ty(r)][0]}</b><span class="pill ${zc(r.status)}">${si(r.status)}${esc(r.status)}</span><span class="sp"></span><button class="btn s" id="cl">Закрыть</button></div><h2 id="dt">${esc(r.name)}</h2><p class="r" style="gap:9px">${flag(r)}${esc([r.city,r.country].filter(Boolean).join(', ')||'Город не выбран')}, ${esc(whenT(r))}</p><p style="margin-top:8px">${bx(r)}</p></div>
+  ${p.length?`<section><h3>Замечания</h3>${p.map(x=>`<p style="color:var(--${x.sev==='bad'?'bad':'warn'});margin-top:4px">${esc(x.text)}</p>`).join('')}</section>`:''}
+  ${ro?'':`<section><h3>Когда</h3>${r.start?`<div>${[r.start].concat(altA(r)).map((d,n)=>`<div class="opt"><b>${fr(d,add(d,len(r)))}</b><span class="sm dim">${n?'возможная':altA(r).length?'основная':''}${near({start:d},r.id)?(n||altA(r).length?', ':'')+esc(near({start:d},r.id).replace('В эти выходные уже стоит: ','рядом ')):''}</span>${n?`<button class="btn s" data-pm="${d}">Сделать основной</button>`:''}</div>`).join('')}</div>`:'<p class="dim">Дата не назначена.</p>'}<div class="r" style="margin-top:10px">${r.start?`<button class="btn s" data-mv="-7">На неделю раньше</button><button class="btn s" data-mv="7">На неделю позже</button>`:''}<button class="btn s" id="pkb">Выбрать даты</button>${altA(r).length?'<button class="btn s k" id="fxd">Дата решена</button>':''}</div><div id="pkh"></div></section><section><h3>Статус</h3><div class="stp">${Object.keys(ST).map(s=>`<button class="${zc(s)}" data-st="${s}" aria-pressed="${r.status===s}"><i>${si(s)}</i><b>${s}</b><span class="sm dim">${ST[s][1]}</span></button>`).join('')}</div>${r.status==='проведён'?`<label class="sm dim" style="display:block;margin-top:10px">Сколько игроков было <input class="f" id="fa" inputmode="numeric" value="${esc(r.fact||'')}" style="width:100px"></label>`:''}</section>`}
+  ${r._n?'':`<section><h3>Обсуждение</h3><div id="cml"></div><form class="cf" id="cmf"><textarea id="cmt" maxlength="1000" aria-label="Комментарий" placeholder="Что думаете про этот турнир?"></textarea><div class="r"><button class="btn s k">Отправить</button><span class="sm" id="cme" role="alert" style="color:var(--bad)"></span></div></form></section>`}
+  <section><h3>Детали</h3><dl class="kv"><dt>Вид</dt><dd>${esc(r.type||'не указан')}</dd><dt>Регион</dt><dd>${esc(r.region||'не выбран')}</dd><dt>Организатор</dt><dd>${esc(r.org||'нет')}</dd>${r.club?`<dt>Клуб</dt><dd>${esc(r.club)}</dd>`:''}<dt>Игроков ждём</dt><dd>${esc(r.players||'не указано')}</dd>${ro?`<dt>Статус</dt><dd>${esc(r.status)}</dd>`:''}${r.comment?`<dt>Комментарий</dt><dd>${esc(r.comment)}</dd>`:''}</dl></section>
+  <section><h3>Что просил организатор</h3>${A.length?A.map(a=>`<p style="margin-top:4px">${fr(a.start,a.end)}, ${a.stars}★ <span class="sm dim">${srcT(a)}</span></p>`).join(''):'<p class="dim">Заявки нет, турнир поставила федерация.</p>'}</section>
+  ${ro?'':'<div class="bar"><button class="btn k" id="ed">Изменить поля</button><button class="btn" id="rm" style="color:var(--bad)">Убрать из плана</button></div>'}</div>`;
+  $('cl').onclick=()=>$('dlg').close();cBind();if(ro)return;
+  const put=(t,f)=>{change(t,()=>{const x=S.rows.find(q=>q.id===r.id);f(x);});E=cp(S.rows.find(q=>q.id===r.id));card();tUp();};
+  $('dlg').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>put(r.name+': '+fr(add(r.start,+b.dataset.mv),add(r.end||r.start,+b.dataset.mv)),x=>{setD(x,add(x.start,+b.dataset.mv),altA(x));}));
+  $('dlg').querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>put(r.name+': основная дата '+fr(b.dataset.pm,add(b.dataset.pm,len(r))),x=>setD(x,b.dataset.pm,altA(x).concat(x.start))));
+  if($('fxd'))$('fxd').onclick=()=>put(r.name+': дата решена, '+fr(r.start,r.end),x=>{x.alt='';});
+  $('pkb').onclick=()=>{if($('pkh').innerHTML){$('pkh').innerHTML='';return;}const s={main:r.start,alt:altA(r)};$('pkh').innerHTML='<div id="pkg"></div><button class="btn p" id="pko" style="margin-top:10px">Поставить даты</button>';pick($('pkg'),s,r.id);$('pko').onclick=()=>put(r.name+': '+(s.main?whenT(Object.assign({},r,{start:s.main,end:add(s.main,len(r)),alt:s.alt.join(',')})):'без даты'),x=>setD(x,s.main,s.alt));$('pko').scrollIntoView({block:'nearest'});};
+  $('dlg').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>put(r.name+': '+b.dataset.st,x=>{x.status=b.dataset.st;}));
+  if($('fa'))$('fa').onchange=e=>put('Записано: '+e.target.value+' игроков',x=>{x.fact=e.target.value;});
+  $('ed').onclick=form;$('rm').onclick=()=>{$('dlg').close();change('Убрали из плана: '+r.name,()=>{S.rows.find(q=>q.id===r.id).status='удалён';});};}
+/* выбор выходных: первые нажатые - основная дата, следующие - возможные; нажатие на месяц берёт все его выходные */
+function pick(el,s,self){const cnt={};S.rows.forEach(r=>{if(r.start&&!DEAD[r.status]&&r.id!==self){const w=wk(r.start);cnt[w]=(cnt[w]||0)+1;}});
+  const all=()=>[s.main].concat(s.alt).filter(Boolean),dOf=w=>all().find(d=>wk(d)===w),off=w=>{const d=dOf(w);if(d===s.main){s.alt.sort();s.main=s.alt.shift()||'';}else s.alt=s.alt.filter(x=>x!==d);},on=w=>{if(!s.main)s.main=sat(w);else s.alt.push(sat(w));};
+  const draw=()=>{let h='<p class="sm dim" id="pkt"></p><div class="pk">';for(let m=0;m<12;m++){const ws=[];for(let w=0;w<NW;w++)if(inY(w)&&wm(w)===m)ws.push(w);h+=`<div><button type="button" class="mn" data-pmn="${m}" title="Взять все выходные месяца">${MON[m]}</button>${ws.map(w=>{const d=dOf(w);return`<button type="button" data-pw="${w}"${cnt[w]?` data-n="${cnt[w]}"`:''} class="${d&&d===s.main?'main':''}" aria-pressed="${!!d}" title="${cnt[w]?'Уже стоит: '+pl(cnt[w],'турнир','турнира','турниров'):'Свободно'}" aria-label="${fr(sat(w),add(sat(w),1))}">${shD(w)}</button>`;}).join('')}</div>`;}
+    el.innerHTML=h+'</div>';$('pkt').textContent=s.main?(s.alt.length?'Жёлтая - основная, чёрные - возможные. Точка - в эти выходные уже есть турнир.':'Не уверены? Нажмите ещё выходные, они станут возможными датами.'):'Нажмите выходные. Первые станут основной датой.';
+    el.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>{const w=+b.dataset.pw;dOf(w)?off(w):on(w);draw();if(s.cb)s.cb();});
+    el.querySelectorAll('[data-pmn]').forEach(b=>b.onclick=()=>{const ws=[];for(let w=0;w<NW;w++)if(inY(w)&&wm(w)===+b.dataset.pmn)ws.push(w);const f=ws.every(dOf);ws.forEach(w=>f?off(w):dOf(w)||on(w));draw();if(s.cb)s.cb();});};draw();}
+function form(){const r=E,o=(L,v,f)=>L.map(x=>`<option value="${esc(x)}"${x===v?' selected':''}>${esc(f?f(x):x)}</option>`).join('');const F=FORM.includes(r.type)?FORM:[r.type].concat(FORM);
+  $('dlg').innerHTML=`<form class="dr" id="ff"><div class="r"><h2 id="dt" style="margin:0">${r._n?'Новый турнир':'Изменить турнир'}</h2><span class="sp"></span><button type="button" class="btn s" id="cl">Закрыть</button></div><div class="fg" style="margin-top:14px"><label class="w">Название<input name="name" value="${esc(r.name)}" required maxlength="120"></label><div class="w" style="grid-column:span 2"><span class="sm dim">Выходные</span><div id="pkg"></div><details style="margin-top:8px"${r.start&&(len(r)!==1||D(r.start).getUTCDay()!==6)?' open':''}><summary class="sm" style="cursor:pointer;min-height:28px">Начинается не в субботу или длится не два дня</summary><div class="fg" style="margin-top:6px"><label>Первый день<input type="date" name="start" min="2027-01-01" max="2027-12-31" value="${r.start}"></label><label>Сколько дней<input type="number" name="days" min="1" max="60" value="${len(r)+1}"></label></div></details></div><label>Вид<select name="type">${o(F,r.type)}</select></label><label>Звёзды<select name="stars">${o(['','1','2','3','4','5','6'],String(r.stars||''),x=>x?x+'★':'без звёзд')}</select></label><label>Город<input name="city" value="${esc(r.city)}" list="cl2"></label><label>Регион<select name="region">${o([''].concat(RALL),r.region,x=>x||'не выбран')}</select></label><label class="w" id="serf"${/сери/.test(r.type)?'':' hidden'}>К какой серии относится<input name="ser" value="${esc(r.ser||'')}" list="srl" maxlength="80" placeholder="Например, German Mafia Cup"></label><label>Организатор<input name="org" value="${esc(r.org)}"></label><label>Игроков ждём<input name="players" value="${esc(r.players)}"></label><label class="w">Статус<select name="status">${o(Object.keys(ST),r.status,x=>x+' - '+ST[x][1])}</select></label><label class="w">Комментарий<textarea name="comment" rows="3">${esc(r.comment)}</textarea></label></div><datalist id="srl">${[...new Set(S.rows.concat(siteS()).filter(isS).map(serN))].sort().map(c=>`<option value="${esc(c)}">`).join('')}</datalist><datalist id="cl2">${[...new Set(S.rows.concat(S.ref).map(x=>x.city).filter(Boolean))].sort().map(c=>`<option value="${esc(c)}">`).join('')}</datalist><p id="fn" class="note" style="margin-top:12px" role="status"></p><div class="bar"><button class="btn p">${r._n?'Добавить в план':'Сохранить'}</button><button type="button" class="btn" id="cn">Отмена</button></div></form>`;
+  const f=$('ff'),note=()=>{const v=f.elements.start.value;$('fn').textContent=v?near({start:v},r.id):'';};note();
+  const s={main:r.start,alt:altA(r),cb:()=>{f.elements.start.value=s.main;note();}};pick($('pkg'),s,r.id);
+  f.elements.start.onchange=()=>{s.main=f.elements.start.value;s.alt=s.alt.filter(d=>wk(d)!==wk(s.main||'2027-01-02'));pick($('pkg'),s,r.id);note();};
+  f.elements.city.onchange=()=>{const k=S.rows.concat(S.ref).find(x=>x.city===f.elements.city.value.trim()&&x.region);if(k){f.elements.region.value=k.region;E.country=k.country;}};
+  f.elements.type.onchange=()=>{$('serf').hidden=!/сери/.test(f.elements.type.value);};
+  $('cl').onclick=()=>$('dlg').close();$('cn').onclick=()=>r._n?$('dlg').close():card();
+  f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));const dn=Math.max(1,+v.days||2);delete v.days;v.start=s.main||'';v.end=v.start?add(v.start,dn-1):'';v.alt=s.alt.filter(d=>d!==v.start).sort().join(',');const n=Object.assign({},r,v),nw=r._n;delete n._n;$('dlg').close();change((nw?'Добавили: ':'Сохранили: ')+n.name,()=>{const i=S.rows.findIndex(q=>q.id===n.id);if(i<0)S.rows.push(n);else S.rows[i]=n;});};}
+function ask(title,body,ok,fn,inp){$('dlg').innerHTML=`<form class="dr" id="af"><h2 id="dt">${title}</h2>${body}${inp?`<div class="fg" style="margin-top:12px"><label class="w">Название<input id="an" required maxlength="60" value="${esc(inp)}"></label><label class="w">Что в ней важного<textarea id="at" rows="3" placeholder="например: согласовали с отелями июнь и октябрь"></textarea></label></div>`:''}<div class="bar"><button class="btn p">${ok}</button><button type="button" class="btn" id="cn">Отмена</button></div></form>`;$('cn').onclick=()=>$('dlg').close();$('af').onsubmit=e=>{e.preventDefault();const a=inp&&$('an').value.trim(),b=inp&&$('at').value.trim();$('dlg').close();fn(a,b);};if(!$('dlg').open)$('dlg').showModal();}
+function saveVer(){const last=S.vers.filter(v=>!v.auto).slice(-1)[0],d=last&&dif(last.rows,S.rows);ask('Сохранить версию плана',`<p style="margin-top:6px">${last?'С версии «'+esc(last.name)+'»: '+dtx(d)+'.':'Это будет первая версия.'}</p>`,'Сохранить версию',(a,b)=>snap(a,b,0,S.rows).then(()=>{render();toast('Версия «'+a+'» сохранена, её видят все');},e=>toast('Версия не сохранилась: '+e.message)),'План от '+new Date().toLocaleDateString('ru-RU'));}
+function bind(I){const m=$('m'),on=(s,f)=>m.querySelectorAll(s).forEach(b=>b.addEventListener('click',e=>f(b,e)));
+  on('[data-id]',b=>open(b.dataset.id));on('[data-v]',b=>{U.view=b.dataset.v;LS.s('mg27n_view',U.view);render();});on('[data-ax]',b=>{U.ax[U.view]=b.dataset.ax;LS.s('mg27n_ax_'+U.view,b.dataset.ax);render();});{const rb=$('rib');if(rb){rb.scrollLeft=U.rx||0;const e=()=>{U.rx=rb.scrollLeft;m.querySelectorAll('[data-rb]').forEach(b=>b.disabled=b.dataset.rb<0?rb.scrollLeft<4:rb.scrollLeft>rb.scrollWidth-rb.clientWidth-4);};e();rb.onscroll=e;}}on('[data-rb]',b=>{const rb=$('rib');rb.scrollBy({left:b.dataset.rb*rb.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});on('[data-mon]',b=>{U.mon=+b.dataset.mon;U.view='month';render();});on('[data-new]',b=>open(null,{start:b.dataset.new,end:add(b.dataset.new,1),region:b.dataset.r||(Object.keys(U.reg).length===1?Object.keys(U.reg)[0]:'')}));
+  on('[data-x]',b=>xCard(b.dataset.x));on('[data-sh]',b=>{U.show=b.dataset.sh;LS.s('mg27n_show',U.show);if(U.show==='t')U.sr={};delete U.ty.ser;delete U.ty.sf;render();const e=$('m').querySelector('[data-sh="'+U.show+'"]');if(e)e.focus();});on('[data-sw]',()=>{U.show='s';LS.s('mg27n_show','s');render();});on('[data-sr]',b=>{tog(U.sr,b.dataset.sr);render();});on('[data-ty]',b=>{const k=b.dataset.ty;U.ty[k]?delete U.ty[k]:U.ty[k]=1;render();});on('[data-ss]',b=>{tog(U.st,b.dataset.ss);render();});on('[data-rg]',b=>{tog(U.reg,b.dataset.rg);render();});on('[data-talk]',b=>open(b.dataset.talk));on('[data-pull]',b=>pull(b.dataset.pull).then(t=>toast(t)));if($('pall'))$('pall').onclick=()=>Promise.all(['plan','org','mg','eg','im'].map(pull)).then(()=>{const e=Object.values(SR.src).filter(x=>x.err&&x.te>Date.now()-9e4).length+(PLN.err?1:0);toast(e?'Обновили, но не всё: '+pl(e,'источник','источника','источников')+' с ошибкой':'Все источники обновлены');});on('[data-jump]',b=>{if(U.view!=='year'){U.mon=+b.dataset.jump;U.view='month';render();return;}$('mo'+b.dataset.jump).scrollIntoView({inline:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});});on('[data-s]',b=>{U.sort=U.sort[0]===b.dataset.s?[b.dataset.s,-U.sort[1]]:[b.dataset.s,1];render();});on('[data-go]',b=>{U.tab=b.dataset.go;render();});on('[data-sub]',b=>{U.sub=b.dataset.sub;render();});
+  const ap=k=>S.apps.find(a=>a.k===k);
+  on('[data-acc]',b=>{const a=ap(b.dataset.acc);change('Приняли: '+a.name,()=>{const r=S.rows.find(x=>x.id===a.row||x.app===a.k);r.start=a.start;r.end=a.end;r.alt='';r.stars=a.stars;if(a.st==='approved')r.status='утверждён';delete S.dec[a.k];});});
+  on('[data-new2]',b=>{const a=ap(b.dataset.new2);change('В плане: '+a.city+', '+a.name,()=>take(a));});on('[data-no]',b=>{const a=ap(b.dataset.no);change('Оставили как у нас: '+a.name,()=>{S.dec[a.k]={sig:sig(a),by:U.who};});});on('[data-re]',b=>{const a=ap(b.dataset.re);change('Снова в разборе: '+a.name,()=>{delete S.dec[a.k];});});
+  on('[data-copy]',b=>{const t=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Текст скопирован'),()=>toast('Не получилось скопировать, выделите текст вручную'));});
+  on('[data-see]',b=>{U.ver=b.dataset.see;U.tab='plan';render();scrollTo(0,0);});on('[data-cmp]',b=>{U.cmp=b.dataset.cmp;U.ver='';U.tab='vers';render();scrollTo(0,0);});
+  on('[data-ret]',b=>{const v=S.vers.find(x=>x.id===b.dataset.ret),d=dif(S.rows,v.rows);ask('Вернуть версию «'+esc(v.name)+'»?',`<p style="margin:6px 0 4px">Рабочий план изменится: ${dtx(d)}. Нынешний план сохраним автокопией, заявки не изменятся.</p>${dlist(d)}`,'Вернуть эту версию',()=>{toast('Сохраняю копию нынешнего плана...');snap('Копия перед возвратом к «'+v.name+'»','',1).then(()=>{change('Вернули версию «'+v.name+'»',()=>{const m={};v.rows.forEach(r=>{m[r.id]=1;});const gone=S.rows.filter(r=>!m[r.id]).map(r=>Object.assign(cp(r),{status:'удалён'}));S.rows=v.rows.map(r=>Object.assign({},S.rows.find(x=>x.id===r.id)||{},cp(r))).concat(gone);});},e=>toast('План не тронули: копия не сохранилась, '+e.message));});});
+  const q=$('q');if(q)q.oninput=()=>{U.q=q.value;clearTimeout(q.t);q.t=setTimeout(render,250);};if($('xt'))$('xt').onchange=e=>{U.ext=e.target.checked;LS.s('mg27n_ext',U.ext?'1':'0');render();$('xt').focus();};if($('ms'))$('ms').onchange=e=>{U.mon=+e.target.value;render();};if($('fx'))$('fx').onclick=()=>{U.q='';U.sr={};U.reg={};U.st={};U.ty={};render();};if($('fl'))$('fl').onclick=()=>{U.fl=!U.fl;render();};
+  if($('back'))$('back').onclick=()=>{U.ver='';render();};if($('cx'))$('cx').onclick=()=>{U.cmp='';render();};if($('fix2'))$('fix2').onclick=saveVer;
+  if($('sync'))$('sync').onclick=()=>{$('sync').disabled=true;$('sync').textContent='Сверяю...';Promise.all(['org','mg'].map(pull)).then(a=>toast(a.join('. ')));};
+  if($('okall'))$('okall').onclick=()=>change('Утвердили: '+I.G.length,()=>I.G.forEach(x=>{S.rows.find(r=>r.id===x.r.id).status='утверждён';}));
+  m.querySelectorAll('.gh,.ev,.ln').forEach(x=>{const r=x.dataset.id&&cur().find(q=>q.id===x.dataset.id);if(!r||!altA(r).length)return;const f=o=>m.querySelectorAll('[data-id="'+CSS.escape(r.id)+'"]').forEach(y=>y.classList.toggle('pair',o));x.onmouseenter=()=>f(1);x.onmouseleave=()=>f(0);});
+  /* перенос мышью */
+  let dg='';m.querySelectorAll('[draggable]').forEach(x=>{x.ondragstart=e=>{dg=x.dataset.id;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dg);x.classList.add('dragging');};x.ondragend=()=>x.classList.remove('dragging');});
+  m.querySelectorAll('[data-w]').forEach(z=>{z.ondragover=e=>{if(dg){e.preventDefault();z.classList.add('drop');}};z.ondragleave=e=>{if(!z.contains(e.relatedTarget))z.classList.remove('drop');};z.ondrop=e=>{e.preventDefault();z.classList.remove('drop');const r=S.rows.find(x=>x.id===dg),w=+z.dataset.w;dg='';if(!r||RO())return;const l=r.start?diff(r.start,r.end||r.start):1,s=r.start?add(r.start,(w-wk(r.start))*7):sat(w);if(s===r.start)return;change('Перенесли '+r.name+': '+(r.start?fr(r.start,r.end)+' → ':'')+fr(s,add(s,l)),()=>{const x=S.rows.find(q=>q.id===r.id);x.end=x.start?x.end:add(s,l);x.start=x.start||s;setD(x,s,altA(x).filter(d=>wk(d)!==w));});};});}
+/* ===== источники: что скачано, когда, кем (api/sources.js) ===== */
 
-/* ===== 3) данные и API ===== */
-var S={rows:[],ref:[],ext:[],cfg:{},src:'',bridge:{on:false,sheet:''},t:0};
-var UI={tab:'year',month:new Date().getFullYear()===2027?new Date().getMonth():0,hlWeek:-1,
-  status:{'слот':1,'идея':1,'заявка':1,'предварительно':1,'утверждён':1},stars:{},region:{},layers:{ext:1,ref:0,moved:0,byst:0},
-  sort:{k:'start',d:1},cityAll:1,pass:'',who:''};
-var LS={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}},del:function(k){try{localStorage.removeItem(k);}catch(e){}}};
-function cfg(k){var v=S.cfg&&S.cfg[k];return v==null||v===''?CFG_DEF[k]:v;}
-function cfgN(k){var n=parseInt(cfg(k),10);return isNaN(n)?parseInt(CFG_DEF[k],10):n;}
-function goal(r){var p=String(cfg('цель_'+r)||'').split('/');return{5:parseInt(p[0],10),4:parseInt(p[1],10),3:parseInt(p[2],10)};}
-function api(method,body){
-  return fetch('/api/grid',{method:method,cache:'no-store',headers:{'content-type':'application/json','x-mg-pass':UI.pass},body:body?JSON.stringify(Object.assign({who:UI.who},body)):undefined})
-    .then(function(r){return r.json().catch(function(){return{err:'srv'};}).then(function(o){o._st=r.status;return o;});});
-}
-function take(o){if(o&&o.rows){S.rows=o.rows;S.ref=o.ref||[];S.ext=o.ext||[];S.cfg=o.cfg||{};S.src=o.src;S.bridge=o.bridge||{on:false};S.t=o.t;S.err=o.err||'';return true;}return false;}
-function load(silent){
-  if(!silent)msg('planMsg','');
-  return api('GET').then(function(o){
-    if(o._st===401||o._st===429){logout(o._st===429?'Слишком много попыток. Подождите 5 минут.':'Пароль не подошёл.');return;}
-    if(!take(o)){msg('planMsg','Не удалось получить данные'+(o.msg?': '+o.msg:'')+'.','err');return;}
-    render();
-  }).catch(function(){msg('planMsg','Нет связи с сервером. Показаны последние загруженные данные.','err');});
-}
-function msg(id,text,kind){document.getElementById(id).innerHTML=text?'<div class="msg '+(kind||'info')+'">'+text+'</div>':'';}
-
-/* ===== 4) расчёт ===== */
-function sn(r){return parseInt(r.stars,10)||0;}
-function sc(n){return n>=5?'s5':n===4?'s4':n===3?'s3':n>=1?'s12':'s0';}
-function big(r){return sn(r)>=4;}
-function anchor(r){return r.type==='финал года'||r.type==='титульный';}
-function eff(r){if(UI.layers.moved&&r.mstart)return{s:r.mstart,e:r.mend||r.mstart,mv:1};return{s:r.start,e:r.end||r.start,mv:0};}
-function inSet(r){
-  if(r.status==='удалён')return false;
-  if(!UI.status[r.status])return false;
-  var k=Object.keys(UI.stars);if(k.length&&!UI.stars[String(sn(r)>=5?5:sn(r))])return false;
-  k=Object.keys(UI.region);if(k.length&&!UI.region[r.region||'без региона'])return false;
-  return true;
-}
-function setRows(){return S.rows.filter(inSet);}
-function refMax(){var m={};S.ref.forEach(function(r){if(r.status==='отменён'||!r.city)return;m[r.city]=Math.max(m[r.city]||0,sn(r));});return m;}
-function calc(rows){
-  var L=[],by={},pause=cfgN('пауза_дней'),win=cfgN('окно_дней'),thr=cfgN('порог_звёзд');
-  function push(sev,code,text,ids,wk){var o={sev:sev,code:code,text:text,ids:ids,wk:wk};L.push(o);ids.forEach(function(id){(by[id]=by[id]||[]).push(o);});}
-  var dated=rows.map(function(r){var e=eff(r);return e.s?{r:r,s:e.s,e:e.e,w:wkIdx(e.s)}:null;}).filter(Boolean).sort(function(a,b){return a.s<b.s?-1:a.s>b.s?1:0;});
-  function nm(x){return (x.r.city?x.r.city+' · ':'')+x.r.name+(sn(x.r)?' '+sn(x.r)+'★':'');}
-  for(var i=0;i<dated.length;i++)for(var j=i+1;j<dated.length;j++){
-    var a=dated[i],b=dated[j],A=a.r,B=b.r,gap=diff(a.s,b.s);
-    if(gap>Math.max(pause,7)+7)break;
-    var sameW=a.w===b.w,ov=a.s<=b.e&&b.s<=a.e,sameReg=A.region&&A.region===B.region,pair=nm(a)+' и '+nm(b);
-    if(sameW){
-      if(anchor(A)||anchor(B)){
-        var an=anchor(A)?a:b,ot=anchor(A)?b:a;
-        if(sn(ot.r)>=1||anchor(ot.r))push(/Дюжин/i.test(an.r.name)?'err':'warn','anchor','Уикенд якоря «'+an.r.name+'»: рядом стоит '+nm(ot)+'. В даты якоря других рейтинговых турниров не ставим',[A.id,B.id],a.w);
-      }else if(big(A)&&big(B)){
-        push(sameReg?'err':'warn','big2',(sameReg?'Два турнира 4★+ в одном регионе в один уикенд: ':'Два турнира 4★+ в один уикенд, регионы разные: ')+pair,[A.id,B.id],a.w);
-      }else if(sameReg&&(big(A)||big(B))&&Math.min(sn(A),sn(B))>=3){
-        push('warn','big3','3★ в уикенд турнира 4★+ в том же регионе: '+pair,[A.id,B.id],a.w);
-      }else if(sameReg&&sn(A)===3&&sn(B)===3){
-        push('note','33','Два турнира 3★ в одном регионе в один уикенд: '+pair,[A.id,B.id],a.w);
-      }
-      if(ov&&A.city&&A.city===B.city)push('err','city','Один город, одни даты: '+pair,[A.id,B.id],a.w);
-      else if(ov&&A.org&&A.org===B.org)push('err','org','Один организатор, одни даты: '+pair,[A.id,B.id],a.w);
-    }else if(big(A)&&big(B)&&!anchor(A)&&!anchor(B)&&gap<pause){
-      push(sameReg?'warn':'note','pause',(sameReg?'Между турнирами 4★+ в одном регионе ':'Турниры 4★+ в разных регионах идут с разрывом ')+gap+' дн. (пауза по правилу '+pause+'): '+pair,[A.id,B.id],b.w);
-    }
-  }
-  /* другие федерации */
-  if(UI.layers.ext)dated.forEach(function(x){S.ext.forEach(function(e){
-    if(!e.start||wkIdx(e.start)!==x.w)return;
-    var q=e.prec&&e.prec!=='точно'?' (дата другой федерации: '+e.prec+')':'';
-    if(big(x.r)||anchor(x.r))push('warn','ext','Совпадает с турниром '+e.fed+' «'+e.name+'»'+q+': '+nm(x),[x.r.id],x.w);
-    else if(sn(x.r)===3&&e.region&&e.region===x.r.region)push('note','ext','В тот же уикенд в регионе турнир '+e.fed+' «'+e.name+'»'+q+': '+nm(x),[x.r.id],x.w);
-  });});
-  /* перегруз: сумма звёзд региона в скользящем окне */
-  var overW={};
-  REG.forEach(function(reg){
-    var ev=dated.filter(function(x){return x.r.region===reg&&sn(x.r)>=2;});
-    for(var i=0;i<ev.length;i++){var sum=0,ids=[];
-      for(var j=i;j<ev.length&&diff(ev[i].s,ev[j].s)<win;j++){sum+=sn(ev[j].r);ids.push(ev[j]);}
-      if(sum>thr&&ids.length>1){var key=ids.map(function(x){return x.r.id;}).join(',');
-        if(!overW[key]){overW[key]=1;push('warn','over','Перегруз в регионе '+reg+': '+sum+'★ за '+win+' дн. с '+fmtR(ev[i].s)+' (порог '+thr+'★) - '+ids.map(nm).join('; '),ids.map(function(x){return x.r.id;}),ev[i].w);
-          ids.forEach(function(x){overW[reg+':'+x.w]=1;});}}
-    }
-  });
-  /* звезда против плана 2026 */
-  var rm=refMax();
-  rows.forEach(function(r){if(sn(r)<4||anchor(r)||!r.city||r.status==='слот')return;
-    var m=rm[r.city];var e=eff(r);
-    if(m==null)push('note','star',r.city+' · '+r.name+' '+sn(r)+'★: в плане 2026 турниров в этом городе не было',[r.id],e.s?wkIdx(e.s):-1);
-    else if(sn(r)-m>=2)push('note','star',r.city+' · '+r.name+' '+sn(r)+'★: в плане 2026 в этом городе максимум '+m+'★',[r.id],e.s?wkIdx(e.s):-1);
-  });
-  /* лимит 4★+ */
-  var nb=rows.filter(function(r){return big(r)&&REG.indexOf(r.region)>=0;}).length,lim=cfgN('лимит_4плюс');
-  if(nb>lim)push('warn','limit','Турниров 4★ и выше в Европе и Средиземноморье: '+nb+' при лимите '+lim,[],-1);
-  /* свободные окна */
-  var free=[];
-  REG.forEach(function(reg){var ev=dated.filter(function(x){return x.r.region===reg&&sn(x.r)>=1;}),prev='2026-12-31';
-    ev.concat([{s:'2028-01-01',e:'2028-01-01'}]).forEach(function(x){var g=diff(prev,x.s)-1;if(g>=21)free.push({reg:reg,from:add(prev,1),to:add(x.s,-1),days:g});if(x.e>prev)prev=x.e;});
-  });
-  return{list:L,by:by,dated:dated,over:overW,free:free,big:nb};
-}
-function worst(a){if(!a||!a.length)return'';return a.some(function(x){return x.sev==='err';})?'err':a.some(function(x){return x.sev==='warn';})?'warn':'note';}
-
-/* ===== 5) отрисовка ===== */
-var C=null;
-function chipRow(id,items,state,single){
-  document.getElementById(id).innerHTML=items.map(function(it){return'<button class="chip'+(state[it.k]?' on':'')+'" data-k="'+esc(it.k)+'" title="'+esc(it.h||'')+'">'+(it.pre||'')+esc(it.t)+(it.n!=null?' · '+it.n:'')+'</button>';}).join('');
-  Array.prototype.forEach.call(document.getElementById(id).children,function(b){b.onclick=function(){var k=b.getAttribute('data-k');if(state[k])delete state[k];else state[k]=1;render();};});
-}
-function render(){
-  var all=S.rows.filter(function(r){return r.status!=='удалён';});
-  var cnt=function(f){return all.filter(f).length;};
-  chipRow('fStatus',STATUS.map(function(s){return{k:s,t:s,pre:sDot(s),n:cnt(function(r){return r.status===s;}),h:STATUS_HINT[s]};}),UI.status);
-  chipRow('fStars',[5,4,3,2,1,0].map(function(n){return{k:String(n),t:n===5?'5★ и выше':n?n+'★':'без ★',n:cnt(function(r){return(sn(r)>=5?5:sn(r))===n;})};}),UI.stars);
-  var regs=REG.concat(REG_OUT).concat(['без региона']);
-  chipRow('fRegion',regs.map(function(g){return{k:g,t:g,n:cnt(function(r){return(r.region||'без региона')===g;}),h:REG_HINT[g]};}).filter(function(x){return x.n||REG.indexOf(x.k)>=0;}),UI.region);
-  var nMoved=cnt(function(r){return r.mstart;});
-  chipRow('fLayers',[{k:'ext',t:'другие федерации',n:S.ext.length,h:'крупные турниры других федераций и совпадения с ними'},{k:'ref',t:'план 2026 на те же недели',n:S.ref.length,h:'что стояло в файле заявок 2026 в этот уикенд'},{k:'moved',t:'если одобрить переносы',n:nMoved,h:'считать по предложенным датам переноса'},{k:'byst',t:'полоса года по статусу',h:'красить полосу года не по звёздам, а по статусу: серый - заявка, жёлтый - предварительно, зелёный - утверждён'}],UI.layers);
-  var rows=setRows();C=calc(rows);
-  var und=rows.filter(function(r){return!eff(r).s;}).length;
-  document.getElementById('setNote').textContent='В расчёте: '+rows.length+' из '+all.length+' строк. Пересечения и счётчики считаются по выбранному набору. Ничего не выбрано в строке звёзд или регионов - значит все.';
-  document.getElementById('headSub').textContent='Офлайн-турниры MAFGAME. Регионы: '+REG.join(' · ')+'. Неделя считается с понедельника по воскресенье.';
-  var sy=document.getElementById('sync'),tm=S.t?new Date(S.t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'';
-  sy.className='sync '+S.src;
-  sy.textContent=S.src==='sheet'?'Таблица подключена · '+tm:S.src==='cache'?'Таблица не ответила - показан снимок '+tm:'Черновик на сайте - таблица не подключена';
-  var sl=document.getElementById('sheetLink');if(S.bridge&&S.bridge.sheet){sl.href=S.bridge.sheet;sl.classList.remove('hide');}else sl.classList.add('hide');
-  if(S.src==='draft')msg('planMsg','Правки сейчас сохраняются на сайте и видны всем, кто вошёл в раздел, но в Google-таблицу не попадают. Подключение - вкладка «Настройки», один раз.','info');
-  else if(S.src==='cache')msg('planMsg','Таблица не ответила: '+esc(S.err)+'. Правки сейчас не сохранятся.','err');
-  var er=C.list.filter(function(x){return x.sev==='err';}).length,wr=C.list.filter(function(x){return x.sev==='warn'&&x.code!=='over';}).length,ov=C.list.filter(function(x){return x.code==='over';}).length;
-  var lim=cfgN('лимит_4плюс'),maxFree=C.free.slice().sort(function(a,b){return b.days-a.days;})[0];
-  document.getElementById('kpis').innerHTML=[
-    ['','Турниров в расчёте',rows.length,rows.filter(function(r){return r.status==='утверждён';}).length+' утверждено · '+rows.filter(function(r){return r.status==='заявка';}).length+' заявок','list'],
-    [C.big>lim?'err':'','Турниров 4★ и выше',C.big+' / '+lim,'Европа и Средиземноморье, лимит из параметров','stars'],
-    [er?'err':'ok','Пересечения',er,er?'нужно развести':'жёстких пересечений нет','issues'],
-    [wr?'warn':'ok','Предупреждения',wr,'паузы, соседние уикенды, другие федерации','issues'],
-    [ov?'over':'ok','Периоды перегруза',ov,'больше '+cfgN('порог_звёзд')+'★ за '+cfgN('окно_дней')+' дн. в регионе','issues'],
-    ['ok','Свободные окна от 3 недель',C.free.length,maxFree?'самое длинное: '+maxFree.reg+', '+maxFree.days+' дн.':'','issues'],
-    [und?'blue':'','Без даты',und,'ждут даты и города','list']
-  ].map(function(k){return'<button class="kpi '+k[0]+'" data-tab="'+k[4]+'"><span class="t">'+k[1]+'</span><b>'+k[2]+'</b><span class="d">'+esc(k[3])+'</span></button>';}).join('');
-  Array.prototype.forEach.call(document.querySelectorAll('.kpi'),function(b){b.onclick=function(){UI.tab=b.getAttribute('data-tab');render();};});
-  var T=[['year','Год'],['month','Месяц'],['stars','Звёзды и регионы'],['cities','Города'],['list','Список',rows.length],['issues','Проблемы',C.list.length],['orgs','Оргам',rows.filter(function(r){return(chText(r)||r.ask)&&r.told!=='да';}).length],['set','Настройки']];
-  document.getElementById('tabs').innerHTML=T.map(function(t){return'<button class="tab'+(UI.tab===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!=null?'<i>'+t[2]+'</i>':'')+'</button>';}).join('');
-  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){b.onclick=function(){UI.tab=b.getAttribute('data-t');UI.hlWeek=-1;render();};});
-  var v=document.getElementById('view');
-  v.innerHTML=({year:vYear,month:vMonth,stars:vStars,cities:vCities,list:vList,issues:vIssues,orgs:vOrgs,set:vSet})[UI.tab](rows);
-  bind(v);
-}
-var SCLS={'заявка':'zay','слот':'slot','идея':'idea','утверждён':'utv','предварительно':'pre','отклонён':'otk'};
-function sDot(st){return'<i class="sd '+(SCLS[st]||'')+'" title="'+esc(st)+'"></i>';}
-function stBadge(r){var n=sn(r);return'<span class="st '+sc(n)+'">'+(n?n+'★':'-')+'</span>';}
-function vYear(rows){
-  var h='<div class="card"><h2>Год на одной полосе</h2><div class="strip"><table><thead><tr><td></td>';
-  var prev=-1;for(var w=0;w<NW;w++){var m=wkMonth(w),y=wkInYear(w);h+='<td>'+(y&&m!==prev?MON_S[m==4?4:m].replace('мая','май'):'')+'</td>';if(y)prev=m;}
-  h+='</tr></thead><tbody>';
-  var lines=REG.slice();if(rows.some(function(r){return REG.indexOf(r.region)<0&&eff(r).s;}))lines.push('Вне Европы');
-  lines.forEach(function(reg){
-    h+='<tr><th title="'+esc(REG_HINT[reg]||'Америка, Грузия и другие, без региона')+'">'+reg+'</th>';
-    for(var w=0;w<NW;w++){
-      var ev=C.dated.filter(function(x){return x.w===w&&(reg==='Вне Европы'?REG.indexOf(x.r.region)<0:x.r.region===reg);});
-      var mx=0,bad='';ev.forEach(function(x){mx=Math.max(mx,sn(x.r)||(anchor(x.r)?5:1));var is=(C.by[x.r.id]||[]).filter(function(i){return i.code!=='over'&&i.code!=='limit';}),ws=worst(is);if(ws==='err')bad=' bad';else if(ws==='warn'&&!bad)bad=' att';});
-      var tip=fmtR(add(W0,w*7),add(W0,w*7+6))+(ev.length?': '+ev.map(function(x){return(x.r.city||'?')+' · '+x.r.name+(sn(x.r)?' '+sn(x.r)+'★':'');}).join('; '):': свободно');
-      var stc='';if(UI.layers.byst&&ev.length){var ss=ev.map(function(x){return x.r.status;});stc=ss.indexOf('заявка')>=0?'c-zay':ss.indexOf('предварительно')>=0?'c-pre':ss.indexOf('утверждён')>=0?'c-utv':'c-idea';}
-      h+='<td><button class="cell '+(ev.length?(UI.layers.byst?stc:sc(mx)):'')+(C.over[reg+':'+w]?' over':'')+bad+'" data-wk="'+w+'" title="'+esc(tip)+'" aria-label="'+esc(tip)+'"></button></td>';
-    }
-    h+='</tr>';
-  });
-  if(UI.layers.ext){h+='<tr><th>Другие федерации</th>';for(var w2=0;w2<NW;w2++){var ex=S.ext.filter(function(e){return e.start&&wkIdx(e.start)===w2;});h+='<td><button class="cell '+(ex.length?'ext':'')+'" data-wk="'+w2+'" title="'+esc(ex.map(function(e){return e.fed+' · '+e.name+(e.prec&&e.prec!=='точно'?' ('+e.prec+')':'');}).join('; ')||'-')+'"></button></td>';}h+='</tr>';}
-  if(UI.layers.ref){h+='<tr><th>План 2026</th>';for(var w3=0;w3<NW;w3++){var rf=S.ref.filter(function(r){return r.start&&r.status!=='отменён'&&wkIdx(add(r.start,SHIFT26))===w3;});var mr=0;rf.forEach(function(r){mr=Math.max(mr,sn(r));});h+='<td><button class="cell '+(rf.length?(mr>=4?'s3':'ref'):'')+'" data-wk="'+w3+'" title="'+esc(rf.map(function(r){return r.city+' · '+r.name+' '+sn(r)+'★';}).join('; ')||'-')+'"></button></td>';}h+='</tr>';}
-  h+='</tbody></table></div><div class="legend"><span><i></i>свободно</span>'+(UI.layers.byst?'<span><i style="background:var(--zay)"></i>есть заявка</span><span><i style="background:var(--pre)"></i>предварительно</span><span><i style="background:var(--utv)"></i>утверждён</span><span><i style="background:#fff;border:2px dotted #a7adb8"></i>слот или идея</span>':'<span><i style="background:var(--s12)"></i>1-2★</span><span><i style="background:var(--s3)"></i>3★</span><span><i style="background:var(--s4)"></i>4★</span><span><i style="background:var(--s5)"></i>5★ и якоря</span>')+'<span><i style="background:#fff;border:2px solid var(--over)"></i>перегруз</span><span><i style="height:3px;background:var(--err)"></i>пересечение</span><span><i style="height:3px;background:var(--warn)"></i>предупреждение</span><span>'+(UI.layers.byst?'Цвет клетки - наименее согласованный турнир недели.':'Цвет клетки - самый крупный турнир недели.')+' Нажмите клетку или месяц, чтобы открыть неделю. У турниров в списках: '+sDot('заявка')+'заявка '+sDot('предварительно')+'предварительно '+sDot('утверждён')+'утверждён '+sDot('идея')+'слот или идея</span></div>';
-  h+='<div class="months">';
-  for(var m=0;m<12;m++){
-    var ev=C.dated.filter(function(x){return wkInYear(x.w)&&wkMonth(x.w)===m;});
-    var iss=0;ev.forEach(function(x){if(['err','warn'].indexOf(worst(C.by[x.r.id]))>=0)iss++;});
-    h+='<button class="mcard" data-m="'+m+'"><h4>'+MON[m][0].toUpperCase()+MON[m].slice(1)+'<span>'+ev.length+(iss?' · <b style="color:var(--err)">вопросов: '+iss+'</b>':'')+'</span></h4>';
-    if(!ev.length)h+='<div class="sub">пусто</div>';
-    ev.forEach(function(x){h+='<div class="ev"><span class="dt">'+D(x.s).getUTCDate()+'-'+D(x.e).getUTCDate()+'</span>'+stBadge(x.r)+'<span>'+sDot(x.r.status)+esc(x.r.city||'?')+' · '+esc(x.r.name)+'</span></div>';});
-    h+='</button>';
-  }
-  var und=rows.filter(function(r){return!eff(r).s;});
-  h+='</div></div>';
-  if(und.length){h+='<div class="card"><h2>Без даты - '+und.length+'</h2><div class="sub" style="margin-bottom:8px">Якоря и идеи, которым нужны дата и город. Нажмите, чтобы поставить в сетку.</div><div class="months">';
-    und.forEach(function(r){h+=tCard(r,null);});h+='</div></div>';}
-  return h;
-}
-function tCard(r,x){
-  var is=C.by[r.id]||[],w=worst(is),cls=SCLS[r.status]||'';
-  var h='<button class="tc '+cls+(w==='err'?' e-err':w==='warn'?' e-warn':'')+'" data-id="'+esc(r.id)+'">'+stBadge(r)+'<div class="h">'+esc(r.city||'город ?')+' · <em>'+esc(r.name)+'</em></div>';
-  h+='<div class="m">'+(x?fmtR(x.s,x.e):'без даты')+' · '+esc(r.type||'')+(r.players?' · '+esc(r.players)+' чел.':'')+'</div>';
-  h+='<div class="m"><span class="stat">'+esc(r.status)+'</span>'+(r.org?' · '+esc(r.org):'')+(r.club?' · '+esc(r.club):'')+'</div>';
-  if(r.mstart&&!UI.layers.moved)h+='<div class="is" style="color:var(--blue)">Запрошен перенос на '+fmtR(r.mstart,r.mend)+'</div>';
-  if(x&&x.r&&eff(r).mv)h+='<div class="is" style="color:var(--blue)">Дата переноса (было '+fmtR(r.start,r.end)+')</div>';
-  if(!x&&r.comment)h+='<div class="m">'+esc(r.comment)+'</div>';
-  var ct=chText(r);if(ct)h+='<div class="is" style="color:var(--over)">'+(r.told==='да'?'✓ ':'')+'Меняем: '+esc(ct)+'</div>';
-  if(r.ask)h+='<div class="is" style="color:var(--over)">'+(r.told==='да'?'✓ ':'')+'Просим: '+esc(r.ask)+'</div>';
-  is.filter(function(i){return i.code!=='limit';}).slice(0,3).forEach(function(i){h+='<div class="is '+i.sev+'">'+esc(short(i,r))+'</div>';});
-  return h+'</button>';
-}
-function short(i,r){
-  var t={anchor:'Уикенд якоря',big2:'Второй 4★+ в этот уикенд',big3:'3★ рядом с 4★+ в регионе',33:'Ещё один 3★ в регионе',city:'Тот же город и даты',org:'Тот же организатор и даты',pause:'Меньше '+cfgN('пауза_дней')+' дн. до другого 4★+',ext:'Совпадает с другой федерацией',over:'Перегруз региона',star:''}[i.code];
-  if(i.code==='star')return i.text.split(': ').slice(1).join(': ');
-  var other=i.ids.filter(function(id){return id!==r.id;}).map(function(id){var o=S.rows.filter(function(q){return q.id===id;})[0];return o?(o.city||'?')+' '+(sn(o)?sn(o)+'★':''):'';}).filter(Boolean);
-  if(i.code==='ext'){var m=i.text.match(/«([^»]+)»/);return t+': '+(m?m[1]:'');}
-  return t+(other.length&&i.code!=='over'?': '+other.join(', '):'');
-}
-function vMonth(rows){
-  var h='<div class="card"><div class="chips" style="margin-bottom:12px">';
-  for(var m=0;m<12;m++){var n=C.dated.filter(function(x){return wkInYear(x.w)&&wkMonth(x.w)===m;}).length;h+='<button class="chip'+(UI.month===m?' on':'')+'" data-m="'+m+'">'+MON[m]+' · '+n+'</button>';}
-  h+='</div>';
-  var cols=REG.slice();if(rows.some(function(r){return REG.indexOf(r.region)<0;}))cols.push('Вне Европы');
-  h+='<div class="mgrid"><table><thead><tr><th>Неделя</th>'+cols.map(function(c){return'<th title="'+esc(REG_HINT[c]||'')+'">'+c+'</th>';}).join('')+'</tr></thead><tbody>';
-  for(var w=0;w<NW;w++){
-    if(!wkInYear(w)||wkMonth(w)!==UI.month)continue;
-    var mon=add(W0,w*7),sat=add(mon,5),sun=add(mon,6);
-    var wkIss=C.list.filter(function(i){return i.wk===w&&i.ids.length>1&&i.sev!=='note';});
-    h+='<tr class="'+(UI.hlWeek===w?'hl':'')+'"><td><div class="wk">'+fmtR(sat,sun)+'<small>неделя '+fmtR(mon,sun)+'</small></div>';
-    if(wkIss.length)h+='<div class="wkn is '+worst(wkIss)+'">'+(worst(wkIss)==='err'?'Пересечение':'Внимание')+': '+wkIss.length+'</div>';
-    if(UI.layers.ext)S.ext.filter(function(e){return e.start&&wkIdx(e.start)===w;}).forEach(function(e){h+='<div class="xt" title="'+esc(e.comment||'')+'">'+esc(e.fed)+' · '+esc(e.name)+(e.prec&&e.prec!=='точно'?' <span style="opacity:.75">('+esc(e.prec)+')</span>':'')+'</div>';});
-    h+='</td>';
-    cols.forEach(function(reg){
-      var ev=C.dated.filter(function(x){return x.w===w&&(reg==='Вне Европы'?REG.indexOf(x.r.region)<0:x.r.region===reg);});
-      h+='<td>'+ev.map(function(x){return tCard(x.r,x);}).join('');
-      if(!UI.layers.moved)rows.filter(function(r){return r.mstart&&wkIdx(r.mstart)===w&&(reg==='Вне Европы'?REG.indexOf(r.region)<0:r.region===reg);}).forEach(function(r){h+='<button class="tc move" data-id="'+esc(r.id)+'">'+stBadge(r)+'<div class="h">'+esc(r.city)+' · <em>'+esc(r.name)+'</em></div><div class="m" style="color:inherit">'+fmtR(r.mstart,r.mend)+' · предлагаемая дата, не считается</div></button>';});
-      if(UI.layers.ref)S.ref.filter(function(r){return r.start&&r.status!=='отменён'&&wkIdx(add(r.start,SHIFT26))===w&&(reg==='Вне Европы'?REG.indexOf(r.region)<0:r.region===reg);}).forEach(function(r){h+='<div class="tc ghost">'+stBadge(r)+'<div class="h">'+esc(r.city)+' · '+esc(r.name)+'</div><div class="m">в плане 2026: '+fmtR(r.start,r.end)+(r.org?' · '+esc(r.org):'')+'</div></div>';});
-      h+=(reg==='Вне Европы'?'':'<button class="add" data-add="'+sat+'" data-reg="'+esc(reg)+'" title="Поставить турнир на '+fmtR(sat,sun)+', '+reg+'">+</button>')+'</td>';
-    });
-    h+='</tr>';
-  }
-  h+='</tbody></table></div><div class="legend"><span>'+sDot('заявка')+'серая - заявка</span><span>'+sDot('предварительно')+'жёлтая - предварительно</span><span>'+sDot('утверждён')+'зелёная - утверждён</span><span>'+sDot('идея')+'белая с точками - слот или идея</span><span style="color:var(--err)">Красная обводка - пересечение</span><span style="color:var(--warn)">Оранжевая - предупреждение</span><span style="color:var(--blue)">Синяя - предлагаемая дата переноса</span></div></div>';
-  return h;
-}
-function vStars(rows){
-  var cols=[5,4,3,2,1,0],lines=REG.concat(REG_OUT,['без региона']);
-  var h='<div class="card"><h2>Звёзды по регионам</h2><div class="sub" style="margin-bottom:8px">В клетке: сколько стоит в сетке / цель из параметров. Цели - предложение из разбора сетки 2024-2026, советом не утверждены; меняются во вкладке «Настройки».</div><div class="tbl"><table><thead><tr><th>Регион</th>'+cols.map(function(c){return'<th class="num">'+(c===5?'5★ и выше':c?c+'★':'без ★')+'</th>';}).join('')+'<th class="num">Всего</th><th class="num">Игроков по заявкам</th><th class="num">В плане 2026</th></tr></thead><tbody>';
-  var tot={},totAll=0,totP=0,totR=0;
-  lines.forEach(function(reg){
-    var rr=rows.filter(function(r){return(r.region||'без региона')===reg;});
-    var ref=S.ref.filter(function(r){return r.status!=='отменён'&&(r.region||'без региона')===reg;}).length;
-    if(!rr.length&&!ref&&REG.indexOf(reg)<0)return;
-    var g=REG.indexOf(reg)>=0?goal(reg):{},pl=0;
-    rr.forEach(function(r){pl+=parseInt(r.players,10)||0;});
-    h+='<tr><td title="'+esc(REG_HINT[reg]||'')+'"><b>'+reg+'</b></td>';
-    cols.forEach(function(c){var n=rr.filter(function(r){return(sn(r)>=5?5:sn(r))===c;}).length;tot[c]=(tot[c]||0)+n;
-      var t=g[c];h+='<td class="num'+(n?'':' zero')+'">'+(t!=null&&!isNaN(t)?'<span class="'+(n>t?'over-t':n===t&&t>0?'hit-t':'')+'">'+n+'</span><span class="under-t"> / '+t+'</span>':n)+'</td>';});
-    totAll+=rr.length;totP+=pl;totR+=ref;
-    h+='<td class="num"><b>'+rr.length+'</b></td><td class="num">'+pl+'</td><td class="num">'+ref+'</td></tr>';
-  });
-  h+='<tr class="tot"><td>Итого</td>'+cols.map(function(c){return'<td class="num">'+(tot[c]||0)+'</td>';}).join('')+'<td class="num">'+totAll+'</td><td class="num">'+totP+'</td><td class="num">'+totR+'</td></tr></tbody></table></div>';
-  h+='<div class="sub" style="margin-top:8px">4★ и выше в Европе и Средиземноморье: <b class="'+(C.big>cfgN('лимит_4плюс')?'over-t':'')+'">'+C.big+'</b> при лимите '+cfgN('лимит_4плюс')+'. «В плане 2026» - строки файла заявок 2026 без отменённых: это план, не факт проведения.</div></div>';
-  h+='<div class="card"><h2>По статусу и виду</h2><div class="tbl"><table><thead><tr><th>Статус</th>'+cols.map(function(c){return'<th class="num">'+(c===5?'5★+':c?c+'★':'без ★')+'</th>';}).join('')+'<th class="num">Всего</th></tr></thead><tbody>';
-  STATUS.forEach(function(s){var rr=rows.filter(function(r){return r.status===s;});if(!rr.length)return;h+='<tr><td>'+s+'</td>'+cols.map(function(c){var n=rr.filter(function(r){return(sn(r)>=5?5:sn(r))===c;}).length;return'<td class="num'+(n?'':' zero')+'">'+n+'</td>';}).join('')+'<td class="num"><b>'+rr.length+'</b></td></tr>';});
-  h+='</tbody></table></div><div class="tbl" style="margin-top:14px"><table><thead><tr><th>Вид</th><th class="num">В сетке 2027</th><th class="num">В плане 2026</th></tr></thead><tbody>';
-  TYPES.forEach(function(t){var a=rows.filter(function(r){return r.type===t;}).length,b=S.ref.filter(function(r){return r.type===t&&r.status!=='отменён';}).length;if(a||b)h+='<tr><td>'+t+'</td><td class="num">'+a+'</td><td class="num">'+b+'</td></tr>';});
-  return h+'</tbody></table></div></div>';
-}
-function vCities(rows){
-  var M={};
-  function slot(r){var k=(r.city?'':(r.region||''))+'|'+(r.country||'?')+'|'+(r.city||'город не указан');return M[k]=M[k]||{country:r.country||'страна не указана',city:r.city||'город не указан',region:r.region||'без региона',n:0,s5:0,s4:0,s3:0,s12:0,ref:0,refMax:0,orgs:{}};}
-  rows.forEach(function(r){var o=slot(r),n=sn(r);o.n++;if(n>=5)o.s5++;else if(n===4)o.s4++;else if(n===3)o.s3++;else if(n>=1)o.s12++;if(r.org)o.orgs[r.org]=1;});
-  S.ref.forEach(function(r){if(r.status==='отменён')return;var o=slot(r);o.ref++;o.refMax=Math.max(o.refMax,sn(r));if(!o.region)o.region=r.region;});
-  var L=Object.keys(M).map(function(k){return M[k];}).filter(function(o){return UI.cityAll||o.n;});
-  var ro=REG.concat(REG_OUT);
-  L.sort(function(a,b){var x=ro.indexOf(a.region),y=ro.indexOf(b.region);x=x<0?9:x;y=y<0?9:y;return x-y||a.country.localeCompare(b.country,'ru')||b.n-a.n||b.ref-a.ref;});
-  var silent=L.filter(function(o){return!o.n&&o.ref;}).length;
-  var h='<div class="card"><div class="row" style="justify-content:space-between"><h2>Города и страны</h2><button class="chip'+(UI.cityAll?' on':'')+'" id="cityAll">показывать города из плана 2026 без заявок · '+silent+'</button></div><div class="sub" style="margin-bottom:8px">Сравнение с файлом заявок 2026: где в прошлом году стояли турниры, а на 2027 заявок пока нет.</div><div class="tbl"><table><thead><tr><th>Регион</th><th>Страна</th><th>Город</th><th class="num">В сетке 2027</th><th class="num">5★+</th><th class="num">4★</th><th class="num">3★</th><th class="num">1-2★</th><th class="num">В плане 2026</th><th class="num">Макс. ★ 2026</th><th>Организаторы 2027</th></tr></thead><tbody>';
-  var pr='';
-  L.forEach(function(o){var z=function(n){return'<td class="num'+(n?'':' zero')+'">'+n+'</td>';};
-    h+='<tr><td>'+(o.region!==pr?'<b>'+esc(o.region||'-')+'</b>':'')+'</td><td>'+esc(o.country)+'</td><td><b>'+esc(o.city)+'</b></td>'+(o.n?'<td class="num"><b>'+o.n+'</b></td>':'<td class="num" style="color:var(--warn)">заявок нет</td>')+z(o.s5)+z(o.s4)+z(o.s3)+z(o.s12)+z(o.ref)+'<td class="num">'+(o.refMax?o.refMax+'★':'-')+'</td><td class="wrap">'+esc(Object.keys(o.orgs).join(', '))+'</td></tr>';pr=o.region;});
-  return h+'</tbody></table></div></div>';
-}
-function vList(rows){
-  var cols=[['start','Даты'],['name','Турнир'],['stars','★'],['type','Вид'],['city','Город'],['country','Страна'],['region','Регион'],['org','Организатор'],['club','Клуб'],['players','Игроков'],['status','Статус'],['source','Источник'],['updated','Обновлено'],['by','Кем']];
-  var k=UI.sort.k,d=UI.sort.d;
-  var L=rows.slice().sort(function(a,b){var x=k==='start'?(eff(a).s||'9'):k==='stars'?sn(a):(a[k]||''),y=k==='start'?(eff(b).s||'9'):k==='stars'?sn(b):(b[k]||'');return(x<y?-1:x>y?1:0)*d;});
-  var h='<div class="card"><h2>Все строки - '+L.length+'</h2><div class="tbl"><table><thead><tr>'+cols.map(function(c){return'<th class="srt" data-sort="'+c[0]+'">'+c[1]+(k===c[0]?(d>0?' ↑':' ↓'):'')+'</th>';}).join('')+'<th>Вопросы</th></tr></thead><tbody>';
-  L.forEach(function(r){var e=eff(r),w=worst(C.by[r.id]);
-    h+='<tr class="click" data-id="'+esc(r.id)+'"><td class="mono">'+fmtR(e.s,e.e)+'</td><td><b>'+esc(r.name)+'</b></td><td>'+stBadge(r)+'</td><td>'+esc(r.type)+'</td><td>'+esc(r.city)+'</td><td>'+esc(r.country)+'</td><td>'+esc(r.region)+'</td><td>'+esc(r.org)+'</td><td>'+esc(r.club)+'</td><td>'+esc(r.players)+'</td><td><span class="pill '+(SCLS[r.status]||'')+'">'+esc(r.status)+'</span></td><td>'+esc(r.source)+'</td><td class="mono">'+esc(r.updated)+'</td><td>'+esc(r.by)+'</td><td class="is '+w+'">'+((C.by[r.id]||[]).length||'')+'</td></tr>';});
-  return h+'</tbody></table></div></div>';
-}
-function vIssues(){
-  var G=[['err','Пересечения - развести'],['warn','Предупреждения'],['note','На заметку']],h='';
-  G.forEach(function(g){var L=C.list.filter(function(i){return i.sev===g[0];});if(!L.length)return;
-    h+='<div class="card"><h2>'+g[1]+' - '+L.length+'</h2>';
-    L.forEach(function(i){h+='<div class="iss '+i.sev+'">'+esc(i.text)+'<div style="margin-top:4px">'+(i.wk>=0&&wkInYear(i.wk)?'<button class="go" data-wk="'+i.wk+'">открыть неделю</button>':'')+i.ids.map(function(id){var o=S.rows.filter(function(q){return q.id===id;})[0];return o?'<button class="go" data-id="'+esc(id)+'">править: '+esc(o.name)+'</button>':'';}).join('')+'</div></div>';});
-    h+='</div>';});
-  if(!C.list.length)h+='<div class="card"><h2>Вопросов к сетке нет</h2><div class="sub">По выбранному набору строк пересечений и предупреждений не найдено.</div></div>';
-  h+='<div class="card"><h2>Свободные окна от 3 недель - '+C.free.length+'</h2><div class="sub" style="margin-bottom:8px">Периоды без рейтинговых турниров в регионе. Сюда можно ставить слоты.</div><div class="tbl"><table><thead><tr><th>Регион</th><th>С</th><th>По</th><th class="num">Дней</th></tr></thead><tbody>';
-  C.free.slice().sort(function(a,b){return REG.indexOf(a.reg)-REG.indexOf(b.reg)||(a.from<b.from?-1:1);}).forEach(function(f){h+='<tr><td>'+f.reg+'</td><td class="mono">'+fmtR(f.from)+'</td><td class="mono">'+fmtR(f.to)+'</td><td class="num">'+f.days+'</td></tr>';});
-  return h+'</tbody></table></div></div>';
-}
-function vOrgs(rows){
-  var L=rows.filter(function(r){return chText(r)||r.ask;}),G={},h='';
-  L.forEach(function(r){var k=r.org||r.club||'организатор не указан';(G[k]=G[k]||[]).push(r);});
-  var keys=Object.keys(G).sort(function(a,b){return a.localeCompare(b,'ru');});
-  h+='<div class="card"><h2>Что сообщить организаторам - '+L.length+'</h2><div class="sub">Сюда попадают турниры, где даты или звёзды в сетке отличаются от заявки орга, заявка отклонена или записана просьба. То же самое стоит в таблице справа: колонки «Заявка», «Изменение для орга», «Просьба к оргу», «Сообщили оргу».</div></div>';
-  if(!L.length)return h+'<div class="card"><div class="sub">Пока сетка совпадает с заявками: менять у оргов нечего.</div></div>';
-  keys.forEach(function(k){
-    var open=G[k].filter(function(r){return r.told!=='да';}).length;
-    var txt=k+', по сетке MAFGAME 2027:\n'+G[k].map(function(r){var c=chText(r);return'- '+r.name+(r.city?' ('+r.city+')':'')+': '+[c,r.ask].filter(Boolean).join('; ');}).join('\n');
-    h+='<div class="card"><div class="row" style="justify-content:space-between"><h2>'+esc(k)+(open?' · не сообщили: '+open:' · всё сообщили')+'</h2><button class="btn small" data-copy="'+esc(txt)+'">Скопировать текст</button></div><div class="tbl"><table><thead><tr><th>Турнир</th><th>Орг заявил</th><th>В сетке</th><th>Что меняем</th><th>Просьба</th><th>Сообщили</th></tr></thead><tbody>';
-    G[k].forEach(function(r){h+='<tr class="click" data-id="'+esc(r.id)+'"><td><b>'+esc(r.name)+'</b><div class="sub">'+esc(r.city)+'</div></td><td class="mono">'+esc(reqText(r)||'-')+'</td><td class="mono">'+(r.status==='отклонён'?'отклонён':fmtR(r.start,r.end)+(r.stars?' · '+r.stars+'★':''))+'</td><td class="wrap" style="color:var(--over)">'+esc(chText(r))+'</td><td class="wrap">'+esc(r.ask||'')+'</td><td>'+(r.told==='да'?'<span class="pill utv">да</span>':'<span class="pill pre">нет</span>')+'</td></tr>';});
-    h+='</tbody></table></div></div>';
-  });
-  return h;
-}
-function vSet(){
-  var P=[['лимит_4плюс','Лимит турниров 4★ и выше за год'],['пауза_дней','Пауза между турнирами 4★ и выше, дней'],['окно_дней','Окно плотности, дней'],['порог_звёзд','Перегруз: сумма звёзд региона в окне больше']];
-  var h='<div class="card"><h2>Пороги и цели</h2><div class="sub" style="margin-bottom:10px">По ним считаются пересечения и счётчики. Значения по умолчанию - предложения из наших разборов, советом не утверждены.</div><div class="fg">';
-  P.forEach(function(p){h+='<label class="c2">'+p[1]+'<input data-cfg="'+p[0]+'" value="'+esc(cfg(p[0]))+'" inputmode="numeric"></label>';});
-  REG.forEach(function(r){h+='<label>Цель '+r+': 5★ / 4★ / 3★<input data-cfg="цель_'+r+'" value="'+esc(cfg('цель_'+r))+'" placeholder="1/3/6"></label>';});
-  h+='</div><div class="row" style="margin-top:12px"><button class="btn pri" id="cfgSave">Сохранить параметры</button><span class="sub" id="cfgMsg"></span></div></div>';
-  h+='<div class="card"><h2>Правила, по которым страница ищет вопросы</h2><ol class="steps"><li><b>Уикенд якоря</b> (финал года, титульный турнир): рядом не должно быть других рейтинговых турниров. Для Золотой Дюжины это решение совета, для остальных якорей - предложение.</li><li><b>Два турнира 4★+ в один уикенд</b>: в одном регионе - пересечение, в разных - предупреждение.</li><li><b>Пауза между 4★+</b> меньше заданной: в одном регионе - предупреждение, в разных - на заметку.</li><li><b>3★ в уикенд 4★+</b> в том же регионе - предупреждение.</li><li><b>Один город или один организатор</b> на одни даты - пересечение.</li><li><b>Другие федерации</b>: наш 4★+ в уикенд их крупного турнира - предупреждение. Даты других федераций на 2027 - ориентир по прошлым годам.</li><li><b>Перегруз</b>: сумма звёзд турниров от 2★ в регионе за окно больше порога.</li><li><b>Звезда против 2026</b>: 4★+ в городе, где в плане 2026 было на две звезды меньше или турниров не было - на заметку.</li></ol></div>';
-  h+='<div class="card"><h2>Связь с Google-таблицей</h2>';
-  if(S.bridge&&S.bridge.on)h+='<p>Таблица подключена. Правка на странице сразу пишется в лист «Сетка 2027», правка в таблице видна здесь после «Обновить» (страница сама перечитывает раз в минуту). Все изменения со страницы - в листе «Журнал».</p><button class="btn" id="unbridge">Отключить таблицу</button>';
-  else h+='<p>Сейчас работает черновик на сайте. Чтобы правки писались в таблицу, нужно один раз поставить в неё мост (скрипт) и вписать сюда его адрес и ключ.</p><ol class="steps"><li>Открыть рабочую копию таблицы → Расширения → Apps Script.</li><li>Вставить код моста целиком (файл <span class="mono">grid_bridge_v1.0.gs</span>), сохранить.</li><li>Начать развертывание → Новое развертывание → Веб-приложение. Запуск от имени: я. Доступ: все. Подтвердить доступ к таблице.</li><li>Скопировать адрес, который кончается на <span class="mono">/exec</span>, и ключ из первой строки кода - сюда.</li></ol><div class="fg" style="margin-top:10px"><label class="c2">Адрес моста<input id="brUrl" placeholder="https://script.google.com/macros/s/.../exec"></label><label class="c2">Ключ<input id="brTok" type="password"></label></div><div class="row" style="margin-top:12px"><button class="btn pri" id="brGo">Подключить таблицу</button><span class="sub" id="brMsg"></span></div><p class="sub">При подключении правки, сделанные в черновике, уйдут в таблицу. Дальше источник правды - таблица.</p>';
-  return h+'</div>';
-}
-function bind(v){
-  Array.prototype.forEach.call(v.querySelectorAll('[data-wk]'),function(b){b.onclick=function(){var w=+b.getAttribute('data-wk');if(!wkInYear(w))return;UI.month=wkMonth(w);UI.hlWeek=w;UI.tab='month';render();var t=document.querySelector('tr.hl');if(t)t.scrollIntoView({block:'center'});};});
-  Array.prototype.forEach.call(v.querySelectorAll('[data-m]'),function(b){b.onclick=function(){UI.month=+b.getAttribute('data-m');UI.tab='month';UI.hlWeek=-1;render();};});
-  Array.prototype.forEach.call(v.querySelectorAll('[data-id]'),function(b){b.onclick=function(e){e.stopPropagation();edit(b.getAttribute('data-id'));};});
-  Array.prototype.forEach.call(v.querySelectorAll('[data-add]'),function(b){b.onclick=function(){edit(null,{start:b.getAttribute('data-add'),end:add(b.getAttribute('data-add'),1),region:b.getAttribute('data-reg')});};});
-  Array.prototype.forEach.call(v.querySelectorAll('[data-sort]'),function(b){b.onclick=function(){var k=b.getAttribute('data-sort');UI.sort=UI.sort.k===k?{k:k,d:-UI.sort.d}:{k:k,d:1};render();};});
-  Array.prototype.forEach.call(v.querySelectorAll('[data-copy]'),function(b){b.onclick=function(e){e.stopPropagation();var t=b.getAttribute('data-copy');var done=function(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать текст';},1500);};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){});};});
-  var q=function(id){return document.getElementById(id);};
-  if(q('cityAll'))q('cityAll').onclick=function(){UI.cityAll=UI.cityAll?0:1;render();};
-  if(q('cfgSave'))q('cfgSave').onclick=function(){var c=Object.assign({},S.cfg);Array.prototype.forEach.call(v.querySelectorAll('[data-cfg]'),function(i){c[i.getAttribute('data-cfg')]=i.value.trim();});q('cfgMsg').textContent='Сохраняю...';
-    api('POST',{op:'cfg',cfg:c}).then(function(o){if(take(o)){render();}else q('cfgMsg').textContent='Не сохранилось'+(o.msg?': '+o.msg:'');});};
-  if(q('brGo'))q('brGo').onclick=function(){q('brMsg').textContent='Проверяю мост...';q('brGo').disabled=true;
-    api('POST',{op:'bridge',url:q('brUrl').value.trim(),token:q('brTok').value.trim()}).then(function(o){if(take(o)){render();msg('planMsg','Таблица подключена.'+(o.pushed?' Правок из черновика перенесено: '+o.pushed+'.':''),'info');}else{q('brGo').disabled=false;q('brMsg').textContent=o.err==='bad'?'Адрес должен кончаться на /exec, ключ - из первой строки кода моста.':'Мост не ответил'+(o.msg?': '+o.msg:'')+'.';}});};
-  if(q('unbridge'))q('unbridge').onclick=function(){if(!confirm('Отключить таблицу? Данные в таблице останутся, страница перейдёт на черновик.'))return;api('POST',{op:'unbridge'}).then(function(o){if(take(o))render();});};
-}
-
-/* ===== 6) редактор ===== */
-var ED=null,EF=['name','start','end','stars','players','type','status','city','country','region','club','org','mstart','mend','source','comment','ask'];
-function fill(id,list,lab){document.getElementById(id).innerHTML=list.map(function(x){return'<option value="'+esc(x)+'">'+esc(lab?lab(x):x)+'</option>';}).join('');}
-function edit(id,preset){
-  var r=id?S.rows.filter(function(x){return x.id===id;})[0]:null;
-  if(id&&!r)return;
-  ED=r?Object.assign({},r):Object.assign({id:'',name:'',start:'',end:'',stars:'',players:'',type:'опен',status:'слот',city:'',country:'',region:'',club:'',org:'',mstart:'',mend:'',source:'',comment:'',ask:'',told:''},preset||{});
-  fill('e_stars',['','1','2','3','4','5','6'],function(x){return x?x+'★':'без звезды';});
-  fill('e_type',TYPES.indexOf(ED.type)<0&&ED.type?TYPES.concat([ED.type]):TYPES);
-  fill('e_status',STATUS.indexOf(ED.status)<0?STATUS.concat([ED.status]):STATUS,function(x){return x+(STATUS_HINT[x]?' - '+STATUS_HINT[x]:'');});
-  fill('e_region',[''].concat(REG,REG_OUT),function(x){return x?x+' ('+REG_HINT[x]+')':'не выбран';});
-  var cs={};Object.keys(CITY).forEach(function(c){cs[c]=1;});S.rows.concat(S.ref).forEach(function(x){if(x.city)cs[x.city]=1;});
-  document.getElementById('cities').innerHTML=Object.keys(cs).sort(function(a,b){return a.localeCompare(b,'ru');}).map(function(c){return'<option value="'+esc(c)+'">';}).join('');
-  EF.forEach(function(k){document.getElementById('e_'+k).value=ED[k]||'';});document.getElementById('e_told').checked=ED.told==='да';
-  document.getElementById('edTitle').textContent=r?'Правка: '+r.name:'Новый турнир или слот';
-  document.getElementById('edDel').classList.toggle('hide',!r);
-  preview();document.getElementById('dlg').showModal();
-}
-function readForm(){var o={id:ED.id};EF.forEach(function(k){o[k]=document.getElementById('e_'+k).value.trim();});o.told=document.getElementById('e_told').checked?'да':'';if(o.start&&!o.end)o.end=o.start;return o;}
-function reqText(r){return r.rstart||r.rstars?(r.rstart?fmtR(r.rstart,r.rend):'без даты')+(r.rstars?' · '+r.rstars+'★':''):'';}
-function chText(r,o){o=o||r;var t=[];if(!r.rstart&&!r.rstars)return'';if(o.status==='отклонён')return'в сетку не берём';if(r.rstart&&(r.rstart!==o.start||(r.rend||r.rstart)!==(o.end||o.start)))t.push('даты: '+fmtR(r.rstart,r.rend)+' → '+(o.start?fmtR(o.start,o.end):'дата не назначена'));if(r.rstars&&String(r.rstars)!==String(o.stars))t.push('звёзды: '+r.rstars+'★ → '+(o.stars?o.stars+'★':'без звезды'));return t.join('; ');}
-function preview(){
-  var o=readForm();o.id=o.id||'__new';
-  var rows=setRows().filter(function(r){return r.id!==o.id;});
-  if(o.status!=='отклонён'&&o.name)rows.push(o);
-  var c=calc(rows),mine=c.by[o.id]||[],h='';
-  var e=eff(o);
-  if(e.s){var w=wkIdx(e.s),near=c.dated.filter(function(x){return x.w===w&&x.r.id!==o.id;});
-    h+='<b>'+fmtR(e.s,e.e)+', '+['вс','пн','вт','ср','чт','пт','сб'][D(e.s).getUTCDay()]+'.</b> В этот уикенд в сетке: '+(near.length?near.map(function(x){return esc((x.r.city||'?')+' · '+x.r.name+(sn(x.r)?' '+sn(x.r)+'★':'')+' ('+x.r.region+')');}).join('; '):'больше ничего')+'.';
-    var ex=S.ext.filter(function(q){return q.start&&wkIdx(q.start)===w;});if(ex.length)h+=' У других федераций: '+ex.map(function(q){return esc(q.fed+' · '+q.name);}).join('; ')+'.';
-    var rf=S.ref.filter(function(q){return q.start&&q.status!=='отменён'&&wkIdx(add(q.start,SHIFT26))===w;});if(rf.length)h+='<div class="sub" style="margin-top:4px">В плане 2026 на этой неделе стояли: '+rf.map(function(q){return esc(q.city+' · '+q.name+' '+sn(q)+'★');}).join('; ')+'.</div>';
-    if([5,6,0].indexOf(D(e.s).getUTCDay())<0)h+='<div class="is warn">Начало не в пятницу-воскресенье - проверьте дату.</div>';
-  }else h+='Даты нет - строка попадёт в «Без даты».';
-  if(ED.rstart||ED.rstars){var ct=chText(ED,o);h+='<div style="margin-top:6px"><b>Орг заявил:</b> '+esc(reqText(ED))+'. '+(ct?'<span style="color:var(--over)"><b>Для орга меняется:</b> '+esc(ct)+'</span>':'Против заявки ничего не меняется.')+'</div>';}
-  mine.forEach(function(i){h+='<div class="is '+i.sev+'">'+esc(i.text)+'</div>';});
-  if(e.s&&!mine.length)h+='<div class="is" style="color:var(--ok)">Вопросов к этой дате нет.</div>';
-  document.getElementById('edPre').innerHTML=h;
-}
-document.getElementById('edForm').addEventListener('input',function(e){
-  if(e.target.id==='e_city'){var c=CITY[e.target.value.trim()];if(!c){var k=S.rows.concat(S.ref).filter(function(x){return x.city===e.target.value.trim()&&x.region;})[0];if(k)c=[k.country,k.region];}
-    if(c){document.getElementById('e_country').value=c[0];document.getElementById('e_region').value=c[1];}}
-  if(e.target.id==='e_start'&&e.target.value){var en=document.getElementById('e_end');if(!en.value||en.value<e.target.value||diff(e.target.value,en.value)>3)en.value=add(e.target.value,1);}
-  preview();
-});
-document.getElementById('edForm').addEventListener('submit',function(e){
-  var act=(e.submitter&&e.submitter.value)||'save';
-  if(act==='cancel')return;
-  e.preventDefault();
-  var dlg=document.getElementById('dlg'),btn=document.getElementById('edSave');
-  var req;
-  if(act==='del'){if(!confirm('Убрать «'+ED.name+'» из сетки? В таблице строка останется со статусом «удалён».'))return;req=api('POST',{op:'delete',id:ED.id});}
-  else{var o=readForm();if(!o.name)return;if(o.end&&o.start&&o.end<o.start){alert('Конец раньше начала.');return;}req=api('POST',{op:'upsert',row:o});}
-  btn.disabled=true;btn.textContent='Сохраняю...';
-  req.then(function(o){btn.disabled=false;btn.textContent='Сохранить';
-    if(take(o)){dlg.close();if(act!=='del'){var s=readForm();var ef=s.start;if(ef&&UI.tab==='month'){UI.month=wkMonth(wkIdx(ef));UI.hlWeek=wkIdx(ef);}}render();}
-    else alert('Не сохранилось'+(o.msg?': '+o.msg:o.err?' ('+o.err+')':'')+'. Попробуйте ещё раз.');
-  }).catch(function(){btn.disabled=false;btn.textContent='Сохранить';alert('Нет связи с сервером. Правка не сохранена.');});
-});
-
-/* ===== 7) запуск ===== */
-function show(id){['gate','hub','plan'].forEach(function(x){document.getElementById(x).classList.toggle('hide',x!==id);});
-  document.getElementById('toHub').classList.toggle('hide',id!=='plan');document.getElementById('logout').classList.toggle('hide',id==='gate');
-  document.getElementById('crumb').textContent=id==='plan'?'рабочий раздел 2027 / планирование турниров':'рабочий раздел 2027';}
-function logout(text){LS.del('mg27_p');UI.pass='';show('gate');msg('gateMsg',text||'','err');}
-function enter(pass,who,keep){
-  UI.pass=pass;UI.who=who;
-  var b=document.getElementById('gBtn');b.disabled=true;b.textContent='Проверяю...';
-  return api('GET').then(function(o){b.disabled=false;b.textContent='Войти';
-    if(o._st===401){logout('Пароль не подошёл.');return;}
-    if(o._st===429){logout('Слишком много попыток. Подождите 5 минут.');return;}
-    if(o._st===503){msg('gateMsg','Раздел ещё не включён на сервере.','err');return;}
-    if(!take(o)){msg('gateMsg','Сервер не ответил. Попробуйте ещё раз.','err');return;}
-    if(keep){LS.set('mg27_p',pass);}LS.set('mg27_w',who);
-    var go=function(){msg('gateMsg','');show(location.hash==='#plan'?'plan':'hub');if(location.hash==='#plan')render();};
-    if(S.src==='draft'&&!S.rows.length)return firstFill(pass).then(go,go);
-    go();
-  }).catch(function(){b.disabled=false;b.textContent='Войти';msg('gateMsg','Нет связи с сервером.','err');});
-}
-/* первый вход при пустом черновике: стартовый набор (заявки на 28.12.2026) лежит зашифрованным паролем раздела */
-function firstFill(pass){
-  var ub=function(x){return Uint8Array.from(atob(x),function(c){return c.charCodeAt(0);});};
-  return fetch('vault/mg27_seed.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(o){
-    return crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']).then(function(k){
-      return crypto.subtle.deriveKey({name:'PBKDF2',salt:ub(o.s),iterations:o.it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
-    }).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.i)},k,ub(o.c));});
-  }).then(function(buf){return api('POST',{op:'seed',data:JSON.parse(new TextDecoder().decode(buf))});}).then(take);
-}
-document.getElementById('gateForm').addEventListener('submit',function(e){e.preventDefault();enter(document.getElementById('gPass').value,document.getElementById('gWho').value.trim()||'совет',document.getElementById('gKeep').checked);});
-document.getElementById('goPlan').onclick=function(){location.hash='plan';show('plan');render();};
-document.getElementById('toHub').onclick=function(){location.hash='';show('hub');};
-document.getElementById('logout').onclick=function(){logout('');};
-document.getElementById('reload').onclick=function(){load();};
-document.getElementById('addTop').onclick=function(){edit(null);};
-setInterval(function(){if(!document.hidden&&UI.pass&&!document.getElementById('plan').classList.contains('hide')&&!document.getElementById('dlg').open&&UI.tab!=='set')load(true);},60000);
-(function(){var p=LS.get('mg27_p'),w=LS.get('mg27_w');if(w)document.getElementById('gWho').value=w;if(p&&w)enter(p,w,true);})();
+const SRC={plan:['Наш план','Наша Google-таблица. Из неё страница берёт турниры, даты и статусы.'],org:['Заявки организаторов','Их Google-таблица. Сравниваем с планом во вкладке «Заявки».'],mp:['mafgame.org, ждут согласования','Календарь сайта. Заявки в нём видны только после входа, поэтому его снимают вручную из браузера.'],mg:['mafgame.org, одобренные турниры','Публичный список сайта: даты, звёзды, город.'],eg:['Emotion Games, офлайн','Запланированные турниры с emotion.games.'],im:['iMafia, офлайн','Запланированные турниры с imafia.org.']};
+const nz=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/\bfs\b/g,'four seasons').replace(/[^a-zа-я0-9]+/g,' ').replace(/\b20\d\d\b/g,' ').trim().split(/\s+/).filter(Boolean),sub=(a,b)=>a.length&&a.every(x=>b.includes(x));
+/* строка плана для заявки: сначала то же название и город, потом те же выходные, потом похожее название */
+function match(L,taken){const R=S.rows.filter(r=>r.status!=='удалён'&&r.city),T=taken||new Set(),step=f=>L.forEach(a=>{if(a.row)return;const r=R.find(r=>!T.has(r.id)&&r.city===a.city&&f(a,nz(a.name),r,nz(r.name)));if(r){a.row=r.id;T.add(r.id);}});
+  step((a,x,r,y)=>x.join()===y.join());step((a,x,r,y)=>r.start&&wk(r.start)===wk(a.start)&&(sub(x,y)||sub(y,x)));step((a,x,r,y)=>x.length>1&&y.length>1&&(sub(x,y)||sub(y,x)));}
+function merge(){const mg=SR.src.mg,og=SR.src.org;let site=cp((SR.src.mp&&SR.src.mp.items)||[]),file=[];const rowOf=(a,T)=>{const x=S.rows.find(r=>r.status!=='удалён'&&!T.has(r.id)&&(r.id==='M27-'+a.mid||r.app===a.k||new RegExp('mafgame #'+a.mid+'(?!\\d)').test(r.comment||'')));if(x){a.row=x.id;T.add(x.id);}},TK=new Set();site.forEach(a=>{a.row='';rowOf(a,TK);});match(site,TK);
+  if(mg&&mg.items){const M={};mg.items.forEach(x=>{M[x.mid]=x;});site.forEach(a=>{const x=M[a.mid];if(!x)return;['start','end','stars','name','st'].forEach(k=>{a[k]=x[k];});a.org=x.org||a.org;a.players=x.players||a.players;delete M[a.mid];});const nw=cp(Object.values(M));nw.forEach(a=>{a.k='s'+a.mid;a.row='';rowOf(a,TK);});match(nw,TK);site=site.concat(nw);}
+  if(og&&og.items){file=cp(og.items);const FT=new Set();file.forEach(a=>{const r=S.rows.find(r=>r.app===a.k&&r.status!=='удалён');if(r){a.row=r.id;FT.add(r.id);}});match(file,FT);file=file.filter(f=>{if(f.row)return true;const s=site.find(s=>!s.row&&s.city===f.city&&(wk(s.start)===wk(f.start)||nz(s.name).join()===nz(f.name).join()));if(s){s.both=1;s.bo=f.org;}return!s;});}
+  S.apps=site.concat(file).sort((a,b)=>a.start<b.start?-1:1);const s=k=>SR.src[k]&&SR.src[k].items;S.ext=EXT0.concat(s('eg')||EXTF.filter(x=>x.fed==='EG'),s('im')||EXTF.filter(x=>x.fed==='iMafia'));
+  const T=['mg','org'].map(k=>SR.src[k]&&SR.src[k].t).filter(Boolean);S.appT=T.length===2?cT(Math.min(...T)):S.appT;}
+const sApi=o=>fetch('/api/sources',Object.assign({cache:'no-store',headers:{'content-type':'application/json','x-mg-pass':LS.g('mg27_p')||''}},o?{method:'POST',body:JSON.stringify(Object.assign({who:U.who},o))}:{})).then(r=>r.ok?r.json():Promise.reject(new Error('сервер ответил '+r.status))).then(o=>{if(!o.src)throw new Error('сервер ответил не данными');SR=o;merge();return o;});
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'только что':m<60?pl(m,'минуту','минуты','минут')+' назад':m<1440?pl(Math.round(m/60),'час','часа','часов')+' назад':pl(Math.round(m/1440),'день','дня','дней')+' назад';};
+const cN=x=>Array.isArray(x)?x.length:x||0,chT=c=>!c?'':[['новых',c.add],['изменилось',c.mod],['пропало',c.del]].filter(x=>cN(x[1])).map(x=>x[0]+' '+cN(x[1])).join(', ')||'без изменений';
+function pull(k){BUSY[k]=1;render();const done=t=>{BUSY[k]=0;render();return t;};
+  if(k==='plan')return (PUSH||wait().length?Promise.reject(new Error('сначала сохраняются ваши правки')):load()).then(d=>done(PLN.err?'Наш план: таблица не ответила, показан последний сохранённый':'Наш план: '+(d&&d.n?dtx(d):'без изменений')),e=>done('Наш план не обновился: '+(e.message||'нет связи')));
+  return sApi({op:'pull',src:k}).then(o=>done(SRC[k][0]+': '+(o.busy?'уже обновляется, подождите 20 секунд':o.src[k].err?'не обновилось, '+o.src[k].err:chT(o.src[k].ch)||'скачано '+o.src[k].n)),e=>done(SRC[k][0]+': не обновилось, '+(e.message||'нет связи')));}
+function sSrc(){const row=k=>{const p=k==='plan',o=p?{t:PLN.t,n:(PLN.rows||[]).filter(r=>r.status!=='удалён').length,err:PLN.err}:SR.src[k]||{},old=o.t&&Date.now()-o.t>7*864e5;
+    return`<section class="src"><h3>${SRC[k][0]}</h3><p class="dim">${SRC[k][1]}${p&&PLN.bridge&&PLN.bridge.sheet?` <a href="${esc(PLN.bridge.sheet)}" target="_blank" rel="noopener" style="color:var(--link)">Открыть</a>`:''}</p><div>${o.t?`<p class="wh${old?' old':''}">${cT(o.t)}, ${ago(o.t)}${o.by?', '+esc(o.by):''}</p><p class="dim">Турниров ${o.n}${o.ch?', '+chT(o.ch):''}${o.note?'. '+esc(o.note[0].toUpperCase()+o.note.slice(1)):''}</p>${o.ch&&(o.ch.add.length||o.ch.mod.length||o.ch.del.length)?`<p class="sm">${[['Новые',o.ch.add],['Изменились',o.ch.mod],['Пропали',o.ch.del]].filter(x=>x[1].length).map(x=>x[0]+': '+esc(x[1].slice(0,6).join(', '))+(x[1].length>6?' и ещё '+(x[1].length-6):'')).join('<br>')}</p>`:''}`:`<p class="wh">С сервера ещё не скачивали</p><p class="dim">Нажмите «Обновить».</p>`}${o.err?`<p class="er" role="alert">Последняя попытка не удалась: ${esc(o.err)}</p>`:''}</div>${k==='mp'?'<a class="btn" style="text-decoration:none;text-align:center" href="https://mafgame.org/tournaments/calendar?year=2027" target="_blank" rel="noopener">Открыть</a>':`<button class="btn" data-pull="${k}"${BUSY[k]?' disabled':''}>${BUSY[k]?'Обновляю...':'Обновить'}</button>`}</section>`;};
+  return`<div class="r" style="margin:4px 0 12px"><h2>Откуда данные и когда обновлялись</h2><span class="sp"></span><button class="btn p" id="pall"${Object.values(BUSY).some(Boolean)?' disabled':''}>Обновить всё</button></div><div class="srcs">${['plan','org','mg'].map(row).join('')}${row('mp')}${['eg','im'].map(row).join('')}</div>
+  <div class="pan"><h2>Последние обновления</h2>${SR.log.length?`<div class="scr"><table class="tb" style="margin-top:8px"><tbody>${SR.log.map(l=>`<tr><td class="nw">${cT(l.t)}</td><td>${esc(l.by)}</td><td>${(SRC[l.src]||[l.src])[0]}</td><td>${l.err?`<span style="color:var(--bad)">не удалось: ${esc(l.err)}</span>`:'турниров '+l.n+(l.ch?', '+chT(l.ch):', первая загрузка')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Здесь появится, кто и что обновил.</p>'}</div>`;}
+/* ===== обсуждения: общие для всех, лежат на сервере ===== */
+let CM=[],SEEN=(()=>{try{return JSON.parse(LS.g('mg27n_seen'))||{};}catch(e){return{};}})(),CK=LS.g('mg27n_ck');
+if(!CK){CK=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');LS.s('mg27n_ck',CK);}
+const cOf=id=>CM.filter(m=>m.id===id),cNew=id=>CM.some(m=>m.id===id&&!m.my&&m.t>(SEEN[id]||0)),IB='<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 3h11v8H8l-3.200 2.700V11H2.500z"/></svg>';
+const cB=id=>{const n=cOf(id).length;return n?`<span class="cm0${cNew(id)?' nw':''}" title="${cNew(id)?'Есть новые комментарии':'Комментарии'}">${IB}${n}</span>`:'';};
+const cT=t=>new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const msg=m=>`<div class="msg"><div class="r"><b>${esc(m.who)}</b><span class="dim sm">${cT(m.t)}</span><span class="sp"></span>${m.my?`<button type="button" class="lnk sm" data-cd="${esc(m.c)}">Удалить</button>`:''}</div><p>${esc(m.text)}</p></div>`;
+function cApi(o){return fetch('/api/grid',{method:'POST',headers:{'content-type':'application/json','x-mg-pass':LS.g('mg27_p')||''},body:JSON.stringify(Object.assign({key:CK,who:U.who},o))}).then(r=>r.ok?r.json():Promise.reject()).then(o=>{if(!o.cm)return Promise.reject();const a=JSON.stringify(CM);CM=o.cm;return a!==JSON.stringify(CM);});}
+function cSeen(id){const L=cOf(id);if(L.length){SEEN[id]=L[L.length-1].t;LS.s('mg27n_seen',JSON.stringify(SEEN));}}
+function cList(){const b=$('cml');if(!b||!E)return;const L=cOf(E.id);b.innerHTML=L.map(msg).join('')||'<p class="dim">Пока никто не писал. Комментарий увидят все, у кого есть доступ к разделу.</p>';cSeen(E.id);
+  b.querySelectorAll('[data-cd]').forEach(x=>x.onclick=()=>{x.disabled=true;cApi({op:'cdel',c:x.dataset.cd}).then(()=>{cList();render();},()=>{x.disabled=false;$('cme').textContent='Не удалилось. Проверьте интернет и попробуйте ещё раз.';});});}
+function cBind(){const f=$('cmf');if(!f)return;const nw=cNew(E.id);cList();if(nw)render();cApi({op:'cget'}).then(d=>{if(d){cList();render();}},()=>{});
+  f.onsubmit=e=>{e.preventDefault();const x=$('cmt'),v=x.value.trim(),b=f.querySelector('button');if(!v)return;b.disabled=true;$('cme').textContent='';cApi({op:'cadd',id:E.id,name:E.name,text:v}).then(()=>{x.value='';b.disabled=false;cList();render();},()=>{b.disabled=false;$('cme').textContent='Не отправилось, текст остался в поле. Попробуйте ещё раз.';});};
+  $('cmt').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))f.requestSubmit();};}
+function sTalk(){const ids=[...new Set(CM.slice().reverse().map(m=>m.id))];
+  if(!ids.length)return'<div class="pan"><h2>Обсуждения</h2><p class="empty">Комментариев пока нет. Откройте любой турнир в плане и напишите в блоке «Обсуждение».</p></div>';
+  return`<div class="pan"><h2>Обсуждения</h2><p class="dim" style="margin:3px 0 10px">Сверху турниры, где писали последними.</p>${ids.map(id=>{const L=cOf(id),r=S.rows.find(x=>x.id===id);return`<div class="iss"><div class="r">${r?flag(r):''}<b>${esc(r?(r.city||'Город не выбран')+', '+r.name:L[0].name)}</b><span class="dim">${r?fr(r.start,r.end):'в плане нет'}</span>${cB(id)}<span class="sp"></span>${r?`<button class="btn s" data-talk="${esc(id)}">Открыть</button>`:''}</div>${L.slice(-3).map(m=>`<p style="margin-top:5px"><b>${esc(m.who)}</b> <span class="dim sm">${cT(m.t)}</span><br><span style="white-space:pre-line;overflow-wrap:anywhere">${esc(m.text)}</span></p>`).join('')}</div>`;}).join('')}</div>`;}
+setInterval(()=>{if(document.hidden||!U.who)return;cApi({op:'cget'}).then(d=>{if(!d)return;if($('dlg').open)cList();else if(document.activeElement.tagName!=='INPUT')render();},()=>{});},45000);
+/* ===== 9) запуск ===== */
+function theme(d){document.documentElement.dataset.th=d;document.querySelectorAll('[data-th0]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.th0===d);b.onclick=()=>theme(b.dataset.th0);});LS.s('mg27n_theme',d);}
+theme(LS.g('mg27n_theme')==='night'?'night':'day');
+function enter(p,w){$('gb').disabled=true;$('gb').textContent='Проверяю...';const no=t=>{$('gb').disabled=false;$('gb').textContent='Войти';$('gm').textContent=t;};
+  return fetch('/api/grid',{cache:'no-store',headers:{'x-mg-pass':p}}).then(r=>r.status===401?Promise.reject('Пароль не подошёл.'):r.status===429?Promise.reject('Слишком много попыток. Подождите 5 минут.'):r.json()).then(o=>o.rows?fetch('data/other_feds_2027.json').then(r=>r.json()).catch(()=>({list:[]})).then(q=>[o,q]):Promise.reject('План не загрузился. Попробуйте ещё раз.')).then(([o,q])=>{LS.s('mg27_p',p);LS.s('mg27_w',w);LS.d('mg27n_v1');U.who=w;EXTF=q.list||[];S.rows=[];adopt(o);$('gate').classList.add('hide');$('app').classList.remove('hide');cApi({op:'cget'}).then(d=>{if(d)render();},()=>{});const n=new Date();U.mon=n.getFullYear()===2027?n.getMonth():0;render();sApi().then(()=>render(),()=>{});}).catch(e=>no(typeof e==='string'?e:'Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.'));}
+$('gf').onsubmit=e=>{e.preventDefault();enter($('gp').value,$('gw').value.trim());};$('ver').onchange=e=>{U.ver=e.target.value;if(U.tab==='inbox'||U.tab==='vers')U.tab='plan';render();};$('fix').onclick=saveVer;$('add').onclick=()=>open(null);
+/* чужие правки: свежий план раз в 3 минуты и при возвращении на вкладку */
+setInterval(()=>{if(!document.hidden&&U.who&&!$('dlg').open&&Date.now()-PT1>17e4)load().catch(()=>{});},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&U.who&&!$('dlg').open&&Date.now()-PT1>6e4)load().catch(()=>{});});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close();});
+(()=>{const p=LS.g('mg27_p'),w=LS.g('mg27_w');if(w)$('gw').value=w;if(p&&w)enter(p,w);})();
 </script>
 </body>
 </html>
