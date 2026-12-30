@@ -1,5 +1,5 @@
 /* DOVOD · api/sources.js · v1.0 · 2026-12-30
-   Источники раздела MAFGAME 2027: что откуда скачано, когда, кем и что изменилось. Страница mg2027-new.html, вкладка «Источники».
+   Источники раздела MAFGAME 2027: что откуда скачано, когда, кем и что изменилось. Страница mg2027.html, вкладка «Источники».
    Пароль раздела - заголовок x-mg-pass (env MG27_PASS), как у api/grid.js. План не меняет: только складывает снимки источников.
 
    GET  /api/sources                    → {src:{mg,org,eg,im}, log:[...]}
@@ -129,6 +129,18 @@ export default async function handler(req) {
     if (req.method === 'GET') return J(await state());
     if (req.method !== 'POST') return J({ err: 'method' }, 405);
     const b = await req.json().catch(() => ({})) || {}, k = S(b.src, 8), who = S(b.who, 40) || 'сайт';
+    /* календарь mafgame.org вместе с заявками на согласовании виден только после входа: его снимают в браузере и кладут сюда */
+    if (b.op === 'put' && k === 'mp') {
+      const items = (Array.isArray(b.items) ? b.items : []).slice(0, 300).map(x => {
+        const mid = +x.mid || 0, ci = city(x.city), co = CC[ci] || country(x.country), nm = S(String(x.name).replace(/[\p{Extended_Pictographic}\uFE0F]/gu, ' '), 120), ser = x.serial ? 1 : 0;
+        return { k: 's' + mid, src: 'site', mid, start: S(x.start, 10), end: S(x.end, 10), name: nm, stars: S(x.stars, 1), st: ['approved', 'regional', 'final'].includes(x.st) ? x.st : 'regional', city: ci, country: co, region: region(co), row: '', type: ser ? 'финал серии' : +x.stars >= 6 ? 'финал года' : kind(nm, x.teams), ser: ser ? nm : '', org: S(x.org, 80), club: S(x.club, 80), players: S(x.players, 8) };
+      }).filter(x => x.mid && x.name && /^2027-\d\d-\d\d$/.test(x.start) && /^\d{4}-\d\d-\d\d$/.test(x.end));
+      if (!items.length) return J({ err: 'bad' }, 400);
+      const [raw] = await redis(E, [['HGET', 'mg27:src', 'mp']]); let old = null; try { old = raw ? JSON.parse(raw) : null; } catch (e) {}
+      const ch = old && old.items ? diff(old.items, items) : null, t = Date.now(), pend = items.filter(x => x.st !== 'approved').length;
+      await redis(E, [['HSET', 'mg27:src', 'mp', JSON.stringify({ t, by: who, n: items.length, note: 'ждут согласования ' + pend, ch, items, err: '' })], ['LPUSH', 'mg27:srclog', JSON.stringify({ t, by: who, src: 'mp', n: items.length, ch: ch ? { add: ch.add.length, mod: ch.mod.length, del: ch.del.length } : null })], ['LTRIM', 'mg27:srclog', 0, 59]]);
+      return J(await state());
+    }
     if (b.op !== 'pull' || !Object.prototype.hasOwnProperty.call(PULL, k)) return J({ err: 'op' }, 400);
     const [free, raw] = await redis(E, [['SET', 'mg27:srclock:' + k, '1', 'NX', 'EX', 20], ['HGET', 'mg27:src', k]]);
     if (!free) return J(Object.assign({ busy: 1 }, await state()));

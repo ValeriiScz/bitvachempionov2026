@@ -1,4 +1,4 @@
-/* DOVOD · api/grid.js · v1.3 · 2026-12-30 (v1.3: поле alt - другие возможные даты; v1.2: обсуждения турниров cget/cadd/cdel; v1.1: поля «просьба к оргу» и «сообщили оргу»; что заявил орг и что меняем считает мост)
+/* DOVOD · api/grid.js · v1.4 · 2026-12-30 (v1.4: batch - правки пачкой с защитой от затирания, общие решения по заявкам, версии плана, автокопия раз в день; v1.3: поле alt - другие возможные даты; v1.2: обсуждения турниров cget/cadd/cdel; v1.1: поля «просьба к оргу» и «сообщили оргу»; что заявил орг и что меняем считает мост)
    Закрытый раздел MAFGAME 2027: планирование турнирной сетки (страница mg2027.html).
    Источник правды - Google-таблица «Сетка MAFGAME 2027 - рабочая копия». Сайт ходит в неё через «мост»:
    веб-приложение Apps Script, привязанное к таблице (код - Obsidian, «Федерация MafGame/_scripts/grid_bridge_v1.0.gs»).
@@ -15,11 +15,16 @@
    POST /api/grid {op:'bridge', url, token} → подключить мост: проверка, выгрузка правок черновика в таблицу
    POST /api/grid {op:'unbridge'}         → отключить мост (данные остаются в таблице и в кэше)
 
+   POST /api/grid {op:'batch', rows:[{row, was}], dec, who} → правки новой страницы. was - строка, какой её видел автор: чужие правки
+          других полей сохраняются, одно и то же поле, изменённое двумя людьми, не пишется и возвращается в conf
+   POST /api/grid {op:'ver', name, note, auto, rows?, t?, who} → сохранить версию (без rows - снимок таблицы сейчас)
+   В ответах GET, batch, ver есть vers (версии с составом) и dec (решения по заявкам).
+
    POST /api/grid {op:'cget'}             → {cm:[{c, id, name, who, text, t, my}]} - обсуждения турниров, в таблицу не ходит
    POST /api/grid {op:'cadd', id, name, text, who, key} → то же, что cget
    POST /api/grid {op:'cdel', c, key}     → удалить своё сообщение (key - случайный код браузера автора)
 
-   Ключи Redis: mg27:cm (HASH: код сообщения → JSON), mg27:data (JSON), mg27:bridge (JSON {url, token}), rlg:<ip> (защита от перебора пароля). */
+   Ключи Redis: mg27:ver (HASH версий), mg27:dec (HASH решений), mg27:x (HASH id → {app, ser, fact}: поля, которых нет в таблице), mg27:auto:<дата>, mg27:cm (HASH: код сообщения → JSON), mg27:data (JSON), mg27:bridge (JSON {url, token}), rlg:<ip> (защита от перебора пароля). */
 export const config = { runtime: 'edge' };
 
 const DATE = /^(\d{4}-\d{2}-\d{2})?$/;
@@ -61,6 +66,24 @@ function clean(row) {
   o.ask = S(row.ask, 300); o.told = S(row.told, 3) === 'да' ? 'да' : '';
   if (row.alt !== undefined) o.alt = S(row.alt, 700).split(',').filter(d => d && DATE.test(d)).slice(0, 52).join(',');
   return o;
+}
+const XK = { app: 90, ser: 80, fact: 6 };
+const extra = r => { const o = {}; for (const k in XK) if (r[k]) o[k] = S(r[k], XK[k]); return o; };
+const hash = h => { const o = {}; for (let i = 0; i + 1 < (h || []).length; i += 2) try { o[h[i]] = JSON.parse(h[i + 1]); } catch (e) {} return o; };
+const F3 = ['start', 'end', 'name', 'stars', 'type', 'city', 'country', 'region', 'club', 'org', 'players', 'status', 'source', 'comment', 'ask', 'told', 'alt'];
+/* общие данные новой страницы поверх таблицы */
+async function plus(E, out) {
+  const [x, v, d] = await redis(E, [['HGETALL', 'mg27:x'], ['HGETALL', 'mg27:ver'], ['HGETALL', 'mg27:dec']]), X = hash(x);
+  out.rows = (out.rows || []).map(r => Object.assign({}, r, X[r.id] || {}));
+  out.vers = Object.values(hash(v)).sort((a, b) => a.t - b.t); out.dec = hash(d); return out;
+}
+async function putVer(E, v, rows, who) {
+  const t = +v.t || Date.now(), id = 'v' + t.toString(36) + Math.random().toString(36).slice(2, 5);
+  const o = { id, name: S(v.name, 80) || 'Версия', note: S(v.note, 400), by: who, t, auto: v.auto ? 1 : 0, rows: rows.slice(0, 800).map(r => Object.assign(clean(r), extra(r))) };
+  const all = Object.values(hash((await redis(E, [['HGETALL', 'mg27:ver']]))[0])), old = all.filter(x => x.auto).sort((a, b) => b.t - a.t).slice(14).map(x => x.id);
+  if (all.filter(x => !x.auto).length >= 60 && !v.auto) throw new Error('слишком много версий');
+  await redis(E, [['HSET', 'mg27:ver', id, JSON.stringify(o)]].concat(old.length ? [['HDEL', 'mg27:ver', ...old]] : []));
+  return id;
 }
 async function callBridge(B, body) {
   const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000);
@@ -128,13 +151,49 @@ export default async function handler(req) {
     const fromSheet = async o => save({ rows: o.rows || [], ref: (o.ref && o.ref.length ? o.ref : D.ref) || [], ext: o.ext || [], cfg: o.cfg || {}, sheet: o.sheet || D.sheet || '' });
 
     if (req.method === 'GET') {
-      if (!B) return J(pack(D, 'draft', B));
-      try { return J(pack(await fromSheet(await callBridge(B, { op: 'all' })), 'sheet', B)); }
-      catch (e) { return J(pack(D, 'cache', B, { err: String(e.message || e) })); }
+      if (!B) return J(await plus(E, pack(D, 'draft', B)));
+      try { return J(await plus(E, pack(await fromSheet(await callBridge(B, { op: 'all' })), 'sheet', B))); }
+      catch (e) { return J(await plus(E, pack(D, 'cache', B, { err: String(e.message || e) }))); }
     }
     if (req.method !== 'POST') return J({ err: 'method' }, 405);
     const who = S(b.who, 40) || 'сайт';
     const today = new Date().toISOString().slice(0, 10);
+
+    if (b.op === 'ver' || b.op === 'batch') {
+      let now = B ? await fromSheet(await callBridge(B, { op: 'all' })) : D;
+      const X = hash((await redis(E, [['HGETALL', 'mg27:x']]))[0]), full = (now.rows || []).map(r => Object.assign({}, r, X[r.id] || {}));
+      if (b.op === 'ver') {
+        const vid = await putVer(E, b, Array.isArray(b.rows) ? b.rows : full, who);
+        return J(await plus(E, pack(now, B ? 'sheet' : 'draft', B, { vid })));
+      }
+      const list = (Array.isArray(b.rows) ? b.rows : []).slice(0, 12), conf = [], put = [], cmds = [];
+      for (const q of list) {
+        const row = clean((q && q.row) || {}), cur = full.find(r => r.id === row.id), was = q && q.was ? clean(q.was) : null;
+        if (!row.id || !row.name) return J({ err: 'bad' }, 400);
+        if (cur) {
+          const c = clean(cur), busy = [];
+          for (const f of F3) {
+            const n = row[f] || '', w = was ? was[f] || '' : null, z = c[f] || '';
+            if (was && n === w) row[f] = z;
+            else if (z !== n && (was ? z !== w : cur.status !== 'удалён')) busy.push(f);
+          }
+          if (busy.length) { conf.push({ id: row.id, name: c.name, by: S(cur.by, 40), f: busy }); continue; }
+          for (const f of ['mstart', 'mend']) row[f] = c[f];
+        }
+        row.updated = today; row.by = who; put.push(row);
+        const x = extra(q.row); cmds.push(Object.keys(x).length ? ['HSET', 'mg27:x', row.id, JSON.stringify(x)] : ['HDEL', 'mg27:x', row.id]);
+      }
+      const dc = b.dec && typeof b.dec === 'object' ? Object.keys(b.dec).slice(0, 200) : [];
+      for (const k of dc) { const v = b.dec[k], key = S(k, 90); cmds.push(v ? ['HSET', 'mg27:dec', key, JSON.stringify({ sig: S(v.sig, 60), by: who, t: Date.now() })] : ['HDEL', 'mg27:dec', key]); }
+      if (put.length) {
+        const [first] = await redis(E, [['SET', 'mg27:auto:' + today, '1', 'NX', 'EX', 172800]]);
+        if (first) await putVer(E, { name: 'Автокопия ' + today.split('-').reverse().join('.'), note: 'План до первой правки этого дня', auto: 1 }, full, 'сайт');
+        if (B) now = await fromSheet(await callBridge(B, { op: 'upsert', rows: put, who }));
+        else { const rows = D.rows || []; put.forEach(r => { r.dirty = 1; const i = rows.findIndex(x => x.id === r.id); if (i >= 0) rows[i] = r; else rows.push(r); }); D.rows = rows; now = await save(D); }
+      }
+      if (cmds.length) await redis(E, cmds);
+      return J(await plus(E, pack(now, B ? 'sheet' : 'draft', B, { conf, done: put.map(r => r.id) })));
+    }
 
     if (b.op === 'bridge') {
       const url = S(b.url, 300), token = S(b.token, 80);
