@@ -50,6 +50,7 @@
     }
   ],
   "rewrites": [
+    {"source": "/auth/callback", "destination": "/api/auth?op=cb"},
     {
       "source": "/mafgame/:path*",
       "destination": "https://mafgame.org/:path*"
