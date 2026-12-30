@@ -1,4 +1,4 @@
-/* DOVOD · api/grid.js · v1.1 · 2026-12-28 (v1.1: поля «просьба к оргу» и «сообщили оргу»; что заявил орг и что меняем считает мост)
+/* DOVOD · api/grid.js · v1.2 · 2026-12-30 (v1.2: обсуждения турниров cget/cadd/cdel; v1.1: поля «просьба к оргу» и «сообщили оргу»; что заявил орг и что меняем считает мост)
    Закрытый раздел MAFGAME 2027: планирование турнирной сетки (страница mg2027.html).
    Источник правды - Google-таблица «Сетка MAFGAME 2027 - рабочая копия». Сайт ходит в неё через «мост»:
    веб-приложение Apps Script, привязанное к таблице (код - Obsidian, «Федерация MafGame/_scripts/grid_bridge_v1.0.gs»).
@@ -15,7 +15,11 @@
    POST /api/grid {op:'bridge', url, token} → подключить мост: проверка, выгрузка правок черновика в таблицу
    POST /api/grid {op:'unbridge'}         → отключить мост (данные остаются в таблице и в кэше)
 
-   Ключи Redis: mg27:data (JSON), mg27:bridge (JSON {url, token}), rlg:<ip> (защита от перебора пароля). */
+   POST /api/grid {op:'cget'}             → {cm:[{c, id, name, who, text, t, my}]} - обсуждения турниров, в таблицу не ходит
+   POST /api/grid {op:'cadd', id, name, text, who, key} → то же, что cget
+   POST /api/grid {op:'cdel', c, key}     → удалить своё сообщение (key - случайный код браузера автора)
+
+   Ключи Redis: mg27:cm (HASH: код сообщения → JSON), mg27:data (JSON), mg27:bridge (JSON {url, token}), rlg:<ip> (защита от перебора пароля). */
 export const config = { runtime: 'edge' };
 
 const DATE = /^(\d{4}-\d{2}-\d{2})?$/;
@@ -89,6 +93,33 @@ export default async function handler(req) {
       const [cnt] = await redis(E, [['INCR', `rlg:${ip}`], ['EXPIRE', `rlg:${ip}`, 300, 'NX']]);
       return J({ err: cnt > 12 ? 'rate' : 'auth' }, cnt > 12 ? 429 : 401);
     }
+    let b = null;
+    if (req.method === 'POST') {
+      b = await req.json().catch(() => ({})) || {};
+      if (/^c(get|add|del)$/.test(b.op)) {
+        const key = S(b.key, 40);
+        if (b.op === 'cadd') {
+          const text = String(b.text == null ? '' : b.text).replace(/\r/g, '').replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 1000);
+          const id = S(b.id, 40).replace(/[^A-Za-z0-9_.:-]/g, ''), who = S(b.who, 40);
+          if (!text || !id || !who || key.length < 16) return J({ err: 'bad' }, 400);
+          const [n] = await redis(E, [['HLEN', 'mg27:cm']]);
+          if (n >= 3000) return J({ err: 'full' }, 409);
+          const c = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+          await redis(E, [['HSET', 'mg27:cm', c, JSON.stringify({ id, name: S(b.name, 120), who, text, t: Date.now(), key })]]);
+        }
+        if (b.op === 'cdel') {
+          const c = S(b.c, 24), [raw] = await redis(E, [['HGET', 'mg27:cm', c]]);
+          let m = null; try { m = raw ? JSON.parse(raw) : null; } catch (e) {}
+          if (m && (key.length < 16 || !same(m.key || '', key))) return J({ err: 'own' }, 403);
+          if (m) await redis(E, [['HDEL', 'mg27:cm', c]]);
+        }
+        const [all] = await redis(E, [['HGETALL', 'mg27:cm']]), cm = [];
+        for (let i = 0; i + 1 < (all || []).length; i += 2) {
+          try { const m = JSON.parse(all[i + 1]); cm.push({ c: all[i], id: m.id, name: m.name, who: m.who, text: m.text, t: m.t, my: key.length >= 16 && m.key === key ? 1 : 0 }); } catch (e) {}
+        }
+        return J({ cm: cm.sort((x, y) => x.t - y.t) });
+      }
+    }
     const [rawD, rawB] = await redis(E, [['GET', 'mg27:data'], ['GET', 'mg27:bridge']]);
     let D = {}; try { D = rawD ? JSON.parse(rawD) : {}; } catch (e) {}
     let B = null; try { B = rawB ? JSON.parse(rawB) : null; } catch (e) {}
@@ -101,7 +132,6 @@ export default async function handler(req) {
       catch (e) { return J(pack(D, 'cache', B, { err: String(e.message || e) })); }
     }
     if (req.method !== 'POST') return J({ err: 'method' }, 405);
-    const b = await req.json().catch(() => ({}));
     const who = S(b.who, 40) || 'сайт';
     const today = new Date().toISOString().slice(0, 10);
 
