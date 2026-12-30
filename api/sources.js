@@ -1,4 +1,4 @@
-/* DOVOD · api/sources.js · v1.0 · 2026-12-30
+/* DOVOD · api/sources.js · v1.1 · 2026-12-30 (v1.1: mafgame.org - берём и турниры без звёзд)
    Источники раздела MAFGAME 2027: что откуда скачано, когда, кем и что изменилось. Страница mg2027.html, вкладка «Источники».
    Пароль раздела - заголовок x-mg-pass (env MG27_PASS), как у api/grid.js. План не меняет: только складывает снимки источников.
 
@@ -52,17 +52,17 @@ const page = h => { const m = h.match(/data-page="([^"]+)"/); if (!m) throw new 
 async function mg() {
   let L = [], last = 1;
   for (let p = 1; p <= last && p <= 30; p++) { const r = page(await get(`https://mafgame.org/tournaments?s=all&y=${Y}&page=${p}`)).search_results; if (!r || !Array.isArray(r.data)) throw new Error('в ответе mafgame.org нет списка'); last = r.last_page || 1; L.push(...r.data); }
-  const all = L.length, SL = L.filter(x => x.serial && !x.online && String(x.start_date).startsWith(Y + '-')).slice(0, 400), names = {}; L.forEach(x => { if (x.serial && !x.parent_tournament_id) names[x.id] = S(x.name, 120); }); L = L.filter(x => x.no_of_stars > 0 && !x.online && !x.serial && String(x.start_date).startsWith(Y + '-'));
+  const all = L.length, SL = L.filter(x => x.serial && !x.online && String(x.start_date).startsWith(Y + '-')).slice(0, 400), names = {}; L.forEach(x => { if (x.serial && !x.parent_tournament_id) names[x.id] = S(x.name, 120); }); L = L.filter(x => !x.online && !x.serial && String(x.start_date).startsWith(Y + '-'));
   const items = await each(L, 5, async x => {
     let v = {}; try { v = page(await get(`https://mafgame.org/tournaments/${x.id}/view`)).tournament || {}; } catch (e) {}
     const start = S(v.start_date || x.start_date, 10), co = country(x.country);
-    return { k: 'm_' + x.id, src: 'site', mid: x.id, start, end: addD(start, Math.max(1, v.days || 2) - 1), name: S(x.name, 120), stars: String(x.no_of_stars), st: 'approved', city: city(x.city), country: co, region: region(co), row: '', type: x.no_of_stars >= 6 ? 'финал года' : kind(x.name, x.teams), org: S(v.organizer && (v.organizer.nickname || v.organizer.display_name), 80), players: S(x.expected_participants, 8) };
+    return { k: 'm_' + x.id, src: 'site', mid: x.id, start, end: addD(start, Math.max(1, v.days || 2) - 1), name: S(x.name, 120), stars: x.no_of_stars ? String(x.no_of_stars) : '', st: 'approved', city: city(x.city), country: co, region: region(co), row: '', type: x.no_of_stars >= 6 ? 'финал года' : kind(x.name, x.teams), club: S(v.club && v.club.name, 80), org: S(v.organizer && (v.organizer.nickname || v.organizer.display_name), 80), players: S(x.expected_participants, 8) };
   });
   /* серии: запись без parent_tournament_id - сама серия, её дата = финал; с ним - этап этой серии */
   for (const id of [...new Set(SL.map(x => x.parent_tournament_id).filter(i => i && !names[i]))].slice(0, 40)) try { names[id] = S(page(await get(`https://mafgame.org/tournaments/${id}/view`)).tournament.name, 120); } catch (e) { names[id] = 'Серия ' + id; }
   const cl = v => S(String(v).replace(/[\p{Extended_Pictographic}\uFE0F]/gu, ' '), 120), sn = v => cl(v).replace(/^финал( года)?[:\s-]+/i, '') || cl(v); const series = SL.map(x => { const par = x.parent_tournament_id, start = S(x.start_date, 10), co = country(x.country); return { k: 'm_' + x.id, mid: x.id, start, end: par ? start : addD(start, 1), name: cl(x.name), stars: x.no_of_stars ? String(x.no_of_stars) : '', type: par ? 'серия' : 'финал серии', ser: sn(names[par || x.id]), sid: par || x.id, city: city(x.city), country: co, region: region(co), players: S(x.expected_participants, 8) }; });
   const fin = series.filter(x => x.type !== 'серия').length;
-  return { items, series, note: `всего в списке сайта ${all}, со звёздами офлайн ${items.length}, серий ${new Set(series.map(x => x.sid)).size}: этапов ${series.length - fin}, финалов ${fin}` };
+  return { items, series, note: `всего в списке сайта ${all}, со звёздами офлайн ${items.filter(x => x.stars).length}, без звёзд ${items.filter(x => !x.stars).length}, серий ${new Set(series.map(x => x.sid)).size}: этапов ${series.length - fin}, финалов ${fin}` };
 }
 /* таблица заявок организаторов */
 const MM = ['январ', 'феврал', 'март', 'апрел', 'ма', 'июн', 'июл', 'август', 'сентябр', 'октябр', 'ноябр', 'декабр'];
