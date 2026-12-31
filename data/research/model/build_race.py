@@ -12,7 +12,8 @@ se=Season(2026,T,cal_future=fut,verbose=False)
 SHORT={'German Maf':'GMC','"Mafia Cha':'MCL','Poland Str':'PSP','White Mafi':'White Mafia','Arena Mold':'Arena Moldova','Васлуйская':'Васлуй','ЛЗГ Лига З':'ЛЗГ','Benelux Pl':'Benelux','Cyprus Maf':'Cyprus MS','Central Eu':'CEC'}
 TK=json.load(open(OUTP('tickets2026.json'))); F=json.load(open(OUTP('forecast2026.json')))
 for r in TK['rows']:
-    for f in r['finals']: f['name']=SHORT.get(f['name'],f['name']); PL=json.load(open(OUTP('plan2026.json'))); SC=json.load(open(OUTP('scenarios3.json')))
+    for f in r['finals']: f['name']=SHORT.get(f['name'],f['name'])
+PL=json.load(open(OUTP('plan2026.json'))); SC=json.load(open(OUTP('scenarios3.json')))   # 31.12.2026: вынесено из цикла по финалам - когда финалов впереди нет, план не загружался и пересбор падал (12-31.12)
 plan={r['uid']:r for r in PL['rows']}; tick={r['uid']:r for r in TK['rows']}
 mid=g.standings(2026,T)
 # планки
