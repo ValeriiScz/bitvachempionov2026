@@ -21,7 +21,7 @@
   },
   "roster_snap": "2026-12-15",
   "elo_snap": "2026-12-29",
-  "ms_snap": "2026-12-24"
+  "ms_snap": "2026-12-31"
  },
  "players": [
   {
@@ -271,13 +271,13 @@
    "ms": {
     "id": 63705,
     "rating": 2021.6,
-    "rank": 30,
+    "rank": 29,
     "games": 485,
     "wr": 49.07,
     "conf": "mafgame-id"
    },
    "r_ms_mmr": 2021.6,
-   "r_ms_rank": 30,
+   "r_ms_rank": 29,
    "r_ms_tier": "L",
    "added": "2026-12-15",
    "r_rank": 78,

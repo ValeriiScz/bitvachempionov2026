@@ -10,7 +10,7 @@
   "expected": 30,
   "players_confirmed": 15,
   "rating_note": "ELO/тир — markery.online, последний снимок по игроку из прошлых турниров DOVOD (не у всех есть); место — рейтинг mafgame 2026",
-  "ms_snap": "2026-12-24",
+  "ms_snap": "2026-12-31",
   "ms_ladder": {
    "L": 1950,
    "S": 1800,
@@ -45,13 +45,13 @@
    "ms": {
     "id": 1476,
     "rating": 1742.8,
-    "rank": 104,
+    "rank": 103,
     "games": 237,
     "wr": 48.95,
     "conf": "mafgame-id"
    },
    "r_ms_mmr": 1742.8,
-   "r_ms_rank": 104,
+   "r_ms_rank": 103,
    "r_ms_tier": "A"
   },
   {
@@ -137,13 +137,13 @@
    "elo_snap": null,
    "ms": {
     "id": 46030,
-    "rating": 1608.6,
+    "rating": 1607.5,
     "rank": 186,
     "games": 263,
     "wr": 56.27,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1608.6,
+   "r_ms_mmr": 1607.5,
    "r_ms_rank": 186,
    "r_ms_tier": "B"
   },
@@ -169,13 +169,13 @@
    "ms": {
     "id": 63564,
     "rating": 2192.2,
-    "rank": 7,
+    "rank": 6,
     "games": 546,
     "wr": 53.85,
     "conf": "mafgame-id"
    },
    "r_ms_mmr": 2192.2,
-   "r_ms_rank": 7,
+   "r_ms_rank": 6,
    "r_ms_tier": "L"
   },
   {
@@ -230,13 +230,13 @@
    "elo_snap": "2026-06-27",
    "ms": {
     "id": 1458,
-    "rating": 1465.9,
+    "rating": 1466.3,
     "rank": null,
     "games": 127,
     "wr": 53.54,
     "conf": "mafgame-id"
    },
-   "r_ms_mmr": 1465.9,
+   "r_ms_mmr": 1466.3,
    "r_ms_rank": null,
    "r_ms_tier": "C"
   },
@@ -262,13 +262,13 @@
    "ms": {
     "id": 63185,
     "rating": 1228.7,
-    "rank": 715,
+    "rank": 716,
     "games": 183,
     "wr": 46.45,
     "conf": "mafgame-id"
    },
    "r_ms_mmr": 1228.7,
-   "r_ms_rank": 715,
+   "r_ms_rank": 716,
    "r_ms_tier": "D"
   },
   {
@@ -463,13 +463,13 @@
    "ms": {
     "id": 497,
     "rating": 1396.3,
-    "rank": 498,
+    "rank": 500,
     "games": 174,
     "wr": 51.72,
     "conf": "mafgame-id"
    },
    "r_ms_mmr": 1396.3,
-   "r_ms_rank": 498,
+   "r_ms_rank": 500,
    "r_ms_tier": "C",
    "added": "2026-11-13"
   },
