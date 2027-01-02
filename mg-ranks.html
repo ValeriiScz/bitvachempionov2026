@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ранги и титулы игрока 2027 - макет профиля v2.1</title>
+<title>Ранги и титулы игрока 2027 - макет профиля v2.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>:root{--bg:#05060a;--ink:#eef3fb;--dim:#79808f;--line:rgba(255,255,255,.10);--cy:#26e0ff;--ye:#f5ff35;--li:#c14bbd;--rd:#db514e;--gn:#5ee08a;--gold:#f3cf5a;
@@ -56,6 +56,21 @@ h1.pg em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px rgba(255,
 .mm u{display:block;text-decoration:none;margin-top:18px;font:700 17px/1 var(--disp);color:var(--gn)}
 .mm u small{display:block;font:700 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:6px}
 .hon{display:inline-block;margin-bottom:12px;font:700 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#0c0d10;background:linear-gradient(90deg,#f3cf5a,#fff3c2,#f3cf5a);padding:6px 10px}
+.yps{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
+.yps span{font:700 12px/1 var(--mono);letter-spacing:.1em;padding:5px 9px;color:#0c0d10;background:linear-gradient(180deg,#fff3c2,#f3cf5a 60%,#c08f1c);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.ct{font:500 13px/1 var(--mono);letter-spacing:.08em;color:#a7aebb;display:flex;align-items:baseline;gap:8px;margin:2px 0}
+.ct b{font:900 26px/1 var(--disp);color:var(--ink);letter-spacing:-.02em}
+.ss .ct b{font-size:19px}
+.pc .kick{color:var(--dim)}.pc.t3 .kick,.pc.t4 .kick,.pc.t5 .kick{color:#f3cf5a}
+.var{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.var .v{border:1px solid var(--line);padding:16px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.var .v.on{border-color:var(--ye)}
+.var h5{grid-column:1/-1;margin:0;font:700 10px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cy)}
+.var .nm{font:900 17px/1.05 var(--disp);text-transform:uppercase;color:#ffe488}
+.var .k2{font:700 9.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#f3cf5a;margin-bottom:6px}
+.var .bars{display:flex;gap:4px;margin-top:8px}.var .bars i{display:block;width:26px;height:6px;background:linear-gradient(180deg,#fff3c2,#c08f1c);transform:skewX(-20deg)}
+.var p{grid-column:1/-1;margin:0;font-size:12.5px;color:#a7aebb}
+@media(max-width:860px){.var{grid-template-columns:1fr}}
 /* avatar */
 .avw{position:relative;width:212px;height:212px;margin-right:26px}
 .avf{position:absolute;inset:0;padding:4px;background:linear-gradient(135deg,var(--rc),var(--rc2) 60%,#111);clip-path:polygon(15% 0,100% 0,100% 85%,85% 100%,0 100%,0 15%)}
@@ -180,9 +195,9 @@ td:first-child{font:700 12px/1.4 var(--mono);color:var(--ye)}
 <div class="bgfx"><i class="grid"></i><i class="g1"></i><i class="g2"></i><i class="vig"></i></div>
 <div class="shell">
 <div class="bar"><span>Игрок:</span><span id="sw" style="display:contents"></span><span class="sp"></span><span id="nm" style="display:contents"><span>Названия рангов:</span></span></div>
-<div class="hd"><div class="hl"><s></s><span>MafGame · профиль игрока · макет v2.1 · 02.01.2027</span></div>
+<div class="hd"><div class="hl"><s></s><span>MafGame · профиль игрока · макет v2.2 · 02.01.2027</span></div>
 <h1 class="pg">Ранг. Титул. <em>Кубки.</em></h1>
-<p class="lead">Макет для совета на реальных профилях. Фото, призовые, Золотые Дюжины и титулы - mafgame.org, снято 02.01.2027. Финалы, призы и победы - турниры 3★ и выше за 2025-2026, снято 18-23.12.2026. MMR - mafiastats. Сезон 2027 только начался, поэтому показан сезон 2026. Номинации не подключены, в плашке цифры для примера. Разделы: 1. Профиль - 2. Мини-профиль - 3. Лестница рангов - 4. Кубки и медали - 5. Что решить.</p></div>
+<p class="lead">Макет для совета на реальных профилях. Фото, призовые, Золотые Дюжины и титулы - mafgame.org, снято 02.01.2027. Финалы, призы и победы - турниры 3★ и выше за 2025-2026, снято 18-23.12.2026. MMR - mafiastats. Сезон 2027 только начался, поэтому показан сезон 2026. Номинации не подключены, в плашке цифры для примера. Разделы: 1. Профиль - 2. Мини-профиль - 3. Лестница рангов - 4. Кубки и медали - 5. Повтор ранга - 6. Что решить.</p></div>
 
 <div id="main"></div>
 
@@ -212,11 +227,15 @@ td:first-child{font:700 12px/1.4 var(--mono);color:var(--ye)}
 <div class="bx"><h5>Свой кубок у главных турниров</h5><div class="shelf" id="legB"></div><p>Особый рисунок у четырёх турниров: чемпионат мира, чемпионат Европы, Битва Чемпионов, Four Seasons. Титул даёт только победа. За 2 и 3 место - кубок без титула.</p></div>
 </div></section>
 
-<section class="card"><div class="hl"><s></s><span>5. Что нужно решить совету</span></div>
+<section class="card"><div class="hl"><s></s><span>5. Повтор ранга: три варианта</span><em>пример - дважды Гроссмейстер; на странице сейчас вариант А</em></div>
+<div class="var" id="var"></div></section>
+
+<section class="card"><div class="hl"><s></s><span>6. Что нужно решить совету</span></div>
 <table>
 <tr><th>№</th><th>Вопрос</th><th>Варианты</th><th>Предложение</th></tr>
 <tr><td>1</td><td>Гроссмейстер и Магистр</td><td>Участник и победитель Золотой Дюжины / другое условие</td><td>Дюжина</td></tr>
-<tr><td>2</td><td>Названия рангов</td><td>Прямые / спортивные / «город»</td><td>Выбрать по переключателю наверху</td></tr>
+<tr><td>2</td><td>Повтор ранга</td><td>А: слово, годы, звёзды на гербе / Б: только годы / В: нашивки</td><td>А</td></tr>
+<tr><td>2a</td><td>Названия рангов</td><td>Прямые / спортивные / «город»</td><td>Выбрать по переключателю наверху</td></tr>
 <tr><td>3</td><td>Порог Клубного игрока</td><td>10 / 20 / 30 клубных игр</td><td>10</td></tr>
 <tr><td>4</td><td>С какого сезона считаем карьеру</td><td>С 2025 / с 2027 / вся история</td><td>С 2025; Дюжины и титулы прошлых лет - вручную по архиву</td></tr>
 <tr><td>5</td><td>Список титульных турниров 2027</td><td>-</td><td>Утвердить вместе с сеткой</td></tr>
@@ -231,7 +250,7 @@ const G={1:['#b9c0cb','#7c8594','#545c69'],2:['#74cdbd','#2f8577','#1c5a50'],3:[
 const RI={"1": "<circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/>", "2": "<circle cx=\"20\" cy=\"20\" r=\"7\"/><circle cx=\"20.0\" cy=\"5.0\" r=\"2.6\"/><circle cx=\"28.8\" cy=\"7.9\" r=\"2.6\"/><circle cx=\"34.3\" cy=\"15.4\" r=\"2.6\"/><circle cx=\"34.3\" cy=\"24.6\" r=\"2.6\"/><circle cx=\"28.8\" cy=\"32.1\" r=\"2.6\"/><circle cx=\"20.0\" cy=\"35.0\" r=\"2.6\"/><circle cx=\"11.2\" cy=\"32.1\" r=\"2.6\"/><circle cx=\"5.7\" cy=\"24.6\" r=\"2.6\"/><circle cx=\"5.7\" cy=\"15.4\" r=\"2.6\"/><circle cx=\"11.2\" cy=\"7.9\" r=\"2.6\"/>", "3": "<rect x=\"7\" y=\"7\" width=\"15\" height=\"23\" rx=\"2.5\" transform=\"rotate(-14 14 18)\" opacity=\".8\"/><rect x=\"18\" y=\"8\" width=\"15\" height=\"23\" rx=\"2.5\" transform=\"rotate(12 25 19)\"/>", "4": "<polygon points=\"20,2 25.3,13.6 38,15 28.6,23.7 31.2,36.2 20,29.9 8.8,36.2 11.4,23.7 2,15 14.7,13.6\"/>", "5": "<rect x=\"2\" y=\"19\" width=\"11.5\" height=\"16\"/><rect x=\"14.2\" y=\"8\" width=\"11.5\" height=\"27\"/><rect x=\"26.5\" y=\"24\" width=\"11.5\" height=\"11\"/>", "6": "<path d=\"M5 18L20 5l15 13v8L20 13 5 26z\"/><path d=\"M5 31l15-13 15 13v8L20 26 5 39z\"/>", "7": "<circle cx=\"20.0\" cy=\"3.0\" r=\"2.5\"/><circle cx=\"28.5\" cy=\"5.3\" r=\"2.5\"/><circle cx=\"34.7\" cy=\"11.5\" r=\"2.5\"/><circle cx=\"37.0\" cy=\"20.0\" r=\"2.5\"/><circle cx=\"34.7\" cy=\"28.5\" r=\"2.5\"/><circle cx=\"28.5\" cy=\"34.7\" r=\"2.5\"/><circle cx=\"20.0\" cy=\"37.0\" r=\"2.5\"/><circle cx=\"11.5\" cy=\"34.7\" r=\"2.5\"/><circle cx=\"5.3\" cy=\"28.5\" r=\"2.5\"/><circle cx=\"3.0\" cy=\"20.0\" r=\"2.5\"/><circle cx=\"5.3\" cy=\"11.5\" r=\"2.5\"/><circle cx=\"11.5\" cy=\"5.3\" r=\"2.5\"/><path d=\"M20 8l9 12-9 12-9-12z\"/>", "8": "<circle cx=\"20.0\" cy=\"2.0\" r=\"2.5\"/><circle cx=\"29.0\" cy=\"4.4\" r=\"2.5\"/><circle cx=\"35.6\" cy=\"11.0\" r=\"2.5\"/><circle cx=\"38.0\" cy=\"20.0\" r=\"2.5\"/><circle cx=\"35.6\" cy=\"29.0\" r=\"2.5\"/><circle cx=\"29.0\" cy=\"35.6\" r=\"2.5\"/><circle cx=\"20.0\" cy=\"38.0\" r=\"2.5\"/><circle cx=\"11.0\" cy=\"35.6\" r=\"2.5\"/><circle cx=\"4.4\" cy=\"29.0\" r=\"2.5\"/><circle cx=\"2.0\" cy=\"20.0\" r=\"2.5\"/><circle cx=\"4.4\" cy=\"11.0\" r=\"2.5\"/><circle cx=\"11.0\" cy=\"4.4\" r=\"2.5\"/><polygon points=\"20,6 24.1,15 33.9,16.1 26.6,22.8 28.6,32.4 20,27.5 11.4,32.4 13.4,22.8 6.1,16.1 15.9,15\"/>"};
 const ROM=['','I','II','III','IV','V','VI','VII','VIII'];let _g=0;
 const leaf=(side)=>Array.from({length:7},(_,k)=>{const a=(118+k*19)*Math.PI/180,x=60+49*Math.cos(a),y=62+49*Math.sin(a),r=(118+k*19)+70;return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="8" ry="3.4" transform="rotate(${r} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}).join('');
-function crest(n,s=96,yr){const [a,b,k]=G[n],id='g'+(++_g);
+function crest(n,s=96,yr,st){const [a,b,k]=G[n],id='g'+(++_g);
  const rays=n==8?`<g fill="#f3cf5a" opacity=".9">${Array.from({length:16},(_,i)=>`<path d="M60 60L57 2h6z" transform="rotate(${i*22.5} 60 60)"/>`).join('')}</g>`:'';
  const wing=`<path d="M27 34C12 26 3 34 1 48c7-4 12-3 16 1-8 1-12 8-12 17 7-5 13-5 18-1-6 2-9 8-8 15 6-5 11-6 15-4z"/>`;
  const wings=n>=6?`<g fill="url(#${id}w)" stroke="${k}" stroke-width="1">${wing}<g transform="translate(120 0) scale(-1 1)">${wing}</g></g>`:'';
@@ -240,33 +259,38 @@ function crest(n,s=96,yr){const [a,b,k]=G[n],id='g'+(++_g);
  const body=n==1?`<circle cx="60" cy="62" r="38" fill="url(#${id})" stroke="${k}" stroke-width="2.5"/><circle cx="60" cy="62" r="30" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>`:
  `<path d="M60 16l36 11v31c0 24-15 40-36 50-21-10-36-26-36-50V27z" fill="url(#${id})" stroke="${k}" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 23l29 9v26c0 20-12 33-29 42z" fill="#fff" opacity=".14"/><path d="M60 24l28 8.5v25.5c0 19-11.5 32-28 41-16.5-9-28-22-28-41V32.5z" fill="none" stroke="#fff" stroke-opacity="${n>=3?.45:0}" stroke-width="1.5"/>`;
  const plate=yr?`<g><rect x="34" y="88" width="52" height="17" rx="3" fill="#20242b" stroke="#fff" stroke-opacity=".5"/><text x="60" y="100.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff" font-family="Unbounded,Arial" letter-spacing="1.5">${yr}</text></g>`:'';
- return `<svg width="${s}" height="${s}" viewBox="0 0 120 120"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${a}"/></linearGradient></defs>${rays}${wings}${laur}${body}${crown}<g transform="translate(${n==1?40:40} ${n==1?42:40})" fill="#fff" stroke="${k}" stroke-width=".9" stroke-linejoin="round">${RI[n]}</g>${plate}</svg>`}
+ return `<svg width="${s}" height="${s}" viewBox="0 0 120 120"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${a}"/></linearGradient></defs>${rays}${wings}${laur}${body}${crown}<g transform="translate(${n==1?40:40} ${n==1?42:40})" fill="#fff" stroke="${k}" stroke-width=".9" stroke-linejoin="round">${RI[n]}</g>${plate}${st>1?`<g><rect x="${60-Math.min(st,5)*7-5}" y="89" width="${Math.min(st,5)*14+10}" height="16" rx="3" fill="#15110c" stroke="#f3cf5a" stroke-width="1"/>${Array.from({length:Math.min(st,5)},(_,i)=>`<path transform="translate(${60-Math.min(st,5)*7+i*14+7} 97) scale(.32)" d="M0-16l4.7 10.4 11.3 1.3-8.4 7.7 2.4 11.2L0 9-10 14.6l2.4-11.2-8.4-7.7 11.3-1.3z" fill="#f3cf5a"/>`).join('')}</g>`:''}</svg>`}
 const shield=(n,s=34)=>crest(n,s+8);
 const TI=n=>n<=3?1:n<=5?2:n==6?3:n==7?4:5;
-const pips=x=>x?`<div class="pips">${'★'.repeat(Math.min(x,5))}<b>×${x}</b></div>`:'';
-const chip=(n,x)=>`<span class="chip" style="--c:var(${R[n][1]})">${R[n][0]}${x?' ×'+x:''}</span>`;
+const KR=['','','Двукратный','Трёхкратный','Четырёхкратный','Пятикратный'];
+const kr=x=>x>1?(KR[x]||x+'-кратный'):'';
+const pl=(x,a,b,c)=>{const d=x%10,h=x%100;return d==1&&h!=11?a:(d>=2&&d<=4&&(h<12||h>14)?b:c)};
+const UNIT={3:['турнир','турнира','турниров'],4:['финал','финала','финалов'],5:['приз','приза','призов']};
+const cnt=(n,x,yrs)=>n>=6?(yrs&&yrs.length?`<div class="yps">${yrs.map(y=>`<span>${y}</span>`).join('')}</div>`:''):(UNIT[n]&&x?`<div class="ct"><b>${x}</b>${pl(x,...UNIT[n])}</div>`:'');
+const chip=(n,x)=>`<span class="chip" style="--c:var(${R[n][1]})">${n>=6&&x>1?kr(x)+' ':''}${R[n][0].toLowerCase()==R[n][0]?R[n][0]:(n>=6&&x>1?R[n][0].toLowerCase():R[n][0])}${n<6&&x&&UNIT[n]?' · '+x:''}</span>`;
+const chipOld=(n,x)=>`<span class="chip" style="--c:var(${R[n][1]})">${R[n][0]}${x?' ×'+x:''}</span>`;
 const GS='https://storage.googleapis.com',SC='https://web-prod.s3.nl-ams.scw.cloud';
 const ph=x=>(x.startsWith('/mafgame-prod')?GS:SC)+x;
 const SEASON=2026;
 const P=[
- {nick:'KEX',loc:'Кёльн, Германия',club:'Mafia Club Cologne',ph:'/files/uploads/avatars/user_44/37fa90bdbae63b659570b0afb4079aa358bd3f3c_photo.jpg',
-  car:[8,1,'Золотая Дюжина: 2024 - победа, 2025 - 3 место'],mmr:2146,sea:[5,3,'гонка 2026: 5 место'],sm:'+59',hist:[[2025,7,1],[2024,8,1]],
+ {nick:'KEX',yrs:[2024],loc:'Кёльн, Германия',club:'Mafia Club Cologne',ph:'/files/uploads/avatars/user_44/37fa90bdbae63b659570b0afb4079aa358bd3f3c_photo.jpg',
+  car:[8,1,'победа в Золотой Дюжине · участник Дюжины 2024, 2025'],mmr:2146,sea:[5,3,'гонка 2026: 5 место'],sm:'+59',hist:[[2025,7,1],[2024,8,1]],
   titles:[['Победитель Mafia Champions League 2026','титул серии']],a:[13,5,2],prize:16942,
   wins:[['Золотая Дюжина 2024',6,1],['Золотая Дюжина 2025',6,3],['Mafia Champions League 2026',4,1],['Four Seasons: Dutch Open 2026',4,2],['Four Seasons: Cyprus Open 2025',4,3],['Belgium Open 2026',3,1],['United Nations Cup 2025',3,1],['German Mafia Open 2026',3,2]]},
- {nick:'YeS',loc:'Прага, Чехия',club:'MafiaCL Prague',ph:'/files/uploads/avatars/user_101/7d6e1a3e5b3a8bbb06a8c9cdaec0affc50c131d4_photo.jpg',
-  car:[7,2,'Золотая Дюжина: 2024, 2025'],mmr:2168,sea:[5,4,'гонка 2026: 2 место'],sm:'-14',hist:[[2025,7,1],[2024,7,1]],
+ {nick:'YeS',yrs:[2024,2025],loc:'Прага, Чехия',club:'MafiaCL Prague',ph:'/files/uploads/avatars/user_101/7d6e1a3e5b3a8bbb06a8c9cdaec0affc50c131d4_photo.jpg',
+  car:[7,2,'участник Золотой Дюжины'],mmr:2168,sea:[5,4,'гонка 2026: 2 место'],sm:'-14',hist:[[2025,7,1],[2024,7,1]],
   titles:[['Чемпион Европы 2026','титул федерации'],['Победитель Mediterranean Grand-Prix ×2','титул федерации · 2025, 2026']],a:[16,9,8],prize:10339,
   wins:[['Чемпионат Европы 2026',5,1,'ec'],['Mediterranean Grand-Prix 2026',5,1],['Mediterranean Grand-Prix 2025',5,1],['Чемпионат Европы 2025',5,2,'ec'],['German Mafia Open 2025',4,1],['Four Seasons: Cyprus Open 2026',4,1],['Rhein Open 2026',3,1],['Prague Open 2025',3,1],['Кубок Кёльна 2025',3,1]]},
- {nick:'VVince',loc:'Вроцлав, Польша',club:'White Mafia Club Wroclaw',ph:'/mafgame-prod/files/uploads/avatars/user_171/29eb62690ffc5bb0bbdff116243985e198585df0_photo.jpg',
-  car:[7,1,'Золотая Дюжина: 2024'],mmr:1929,sea:[3,3,'3 турнира в сезоне'],sm:'+36',hist:[[2025,6,1],[2024,7,1]],
+ {nick:'VVince',yrs:[2024],loc:'Вроцлав, Польша',club:'White Mafia Club Wroclaw',ph:'/mafgame-prod/files/uploads/avatars/user_171/29eb62690ffc5bb0bbdff116243985e198585df0_photo.jpg',
+  car:[7,1,'участник Золотой Дюжины'],mmr:1929,sea:[3,3,'3 турнира в сезоне'],sm:'+36',hist:[[2025,6,1],[2024,7,1]],
   titles:[['Победитель Mafia Champions League 2025','титул серии']],a:[2,1,1],prize:3304,
   wins:[['Mafia Champions League 2025',4,1],['Poland Mafia Open 2025',4,1]]},
- {nick:'Буржуй',loc:'Вроцлав, Польша',club:'White Mafia Club Wroclaw',ph:'/files/uploads/avatars/user_287/8b990d24f956d06e09872b67188d26e7842f1334_photo.jpg',
-  car:[6,2,'гонка: 15 место в 2025, 20 место в 2026'],mmr:1913,sea:[6,1,'гонка 2026: 20 место'],sm:'+57',hist:[[2025,6,1]],
+ {nick:'Буржуй',yrs:[2025,2026],loc:'Вроцлав, Польша',club:'White Mafia Club Wroclaw',ph:'/files/uploads/avatars/user_287/8b990d24f956d06e09872b67188d26e7842f1334_photo.jpg',
+  car:[6,2,'места 13-20 в гонке'],mmr:1913,sea:[6,1,'гонка 2026: 20 место'],sm:'+57',hist:[[2025,6,1]],
   titles:[['Победитель Four Seasons 2025','титул серии'],['Победитель Mafia Champions League 2024','титул серии']],a:[6,5,1],prize:4054,
   wins:[['Four Seasons 2025, финал',6,1,'fs'],['Four Seasons: Wroclaw Mafia Open 2025',4,1],['Poland Mafia Open 2025',4,2],['Cyprus Open 2026: Autumn',3,2],['The Battle of the Capitals 2026',3,3],['Mafia Family Cup 2025',3,3],['MafiaCl Protocol 4 2026',2,2]]},
- {nick:'Jerry Hurper',loc:'Кёльн, Германия',club:'Mafia Club Cologne',ph:'/mafgame-prod/files/uploads/avatars/user_480/d5b583dfe6470bb1c5631476e8a2fcb642e8e709_photo.jpg',
-  car:[6,1,'гонка 2025: 18 место'],mmr:1583,sea:[5,2,'гонка 2026: 29 место'],sm:'+58',hist:[[2025,6,1]],
+ {nick:'Jerry Hurper',yrs:[2025],loc:'Кёльн, Германия',club:'Mafia Club Cologne',ph:'/mafgame-prod/files/uploads/avatars/user_480/d5b583dfe6470bb1c5631476e8a2fcb642e8e709_photo.jpg',
+  car:[6,1,'места 13-20 в гонке'],mmr:1583,sea:[5,2,'гонка 2026: 29 место'],sm:'+58',hist:[[2025,6,1]],
   titles:[],a:[9,4,0],prize:550,
   wins:[['Four Seasons: Dutch Open 2025',4,2],['Four Seasons: Belgium Open 2025',4,3],['Global Open Moldova 2026',3,2],['Rhein Open 2026',3,3],['Swiss Open 2025',2,3]]},
  {nick:'Wapi',loc:'Прага, Чехия',club:'Скажені пси',ph:'/mafgame-prod/files/uploads/avatars/user_768/082a36871d3768ce8c006cafdf0820def125c42a_photo.jpg',
@@ -319,20 +343,20 @@ function render(i){cur=i;const p=P[i],n=p.car[0],t=TI(n);
  document.getElementById('main').innerHTML=`
  <section class="pc t${t}" style="--rc:${G[n][0]};--rc2:${G[n][1]}">
   <i class="glow"></i>${t>=4?'<i class="rays"></i>':''}
-  <div class="avw"><div class="avf">${img(p)}</div><div class="avc">${crest(n,[0,84,84,90,104,108,120,136,146][n])}</div></div>
+  <div class="avw"><div class="avf">${img(p)}</div><div class="avc">${crest(n,[0,84,84,90,104,108,120,136,146][n],null,n>=6?p.car[1]:0)}</div></div>
   <div class="pci">
    ${n>=7?`<div class="hon">${n==8?'Победитель Золотой Дюжины':'Золотая Дюжина'}</div>`:''}
    <h1 class="nk">${p.nick}</h1>
    <div class="meta"><span>${p.loc}</span>${p.club?`<span>${p.club}</span>`:''}</div>
-   <div class="kick">Карьера</div>
+   <div class="kick">${n>=6&&p.car[1]>1?kr(p.car[1]):'Карьера'}</div>
    <div class="rn">${R[n][0]}</div>
-   ${pips(p.car[1])}<div class="sb">${p.car[2]}</div>
+   ${cnt(n,p.car[1],p.yrs)}${n>=6?`<div class="sb">${p.car[2]}</div>`:''}
    ${t0?`<div class="ttl">★ ${t0[0]}</div>`:''}
   </div>
   <div class="mm"><b>${p.mmr.toLocaleString('ru')}</b><span>MMR</span>${p.prize?`<u>${eur(p.prize)}<small>призовые</small></u>`:''}</div>
  </section>
  <section class="ss" style="--rc:${p.sea?G[p.sea[0]][0]:'#79808f'}">
-  ${p.sea?`<div>${crest(p.sea[0],86,SEASON)}</div><div><div class="kick">Сезон ${SEASON}</div><div class="rn">${R[p.sea[0]][0]}</div>${pips(p.sea[1])}<div class="sb">${p.sea[2]}</div></div><div class="mm"><b class="${p.sm[0]=='+'?'up':'dn'}">${p.sm}</b><span>MMR за сезон</span></div>`:`<div class="e"><div class="kick">Сезон ${SEASON}</div>Ранга сезона пока нет</div>`}
+  ${p.sea?`<div>${crest(p.sea[0],86,SEASON)}</div><div><div class="kick">Сезон ${SEASON}</div><div class="rn">${R[p.sea[0]][0]}</div>${cnt(p.sea[0],p.sea[1])}<div class="sb">${p.sea[2]}</div></div><div class="mm"><b class="${p.sm[0]=='+'?'up':'dn'}">${p.sm}</b><span>MMR за сезон</span></div>`:`<div class="e"><div class="kick">Сезон ${SEASON}</div>Ранга сезона пока нет</div>`}
   ${p.hist.length?`<div class="hist"><div class="kick">Прошлые сезоны</div>${p.hist.map(h=>`<span>${crest(h[1],34)}<b>${h[0]}</b><em>${R[h[1]][0]}</em></span>`).join('')}</div>`:''}
  </section>
  <section class="card"><div class="hl"><s></s><span>Титулы</span></div>
@@ -346,6 +370,7 @@ function minis(){document.getElementById('minis').innerHTML=P.map(p=>{const n=p.
 function setNames(k){NAMES[k].forEach((v,i)=>R[i+1][0]=v);document.querySelectorAll('#nm button').forEach(b=>b.classList.toggle('on',b.textContent==k));document.querySelectorAll('.st').forEach((e,i)=>e.querySelector('.nn').textContent=R[8-i][0]);minis();render(cur)}
 document.getElementById('nm').innerHTML+=Object.keys(NAMES).map(k=>`<button onclick="setNames('${k}')">${k}</button>`).join('');
 document.querySelectorAll('[data-rk]').forEach(e=>{const n=+e.dataset.rk;e.innerHTML=crest(n,26+n*4)});
+document.getElementById('var').innerHTML=`<div class="v on"><h5>А. Словом, годами и звёздами на гербе</h5>${crest(7,92,null,2)}<div><div class="k2">Двукратный</div><div class="nm">Гроссмейстер</div><div class="yps"><span>2024</span><span>2025</span></div></div><p>Как в спорте: «двукратный». Один раз - без приставки и без цифры.</p></div><div class="v"><h5>Б. Только годы</h5>${crest(7,92)}<div><div class="nm">Гроссмейстер</div><div class="yps"><span>2024</span><span>2025</span></div></div><p>Самый тихий вариант: число читается по количеству плашек.</p></div><div class="v"><h5>В. Нашивки</h5>${crest(7,92)}<div><div class="nm">Гроссмейстер</div><div class="bars"><i></i><i></i></div></div><p>Полоска за каждый раз, без слов и лет.</p></div>`;
 document.getElementById('legA').innerHTML=[['Турнир 5★',5,1],['5★',5,2],['5★',5,3],['Турнир 4★',4,1],['4★',4,2],['4★',4,3],['Турнир 3★',3,1],['3★',3,2],['Турнир 2★',2,1]].map(w=>award(...w)).join('');
 document.getElementById('legB').innerHTML=[['Чемпионат мира',5,1,'wc'],['Чемпионат Европы',5,1,'ec'],['Битва Чемпионов',5,1,'bc'],['Four Seasons, финал',6,1,'fs']].map(w=>award(...w)).join('');
 setNames('Прямые');
